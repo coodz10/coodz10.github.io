@@ -79,7 +79,7 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
 
     // Audio & Playlist (Web Audio routing with dynamics compressor + master gain)
     AUDIO_VOLUME: 0.75,
-    AUDIO_GAIN: 1.4,
+    AUDIO_GAIN: 0.84,
     PLAYLIST: [
       { name: 'dorado', src: 'music/dorado.mp3' },
       { name: '30C', src: 'music/30C.mp3' },
