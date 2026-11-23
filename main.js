@@ -117,8 +117,8 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
       expCatDiscord: '[ DISCORD ]',
       expGroupMinecraft: 'MINECRAFT',
       expGroupDiscord: 'DISCORD · DS',
-      expRedisRole: 'Mod · SS Verified',
-      expRedisStatus: 'attivo',
+      expRedisRole: 'Mod · SS Verified ★★★★☆',
+      expRedisStatus: 'dimesso',
       expElysianRole: 'SS Verified',
       expElysianStatus: 'attivo',
       expSyndicateRole: 'Support Team',
@@ -173,8 +173,8 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
       expCatDiscord: '[ DISCORD ]',
       expGroupMinecraft: 'MINECRAFT',
       expGroupDiscord: 'DISCORD · DS',
-      expRedisRole: 'Mod · SS Verified',
-      expRedisStatus: 'active',
+      expRedisRole: 'Mod · SS Verified ★★★★☆',
+      expRedisStatus: 'resigned',
       expElysianRole: 'SS Verified',
       expElysianStatus: 'active',
       expSyndicateRole: 'Support Team',
@@ -210,8 +210,8 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
       title: 'RedisMC',
       category: 'minecraft',
       role: { it: 'Mod · SS Verified', en: 'Mod · SS Verified' },
-      stars: '',
-      status: { it: 'attivo', en: 'active' },
+      stars: '★★★★☆',
+      status: { it: 'dimesso', en: 'resigned' },
       period: { it: 'da ottobre 2026', en: 'since october 2026' },
       inProgress: true,
       noticeTag: { it: 'in lavorazione', en: 'in progress' },
@@ -3595,9 +3595,9 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
           <p class="detail-role mono">${exp.role[currentLang]}</p>
           <div class="detail-meta-row mono">
             ${exp.stars ? `<span class="detail-meta-item">${exp.stars}</span><span class="detail-meta-sep" aria-hidden="true">·</span>` : ''}
-            <span class="status-indicator-tag ${exp.inProgress ? 'status--active' : 'status--dimesso'}">
-              <span class="${exp.inProgress ? 'status-dot-accent' : 'status-dot-muted'}" aria-hidden="true">${exp.inProgress ? '●' : '○'}</span>
-              <span>${exp.inProgress ? (currentLang === 'it' ? 'attivo' : 'active') : (currentLang === 'it' ? 'dimesso' : 'resigned')}</span>
+            <span class="status-indicator-tag ${exp.status && exp.status.en === 'active' ? 'status--active' : 'status--dimesso'}">
+              <span class="${exp.status && exp.status.en === 'active' ? 'status-dot-accent' : 'status-dot-muted'}" aria-hidden="true">${exp.status && exp.status.en === 'active' ? '●' : '○'}</span>
+              <span>${exp.status ? exp.status[currentLang] : (currentLang === 'it' ? 'dimesso' : 'resigned')}</span>
             </span>
             <span class="detail-meta-sep" aria-hidden="true">·</span>
             <span class="detail-meta-item detail-meta-item--muted">${exp.period[currentLang]}</span>
