@@ -1500,7 +1500,8 @@ body {
   padding-bottom: 0.5rem;
 }
 
-.section-contact {
+.section-contact,
+.section-tools {
   height: 100vh;
   height: 100dvh;
   display: flex;
@@ -1510,7 +1511,8 @@ body {
   position: relative;
 }
 
-.contact-block {
+.contact-block,
+.tools-block {
   width: 100%;
   max-width: min(93.75rem, 92vw);
   height: 100vh;
@@ -1528,7 +1530,8 @@ body {
   z-index: 10;
 }
 
-.contact-head {
+.contact-head,
+.tools-head {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1537,7 +1540,8 @@ body {
   width: 100%;
 }
 
-.contact-sub {
+.contact-sub,
+.tools-sub {
   font-family: var(--font-sans);
   font-size: var(--fs-h2);
   font-weight: 400;
@@ -1547,7 +1551,8 @@ body {
   max-width: 52ch;
 }
 
-.contact-avatar-slot {
+.contact-avatar-slot,
+.tools-avatar-slot {
   width: min(36rem, 80vw);
   height: 42vh;
   min-height: 42vh;
@@ -1557,20 +1562,46 @@ body {
 }
 
 @media (max-height: 800px) and (min-width: 769px) {
-  .contact-avatar-slot {
+  .contact-avatar-slot,
+  .tools-avatar-slot {
     height: 36vh;
     min-height: 36vh;
     max-height: 36vh;
   }
 }
 
-.contact-rows-wrap {
+.contact-rows-wrap,
+.tools-rows-wrap {
   width: 100%;
   max-width: 46rem;
   border-top: 1px solid var(--line);
   display: flex;
   flex-direction: column;
   align-items: stretch;
+}
+
+.tool-row {
+  text-align: left;
+  padding-block: 1.15rem;
+}
+
+.tool-row__meta {
+  font-size: var(--fs-label);
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  margin-top: 0.45rem;
+}
+
+.tool-row__cta {
+  font-size: var(--fs-label);
+  letter-spacing: 0.08em;
+  color: var(--text);
+  transition: color var(--dur-fast) var(--ease);
+}
+
+.tool-row:hover .tool-row__cta,
+.tool-row:focus-visible .tool-row__cta {
+  color: var(--accent);
 }
 
 .footer-line {
@@ -1806,6 +1837,7 @@ body {
 
 .snap-section.section-active .about-col--left,
 .snap-section.section-active .exp-group:nth-of-type(1),
+.snap-section.section-active .tools-rows-wrap,
 .snap-section.section-active .contact-rows-wrap {
   animation: revealItem var(--dur) var(--ease) forwards;
   animation-delay: 180ms;
@@ -1984,6 +2016,7 @@ body {
 
   .about-avatar-slot,
   .exp-avatar-slot,
+  .tools-avatar-slot,
   .contact-avatar-slot,
   .home-avatar-slot {
     display: block;
@@ -2042,6 +2075,7 @@ body {
     flex-wrap: nowrap;
   }
 
+  .tools-rows-wrap,
   .contact-rows-wrap {
     margin-top: var(--s4);
     max-width: 100%;

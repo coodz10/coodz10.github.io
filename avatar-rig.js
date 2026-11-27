@@ -1192,6 +1192,8 @@
       pool = ['rest', 'open', 'neutral'];
     } else if (sectionId === 'esperienze') {
       pool = ['neutral', 'point', 'rest'];
+    } else if (sectionId === 'tools') {
+      pool = ['open', 'neutral', 'rest'];
     } else if (sectionId === 'contatti') {
       pool = ['open', 'neutral'];
     }
@@ -1282,7 +1284,9 @@
         this.holdStartTime = performance.now() / 1000;
       } else if (sectionId === 'esperienze-detail') {
         setPose('point');
-      } else if (sectionId === 'contatti') {
+      } else if (sectionId === 'tools') {
+      pool = ['open', 'neutral', 'rest'];
+    } else if (sectionId === 'contatti') {
         this.triggerWave(2.0);
       }
     }

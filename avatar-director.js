@@ -930,7 +930,7 @@
       readingState.fixationIdx = 0;
       readingState.timer = 0;
       readingState.nextDuration = 1.0;
-    } else if (sectionId === 'esperienze') {
+    } else if (sectionId === 'esperienze' || sectionId === 'tools') {
       rig.setPose('neutral');
       lookMode = 'ambient';
       readingState.active = false;
