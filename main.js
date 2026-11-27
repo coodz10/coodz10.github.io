@@ -2521,7 +2521,7 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
 
     // 2. Smoothly scrub displayed value
     fDisplay += (targetF - fDisplay) * 0.14;
-    fDisplay = Math.max(0, Math.min(3, fDisplay));
+    fDisplay = Math.max(0, Math.min(CONFIG.AVATAR_KEYFRAMES.length - 1, fDisplay));
 
     // 3. Scroll velocity & flight weight (smoothed: fast rise, slow fall ~1s)
     const frameDt = Math.max(0.001, dt);
