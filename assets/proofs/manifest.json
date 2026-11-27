@@ -73,7 +73,24 @@
       "blur": []
     }
   ],
-  "syndicate": [],
+  "syndicate": [
+    {
+      "file": "01.webp",
+      "sm": "01-sm.webp",
+      "w": 1075,
+      "h": 1321,
+      "alt": "",
+      "blur": []
+    },
+    {
+      "file": "02.webp",
+      "sm": "02-sm.webp",
+      "w": 990,
+      "h": 1026,
+      "alt": "",
+      "blur": []
+    }
+  ],
   "meowtools": [
     {
       "file": "01.webp",

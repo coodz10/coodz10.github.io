@@ -121,8 +121,8 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
       expRedisStatus: 'dimesso',
       expElysianRole: 'SS Verified',
       expElysianStatus: 'attivo',
-      expSyndicateRole: 'Support Team',
-      expSyndicateStatus: 'attivo',
+      expSyndicateRole: 'Regulator & Js.SSer ★★★★★',
+      expSyndicateStatus: 'dimesso',
       expMeowtoolsRole: 'Trial ScreenSharer',
       expMeowtoolsStatus: 'attivo',
       expMetaRole: 'Helper ★★★★☆',
@@ -177,8 +177,8 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
       expRedisStatus: 'resigned',
       expElysianRole: 'SS Verified',
       expElysianStatus: 'active',
-      expSyndicateRole: 'Support Team',
-      expSyndicateStatus: 'active',
+      expSyndicateRole: 'Regulator & Js.SSer ★★★★★',
+      expSyndicateStatus: 'resigned',
       expMeowtoolsRole: 'Trial ScreenSharer',
       expMeowtoolsStatus: 'active',
       expMetaRole: 'Helper ★★★★☆',
@@ -319,9 +319,9 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
       index: '02',
       title: 'ScreenShare Syndicate',
       category: 'ds',
-      role: { it: 'Support Team', en: 'Support Team' },
-      stars: '',
-      status: { it: 'attivo', en: 'active' },
+      role: { it: 'Regulator & Js.SSer', en: 'Regulator & Js.SSer' },
+      stars: '★★★★★',
+      status: { it: 'dimesso', en: 'resigned' },
       period: { it: 'da novembre 2026', en: 'since november 2026' },
       inProgress: true,
       noticeTag: { it: 'in lavorazione', en: 'in progress' },
@@ -329,7 +329,7 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
         it: 'I dettagli e la recensione di questa esperienza sono attualmente in fase di stesura.',
         en: 'Details and review for this experience are currently work in progress.'
       },
-      proofCount: 0
+      proofCount: 2
     },
     meowtools: {
       index: '03',
