@@ -81,9 +81,8 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
     AUDIO_VOLUME: 0.75,
     AUDIO_GAIN: 0.84,
     PLAYLIST: [
-      { name: 'dorado', src: 'music/dorado.mp3' },
-      { name: '30C', src: 'music/30C.mp3' },
-      { name: 'Grinch3', src: 'music/Grinch3.mp3' }
+      { name: 'blun7 a swishland', src: 'music/blun7 a swishland.mp3' },
+      { name: 'YOSHI', src: 'music/YOSHI.mp3' }
     ]
   };
 
