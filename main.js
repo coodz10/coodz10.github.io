@@ -4732,6 +4732,9 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
     if (window.__coUpdateAudioUI) {
       window.__coUpdateAudioUI();
     }
+    if (window.__coUpdateVisitCounterUI) {
+      window.__coUpdateVisitCounterUI();
+    }
 
     // If an experience detail is open, immediately re-render it with new language
     if (activeDetailId) {
@@ -5459,8 +5462,44 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
     });
   }
 
+  function initVisitCounter() {
+    const wrap = document.getElementById('visit-counter-wrap');
+    const valEl = document.getElementById('visit-counter-val');
+    if (!wrap || !valEl) return;
+
+    let lastCount = null;
+    const renderCount = () => {
+      if (typeof lastCount !== 'number' || !Number.isFinite(lastCount)) return;
+      const locale = currentLang === 'it' ? 'it-IT' : 'en-US';
+      const unit = currentLang === 'it' ? (lastCount === 1 ? 'visita' : 'visite') : (lastCount === 1 ? 'visit' : 'visits');
+      valEl.textContent = `${lastCount.toLocaleString(locale)} ${unit}`;
+      wrap.hidden = false;
+    };
+    window.__coUpdateVisitCounterUI = renderCount;
+
+    const host = window.location.hostname;
+    const isLocal = !host || host === 'localhost' || host === '127.0.0.1' || window.location.protocol === 'file:';
+    const alreadyCounted = safeStorageGet('session', 'coodz_visit_counted') === '1';
+    const action = (!isLocal && !alreadyCounted) ? 'hit' : 'get';
+    const endpoint = `https://abacus.jasoncameron.dev/${action}/coodz10.github.io/visits`;
+
+    fetch(endpoint, { method: 'GET', cache: 'no-store' })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (data && typeof data.value === 'number') {
+          if (action === 'hit') {
+            safeStorageSet('session', 'coodz_visit_counted', '1');
+          }
+          lastCount = data.value;
+          renderCount();
+        }
+      })
+      .catch(() => { });
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
     initAudio();
+    initVisitCounter();
     initGateAndIntro();
     initTitleHoverScramble();
     initAvatar();
