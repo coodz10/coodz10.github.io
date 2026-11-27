@@ -361,33 +361,62 @@
     </section>
 
     <section id="tools" class="snap-section section-tools">
-      <div class="tools-block">
-        <header class="section-head tools-head">
-          <h1 class="section-head__title" data-i18n="toolsTitle">Tools</h1>
-          <p class="tools-sub" data-i18n="toolsSub">
-            Utility sviluppate per analisi forense digitale e ScreenShare.
-          </p>
-        </header>
+      <div class="tools-shell">
+        <div class="tools-main-col">
+          <header class="tools-head">
+            <h1 class="section-head__title" data-i18n="toolsTitle">Tools</h1>
+            <p class="tools-sub" data-i18n="toolsSub">
+              Utility sviluppate per analisi forense digitale e ScreenShare.
+            </p>
+          </header>
 
-        <div class="avatar-slot tools-avatar-slot" aria-hidden="true"></div>
+          <article class="tool-showcase">
+            <div class="tool-showcase__bar mono">
+              <span>DUMPSIFT · WIN32</span>
+              <span>READ-ONLY</span>
+            </div>
 
-        <div class="tools-rows-wrap">
-          <a href="https://github.com/coodz10/DumpSift" target="_blank" rel="noopener noreferrer"
-            class="row-link tool-row">
-            <div class="row-link__left">
-              <div class="row-link__meta">
-                <h2 class="row-link__title">DumpSift</h2>
-                <p class="row-link__sub" data-i18n="toolDumpSiftDesc">
-                  Searcher Windows minimal e read-only per memory dump e kernel dump multi-GB
-                </p>
-                <p class="tool-row__meta mono">C++ · Windows · Read-Only · github.com/coodz10</p>
+            <div class="tool-showcase__body">
+              <div class="tool-showcase__title-row">
+                <h2 class="tool-showcase__name">DumpSift</h2>
+                <span class="tool-showcase__lang mono">C++</span>
+              </div>
+              <p class="tool-showcase__desc" data-i18n="toolDumpSiftDesc">
+                Searcher Windows minimal e read-only per memory dump e kernel dump multi-GB
+              </p>
+
+              <div class="tool-showcase__specs mono">
+                <div class="tool-spec">
+                  <span class="tool-spec__label" data-i18n="toolSpecTargetLabel">TARGET</span>
+                  <span class="tool-spec__val" data-i18n="toolSpecTargetVal">Dump multi-GB</span>
+                </div>
+                <div class="tool-spec">
+                  <span class="tool-spec__label" data-i18n="toolSpecModeLabel">ACCESSO</span>
+                  <span class="tool-spec__val" data-i18n="toolSpecModeVal">Sola lettura</span>
+                </div>
+                <div class="tool-spec">
+                  <span class="tool-spec__label" data-i18n="toolSpecScopeLabel">USO</span>
+                  <span class="tool-spec__val" data-i18n="toolSpecScopeVal">Kernel &amp; Memory</span>
+                </div>
+              </div>
+
+              <div class="tool-showcase__cli mono" aria-hidden="true">
+                <div class="tool-cli__line"><span class="tool-cli__prompt">&gt;</span> dumpsift.exe memory.dmp --scan</div>
+                <div class="tool-cli__line tool-cli__line--out">[ok] mapped 14.2 GB · zero-write handle</div>
               </div>
             </div>
-            <div class="row-link__right mono">
-              <span class="tool-row__cta" data-i18n="toolDumpSiftAction">[ apri su github ]</span>
-              <span class="row-link__arrow" aria-hidden="true">&rarr;</span>
-            </div>
-          </a>
+
+            <a href="https://github.com/coodz10/DumpSift" target="_blank" rel="noopener noreferrer"
+              class="tool-showcase__footer mono">
+              <span class="tool-showcase__repo">coodz10 / DumpSift</span>
+              <span class="tool-showcase__cta"><span data-i18n="toolDumpSiftAction">[ apri repository ]</span> <span
+                  class="row-link__arrow" aria-hidden="true">&rarr;</span></span>
+            </a>
+          </article>
+        </div>
+
+        <div class="tools-avatar-col">
+          <div class="avatar-slot tools-avatar-slot" aria-hidden="true"></div>
         </div>
       </div>
     </section>
