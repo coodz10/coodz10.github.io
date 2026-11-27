@@ -5467,6 +5467,7 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
     const valEl = document.getElementById('visit-counter-val');
     if (!wrap || !valEl) return;
 
+    const VISIT_OFFSET = 116;
     let lastCount = null;
     const renderCount = () => {
       if (typeof lastCount !== 'number' || !Number.isFinite(lastCount)) return;
@@ -5490,7 +5491,7 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
           if (action === 'hit') {
             safeStorageSet('session', 'coodz_visit_counted', '1');
           }
-          lastCount = data.value;
+          lastCount = VISIT_OFFSET + data.value;
           renderCount();
         }
       })
