@@ -122,6 +122,8 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
       expRedisStatus: 'dimesso',
       expElysianRole: 'SS Verified',
       expElysianStatus: 'attivo',
+      expElysian19Role: 'SS Verified',
+      expElysian19Status: 'attivo',
       expSyndicateRole: 'Regulator & Js.SSer ★★★★★',
       expSyndicateStatus: 'dimesso',
       expMeowtoolsRole: 'Mod · SS Tester · Trial ScreenSharer · Beta Tester',
@@ -188,6 +190,8 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
       expRedisStatus: 'resigned',
       expElysianRole: 'SS Verified',
       expElysianStatus: 'active',
+      expElysian19Role: 'SS Verified',
+      expElysian19Status: 'active',
       expSyndicateRole: 'Regulator & Js.SSer ★★★★★',
       expSyndicateStatus: 'resigned',
       expMeowtoolsRole: 'Mod · SS Tester · Trial ScreenSharer · Beta Tester',
@@ -322,7 +326,7 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
     },
     elysian: {
       index: '01',
-      title: 'Elysian Tierlist',
+      title: 'TierTests Elysian',
       category: 'ds',
       role: { it: 'SS Verified', en: 'SS Verified' },
       stars: '',
@@ -335,6 +339,22 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
         en: 'Details and review for this experience are currently work in progress.'
       },
       proofCount: 1
+    },
+    elysian19: {
+      index: '02',
+      title: 'Elysian TierList 1.9+',
+      category: 'ds',
+      role: { it: 'SS Verified', en: 'SS Verified' },
+      stars: '',
+      status: { it: 'attivo', en: 'active' },
+      period: { it: 'da novembre 2026', en: 'since november 2026' },
+      inProgress: true,
+      noticeTag: { it: 'in lavorazione', en: 'in progress' },
+      noticeText: {
+        it: 'I dettagli e la recensione di questa esperienza sono attualmente in fase di stesura.',
+        en: 'Details and review for this experience are currently work in progress.'
+      },
+      proofCount: 0
     },
     syndicate: {
       index: '02',
