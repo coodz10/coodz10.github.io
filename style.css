@@ -1622,6 +1622,14 @@ body {
   margin-top: 0.2rem;
 }
 
+.ranking-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem 1.25rem;
+  margin-top: 0.75rem;
+}
+
 .ranking-avatar-slot {
   width: min(32rem, 80vw);
   height: 36vh;

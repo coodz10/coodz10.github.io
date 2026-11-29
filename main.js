@@ -142,10 +142,12 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
       expFruitRole: 'Helper · SS Verified ★☆☆☆☆',
       expFruitStatus: 'dimesso',
       rankingTitle: 'Ranking',
-      rankingSub: 'Posizionamento attuale nella Tierlist degli ScreenSharer.',
-      rankingTag: 'SS TIERLIST · CLASSIFICA GENERALE',
-      rankingTierName: 'Top 3 ScreenSharer',
-      rankingMeta: 'POSIZIONE ATTUALE · AGGIORNATO NOVEMBRE 2026',
+      rankingSub: 'Classifica ufficiale su SSTiers.cc — Screensharing & Digital Forensics.',
+      rankingTag: 'SSTIERS.CC · BY MEOWTOOLS',
+      rankingTierName: 'Rank B · 217 ELO',
+      rankingMeta: 'EU · VALUTAZIONE 17/25 · NOVEMBRE 2026',
+      rankingProofsBtn: '[ apri prove · 2 ]',
+      rankingSiteBtn: '[ apri sstiers.cc → ]',
       toolsTitle: 'Tools',
       toolsSub: 'Utility sviluppate per analisi forense digitale e ScreenShare.',
       toolDumpSiftDesc: 'Searcher Windows minimal e read-only per memory dump e kernel dump multi-GB',
@@ -221,10 +223,12 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
       expFruitRole: 'Helper · SS Verified ★☆☆☆☆',
       expFruitStatus: 'resigned',
       rankingTitle: 'Ranking',
-      rankingSub: 'Current placement in the ScreenSharer Tierlist.',
-      rankingTag: 'SS TIERLIST · OVERALL RANKING',
-      rankingTierName: 'Top 3 ScreenSharer',
-      rankingMeta: 'CURRENT POSITION · UPDATED NOVEMBER 2026',
+      rankingSub: 'Official ranking on SSTiers.cc — Screensharing & Digital Forensics.',
+      rankingTag: 'SSTIERS.CC · BY MEOWTOOLS',
+      rankingTierName: 'Rank B · 217 ELO',
+      rankingMeta: 'EU · EVALUATION 17/25 · NOVEMBER 2026',
+      rankingProofsBtn: '[ open proofs · 2 ]',
+      rankingSiteBtn: '[ open sstiers.cc → ]',
       toolsTitle: 'Tools',
       toolsSub: 'Utilities built for digital forensics and ScreenSharing.',
       toolDumpSiftDesc: 'Minimal, read-only Windows searcher for multi-GB memory and kernel dumps',
@@ -4276,7 +4280,7 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
   }
 
   function openProofsModal(key, initialOneBasedIndex = 1, updateHistory = true, openerEl = null) {
-    const exp = EXPERIENCE_DETAILS[key];
+    const exp = EXPERIENCE_DETAILS[key] || (key === 'ranking' ? { title: 'SSTiers.cc', proofCount: 2 } : null);
     const modal = document.getElementById('proofs-modal');
     if (!exp || !exp.proofCount || !modal) return;
 
@@ -5649,6 +5653,13 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
     initNavigation();
     initExperienceCards();
     initProofsModal();
+    const rankingProofsBtn = document.getElementById('ranking-proofs-btn');
+    if (rankingProofsBtn) {
+      rankingProofsBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        openProofsModal('ranking', 1, false, rankingProofsBtn);
+      });
+    }
     initScrollProgress();
     initKeyboardNav();
     initSectionObserver();
