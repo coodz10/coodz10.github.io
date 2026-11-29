@@ -1525,6 +1525,112 @@ body {
   padding-bottom: 0.5rem;
 }
 
+.section-ranking {
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 var(--page-pad);
+  position: relative;
+}
+
+.ranking-shell {
+  width: 100%;
+  max-width: min(93.75rem, 92vw);
+  height: 100vh;
+  height: 100dvh;
+  margin-inline: auto;
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  row-gap: clamp(1.25rem, 2.5vh, 2.25rem);
+  align-items: center;
+  justify-items: center;
+  text-align: center;
+  padding-top: max(5.25rem, 9vh);
+  padding-bottom: 3vh;
+  position: relative;
+  z-index: 10;
+}
+
+.ranking-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.ranking-sub {
+  font-family: var(--font-sans);
+  font-size: var(--fs-lead);
+  font-weight: 400;
+  color: var(--text-soft);
+  line-height: 1.45;
+  max-width: 44ch;
+}
+
+.ranking-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1.5rem, 3vw, 3rem);
+  padding-block: 1.5rem;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  width: min(100%, 46rem);
+}
+
+.ranking-num {
+  font-family: var(--font-mono);
+  font-size: clamp(3.5rem, 6vw, 5.5rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--text);
+  flex-shrink: 0;
+}
+
+.ranking-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 0.35rem;
+  padding-left: clamp(1.5rem, 3vw, 3rem);
+  border-left: 1px solid var(--line);
+}
+
+.ranking-tag {
+  font-size: var(--fs-label);
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.ranking-tier-name {
+  font-family: var(--font-sans);
+  font-size: var(--fs-h1);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  line-height: 1.1;
+}
+
+.ranking-meta {
+  font-size: var(--fs-label);
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  margin-top: 0.2rem;
+}
+
+.ranking-avatar-slot {
+  width: min(32rem, 80vw);
+  height: 36vh;
+  min-height: 30vh;
+  max-height: 40vh;
+  justify-self: center;
+  align-self: center;
+}
+
 .section-tools {
   height: 100vh;
   height: 100dvh;
@@ -1959,6 +2065,7 @@ body {
 
 .snap-section.section-active .about-head,
 .snap-section.section-active .exp-head,
+.snap-section.section-active .ranking-head,
 .snap-section.section-active .tools-head,
 .snap-section.section-active .contact-head {
   animation: revealItem var(--dur) var(--ease) forwards;
@@ -1972,6 +2079,7 @@ body {
 
 .snap-section.section-active .about-col--left,
 .snap-section.section-active .exp-group:nth-of-type(1),
+.snap-section.section-active .ranking-stage,
 .snap-section.section-active .tools-list,
 .snap-section.section-active .contact-rows-wrap {
   animation: revealItem var(--dur) var(--ease) forwards;
@@ -2161,6 +2269,7 @@ body {
 
   .about-avatar-slot,
   .exp-avatar-slot,
+  .ranking-avatar-slot,
   .tools-avatar-slot,
   .contact-avatar-slot,
   .home-avatar-slot {
@@ -2218,6 +2327,21 @@ body {
   .exp-category-tabs {
     gap: var(--s3);
     flex-wrap: nowrap;
+  }
+
+  .ranking-stage {
+    flex-direction: column;
+    text-align: center;
+    gap: 1rem;
+  }
+
+  .ranking-info {
+    align-items: center;
+    text-align: center;
+    padding-left: 0;
+    border-left: none;
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
   }
 
   .tools-shell {

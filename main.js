@@ -68,6 +68,7 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
       { id: 'home', x: 0, y: -17, scale: 0.62, scaleMobile: 0.46, yaw: 0.1, roll: 0, xMobile: 0, yMobile: -17 },
       { id: 'chi_sono', x: 0, y: 7, scale: 0.56, scaleMobile: 0.36, yaw: 0.0, roll: 0, xMobile: 0, yMobile: -15 },
       { id: 'esperienze', x: -25, y: 8, scale: 0.50, scaleMobile: 0.36, yaw: 0.45, roll: 0, xMobile: 0, yMobile: -15 },
+      { id: 'ranking', x: 0, y: 8, scale: 0.42, scaleMobile: 0.34, yaw: 0.0, roll: 0, xMobile: 0, yMobile: -16 },
       { id: 'tools', x: 24, y: 4, scale: 0.48, scaleMobile: 0.34, yaw: -0.45, roll: 0, xMobile: 0, yMobile: -16 },
       { id: 'contatti', x: 0, y: -8, scale: 0.35, scaleMobile: 0.30, yaw: 0.0, roll: 0, xMobile: 0, yMobile: -18 }
     ],
@@ -140,6 +141,11 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
       expPixyStatus: 'dimesso',
       expFruitRole: 'Helper · SS Verified ★☆☆☆☆',
       expFruitStatus: 'dimesso',
+      rankingTitle: 'Ranking',
+      rankingSub: 'Posizionamento attuale nella Tierlist degli ScreenSharer.',
+      rankingTag: 'SS TIERLIST · CLASSIFICA GENERALE',
+      rankingTierName: 'Top 3 ScreenSharer',
+      rankingMeta: 'POSIZIONE ATTUALE · AGGIORNATO NOVEMBRE 2026',
       toolsTitle: 'Tools',
       toolsSub: 'Utility sviluppate per analisi forense digitale e ScreenShare.',
       toolDumpSiftDesc: 'Searcher Windows minimal e read-only per memory dump e kernel dump multi-GB',
@@ -214,6 +220,11 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
       expPixyStatus: 'resigned',
       expFruitRole: 'Helper · SS Verified ★☆☆☆☆',
       expFruitStatus: 'resigned',
+      rankingTitle: 'Ranking',
+      rankingSub: 'Current placement in the ScreenSharer Tierlist.',
+      rankingTag: 'SS TIERLIST · OVERALL RANKING',
+      rankingTierName: 'Top 3 ScreenSharer',
+      rankingMeta: 'CURRENT POSITION · UPDATED NOVEMBER 2026',
       toolsTitle: 'Tools',
       toolsSub: 'Utilities built for digital forensics and ScreenSharing.',
       toolDumpSiftDesc: 'Minimal, read-only Windows searcher for multi-GB memory and kernel dumps',
@@ -2179,6 +2190,7 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
     home: null,
     chi_sono: null,
     esperienze: null,
+    ranking: null,
     tools: null,
     contatti: null
   };
@@ -2278,6 +2290,7 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
     { id: 'home', x: 0, y: 0, scale: 0.5, yaw: 0, roll: 0 },
     { id: 'chi_sono', x: 0, y: 0, scale: 0.5, yaw: 0, roll: 0 },
     { id: 'esperienze', x: 0, y: 0, scale: 0.5, yaw: 0, roll: 0 },
+    { id: 'ranking', x: 0, y: 0, scale: 0.5, yaw: 0, roll: 0 },
     { id: 'tools', x: 0, y: 0, scale: 0.5, yaw: 0, roll: 0 },
     { id: 'contatti', x: 0, y: 0, scale: 0.5, yaw: 0, roll: 0 }
   ];
@@ -2299,6 +2312,7 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
       { id: 'home', el: document.getElementById('home'), slotSelector: '.home-avatar-slot' },
       { id: 'chi_sono', el: document.getElementById('chi_sono'), slotSelector: '.about-avatar-slot' },
       { id: 'esperienze', el: document.getElementById('esperienze'), slotSelector: '.exp-avatar-slot' },
+      { id: 'ranking', el: document.getElementById('ranking'), slotSelector: '.ranking-avatar-slot' },
       { id: 'tools', el: document.getElementById('tools'), slotSelector: '.tools-avatar-slot' },
       { id: 'contatti', el: document.getElementById('contatti'), slotSelector: '.contact-avatar-slot' }
     ];
@@ -2579,6 +2593,7 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
         chi_sono: 'coodz_10 · chi sono',
         esperienze: 'coodz_10 · esperienze',
         'esperienze-detail': 'coodz_10 · esperienze',
+        ranking: 'coodz_10 · ranking',
         tools: 'coodz_10 · tools',
         contatti: 'coodz_10 · contatti'
       },
@@ -2587,6 +2602,7 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
         chi_sono: 'coodz_10 · about me',
         esperienze: 'coodz_10 · experience',
         'esperienze-detail': 'coodz_10 · experience',
+        ranking: 'coodz_10 · ranking',
         tools: 'coodz_10 · tools',
         contatti: 'coodz_10 · contact'
       }
@@ -2814,7 +2830,7 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
 
     const stage = document.getElementById('avatar-stage');
     if (stage) {
-      stage.classList.remove('state-home', 'state-chi_sono', 'state-esperienze', 'state-esperienze-detail', 'state-tools', 'state-contatti');
+      stage.classList.remove('state-home', 'state-chi_sono', 'state-esperienze', 'state-esperienze-detail', 'state-ranking', 'state-tools', 'state-contatti');
       stage.classList.add(`state-${state}`);
     }
 
@@ -5521,7 +5537,7 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
   }
 
   function initKeyboardNav() {
-    const sectionIds = ['home', 'chi_sono', 'esperienze', 'tools', 'contatti'];
+    const sectionIds = ['home', 'chi_sono', 'esperienze', 'ranking', 'tools', 'contatti'];
     let isNavigating = false;
 
     window.addEventListener('keydown', (e) => {
