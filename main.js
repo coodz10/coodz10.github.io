@@ -354,7 +354,7 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
         it: 'I dettagli e la recensione di questa esperienza sono attualmente in fase di stesura.',
         en: 'Details and review for this experience are currently work in progress.'
       },
-      proofCount: 0
+      proofCount: 1
     },
     syndicate: {
       index: '02',
