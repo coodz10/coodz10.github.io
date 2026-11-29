@@ -3791,7 +3791,7 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
     detailView.setAttribute('aria-hidden', 'true');
 
     cardsView.classList.add('view-hidden');
-    cardsView.style.display = 'block';
+    cardsView.style.display = '';
     cardsView.setAttribute('aria-hidden', 'false');
     void cardsView.offsetWidth;
 
