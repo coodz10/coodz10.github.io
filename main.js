@@ -4617,6 +4617,24 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
   }
 
   function initExperienceCards() {
+    function sortExperienceRows() {
+      document.querySelectorAll('.exp-group .cards-list').forEach((list) => {
+        const rows = Array.from(list.querySelectorAll('.row-link'));
+        const isActiveRow = (row) => {
+          const key = row.getAttribute('data-exp');
+          const detail = key ? EXPERIENCE_DETAILS[key] : null;
+          if (detail && detail.status && detail.status.en) {
+            return detail.status.en === 'active';
+          }
+          return !!row.querySelector('.status--active');
+        };
+        const activeRows = rows.filter(isActiveRow);
+        const inactiveRows = rows.filter((r) => !isActiveRow(r));
+        [...activeRows, ...inactiveRows].forEach((row) => list.appendChild(row));
+      });
+    }
+    sortExperienceRows();
+
     // Experience Category Filter Tabs (Tutto / Minecraft / Discord)
     const tabBtns = document.querySelectorAll('.filter-tab, .exp-tab-btn, [data-filter]');
     const expGroups = document.querySelectorAll('.exp-group');

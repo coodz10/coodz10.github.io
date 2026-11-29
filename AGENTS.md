@@ -5,6 +5,8 @@
 - Nella pagina delle esperienze (`experiences.html`), sia nella sezione **Attivo** che in **Esperienze Passate**:
   - Mostrare **SEMPRE PRIMA i server Minecraft** (quelli con `MC` o server di Minecraft, es. `RedisMC`, `MetaMc`, `PixyMC`).
   - Mostrare **DOPO tutto il resto** (es. tierlist come `Elysian Tierlist`, community o altri ruoli non-server Minecraft).
+- In `index.html` / `main.js` (sezione `#esperienze`), all'interno di ciascun gruppo (`MINECRAFT` e `DISCORD · DS`):
+  - Le esperienze **attive** (`attivo` / `active`) devono stare **SEMPRE IN ALTO**, prima di quelle **dimesse** (`dimesso` / `resigned`), che vanno **SEMPRE IN FONDO** (gestito anche automaticamente da `sortExperienceRows()` in `main.js`).
 
 ## 2. Git Commit & Push Automatico
 
