@@ -135,6 +135,10 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
       expMinemanStatus: 'attivo',
       expMinberryRole: 'ScreenSharer',
       expMinberryStatus: 'attivo',
+      expRedflagRole: 'Skilled SSer · Staff',
+      expRedflagStatus: 'attivo',
+      expPikabwRole: 'ScreenSharer',
+      expPikabwStatus: 'attivo',
       expMetaRole: 'Helper ★★★★☆',
       expMetaStatus: 'dimesso',
       expPixyRole: 'Owner · SS Manager ★★★★☆',
@@ -216,6 +220,10 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
       expMinemanStatus: 'active',
       expMinberryRole: 'ScreenSharer',
       expMinberryStatus: 'active',
+      expRedflagRole: 'Skilled SSer · Staff',
+      expRedflagStatus: 'active',
+      expPikabwRole: 'ScreenSharer',
+      expPikabwStatus: 'active',
       expMetaRole: 'Helper ★★★★☆',
       expMetaStatus: 'resigned',
       expPixyRole: 'Owner · SS Manager ★★★★☆',
@@ -455,6 +463,38 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
       stars: '',
       status: { it: 'attivo', en: 'active' },
       period: { it: 'da novembre 2026', en: 'since november 2026' },
+      inProgress: true,
+      noticeTag: { it: 'in lavorazione', en: 'in progress' },
+      noticeText: {
+        it: 'I dettagli e la recensione di questa esperienza sono attualmente in fase di stesura.',
+        en: 'Details and review for this experience are currently work in progress.'
+      },
+      proofCount: 1
+    },
+    redflag: {
+      index: '07',
+      title: 'Red Flag Detection',
+      category: 'ds',
+      role: { it: 'Skilled SSer · Staff', en: 'Skilled SSer · Staff' },
+      stars: '',
+      status: { it: 'attivo', en: 'active' },
+      period: { it: 'da dicembre 2026', en: 'since december 2026' },
+      inProgress: true,
+      noticeTag: { it: 'in lavorazione', en: 'in progress' },
+      noticeText: {
+        it: 'I dettagli e la recensione di questa esperienza sono attualmente in fase di stesura.',
+        en: 'Details and review for this experience are currently work in progress.'
+      },
+      proofCount: 1
+    },
+    pikabw: {
+      index: '08',
+      title: 'Pika RBW',
+      category: 'ds',
+      role: { it: 'ScreenSharer', en: 'ScreenSharer' },
+      stars: '',
+      status: { it: 'attivo', en: 'active' },
+      period: { it: 'da dicembre 2026', en: 'since december 2026' },
       inProgress: true,
       noticeTag: { it: 'in lavorazione', en: 'in progress' },
       noticeText: {

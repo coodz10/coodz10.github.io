@@ -141,6 +141,26 @@
       "blur": []
     }
   ],
+  "redflag": [
+    {
+      "file": "01.webp",
+      "sm": "01-sm.webp",
+      "w": 795,
+      "h": 1006,
+      "alt": "",
+      "blur": []
+    }
+  ],
+  "pikabw": [
+    {
+      "file": "01.webp",
+      "sm": "01-sm.webp",
+      "w": 885,
+      "h": 1380,
+      "alt": "",
+      "blur": []
+    }
+  ],
   "ranking": [
     {
       "file": "01.webp",
