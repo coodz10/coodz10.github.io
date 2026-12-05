@@ -125,8 +125,8 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
       expElysianStatus: 'attivo',
       expElysian19Role: 'Admin · Head SS',
       expElysian19Status: 'attivo',
-      expSyndicateRole: 'Regulator & Js.SSer ★★★★★',
-      expSyndicateStatus: 'dimesso',
+      expSyndicateRole: 'Sr. ScreenSharer',
+      expSyndicateStatus: 'attivo',
       expMeowtoolsRole: 'Mod · SS Tester · ScreenSharer · Beta Tester',
       expMeowtoolsStatus: 'attivo',
       expVigilRole: 'Jr ScreenSharer',
@@ -212,8 +212,8 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
       expElysianStatus: 'active',
       expElysian19Role: 'Admin · Head SS',
       expElysian19Status: 'active',
-      expSyndicateRole: 'Regulator & Js.SSer ★★★★★',
-      expSyndicateStatus: 'resigned',
+      expSyndicateRole: 'Sr. ScreenSharer',
+      expSyndicateStatus: 'active',
       expMeowtoolsRole: 'Mod · SS Tester · ScreenSharer · Beta Tester',
       expMeowtoolsStatus: 'active',
       expVigilRole: 'Jr ScreenSharer',
@@ -399,9 +399,9 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
       index: '02',
       title: 'ScreenShare Syndicate',
       category: 'ds',
-      role: { it: 'Regulator & Js.SSer', en: 'Regulator & Js.SSer' },
-      stars: '★★★★★',
-      status: { it: 'dimesso', en: 'resigned' },
+      role: { it: 'Sr. ScreenSharer', en: 'Sr. ScreenSharer' },
+      stars: '',
+      status: { it: 'attivo', en: 'active' },
       period: { it: 'da novembre 2026', en: 'since november 2026' },
       inProgress: true,
       noticeTag: { it: 'in lavorazione', en: 'in progress' },
@@ -409,7 +409,7 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
         it: 'I dettagli e la recensione di questa esperienza sono attualmente in fase di stesura.',
         en: 'Details and review for this experience are currently work in progress.'
       },
-      proofCount: 2
+      proofCount: 3
     },
     meowtools: {
       index: '03',
