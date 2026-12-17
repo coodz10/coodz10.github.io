@@ -97,6 +97,8 @@
       <a href="#home" class="nav-link active" data-i18n="navHome">[ home ]</a>
       <a href="#chi_sono" class="nav-link" data-i18n="navAbout">[ chi sono ]</a>
       <a href="#esperienze" class="nav-link" data-i18n="navExp">[ esperienze ]</a>
+      <a href="#ranking" class="nav-link" data-i18n="navRanking">[ ranking ]</a>
+      <a href="#tools" class="nav-link" data-i18n="navTools">[ tools ]</a>
       <a href="#contatti" class="nav-link" data-i18n="navContact">[ contatti ]</a>
       <span id="nav-indicator" class="nav-indicator"></span>
     </div>
@@ -148,9 +150,11 @@
 
   <div id="mobile-menu" class="mobile-menu mono">
     <div class="mobile-menu-links">
-      <a href="#home" class="mobile-link" data-i18n="navHome">[ home ]</a>
+      <a href="#home" class="mobile-link active" data-i18n="navHome">[ home ]</a>
       <a href="#chi_sono" class="mobile-link" data-i18n="navAbout">[ chi sono ]</a>
       <a href="#esperienze" class="mobile-link" data-i18n="navExp">[ esperienze ]</a>
+      <a href="#ranking" class="mobile-link" data-i18n="navRanking">[ ranking ]</a>
+      <a href="#tools" class="mobile-link" data-i18n="navTools">[ tools ]</a>
       <a href="#contatti" class="mobile-link" data-i18n="navContact">[ contatti ]</a>
     </div>
   </div>
@@ -507,13 +511,15 @@
     </section>
 
     <section id="ranking" class="snap-section section-ranking">
-      <div class="ranking-shell">
-        <header class="ranking-head">
+      <div class="section-block ranking-shell">
+        <header class="section-head section-head--center ranking-head">
           <h1 class="section-head__title" data-i18n="rankingTitle">Ranking</h1>
           <p class="ranking-sub" data-i18n="rankingSub">
             Classifica ufficiale su SSTiers.cc · Screensharing &amp; Digital Forensics.
           </p>
         </header>
+
+        <div class="avatar-slot ranking-avatar-slot" aria-hidden="true"></div>
 
         <div class="ranking-stage">
           <div class="ranking-info">
@@ -528,38 +534,32 @@
             </div>
           </div>
         </div>
-
-        <div class="avatar-slot ranking-avatar-slot" aria-hidden="true"></div>
       </div>
     </section>
 
     <section id="tools" class="snap-section section-tools">
-      <div class="tools-shell">
-        <div class="tools-main-col">
-          <header class="tools-head">
-            <h1 class="section-head__title" data-i18n="toolsTitle">Tools</h1>
-            <p class="tools-sub" data-i18n="toolsSub">
-              Utility sviluppate per analisi forense digitale e ScreenShare.
+      <div class="section-block tools-shell">
+        <header class="section-head section-head--center tools-head">
+          <h1 class="section-head__title" data-i18n="toolsTitle">Tools</h1>
+          <p class="tools-sub" data-i18n="toolsSub">
+            Utility sviluppate per analisi forense digitale e ScreenShare.
+          </p>
+        </header>
+
+        <div class="avatar-slot tools-avatar-slot" aria-hidden="true"></div>
+
+        <div class="tools-list">
+          <a href="https://github.com/coodz10/DumpSift" target="_blank" rel="noopener noreferrer" class="tool-entry">
+            <span class="tool-entry__meta mono">C++ · WINDOWS · READ-ONLY</span>
+            <div class="tool-entry__row">
+              <h2 class="tool-entry__title">DumpSift</h2>
+              <span class="tool-entry__cta mono"><span data-i18n="toolDumpSiftAction">[ apri su github ]</span> <span
+                  class="row-link__arrow" aria-hidden="true">&rarr;</span></span>
+            </div>
+            <p class="tool-entry__desc" data-i18n="toolDumpSiftDesc">
+              Searcher Windows minimal e read-only per memory dump e kernel dump multi-GB
             </p>
-          </header>
-
-          <div class="tools-list">
-            <a href="https://github.com/coodz10/DumpSift" target="_blank" rel="noopener noreferrer" class="tool-entry">
-              <span class="tool-entry__meta mono">C++ · WINDOWS · READ-ONLY</span>
-              <div class="tool-entry__row">
-                <h2 class="tool-entry__title">DumpSift</h2>
-                <span class="tool-entry__cta mono"><span data-i18n="toolDumpSiftAction">[ apri su github ]</span> <span
-                    class="row-link__arrow" aria-hidden="true">&rarr;</span></span>
-              </div>
-              <p class="tool-entry__desc" data-i18n="toolDumpSiftDesc">
-                Searcher Windows minimal e read-only per memory dump e kernel dump multi-GB
-              </p>
-            </a>
-          </div>
-        </div>
-
-        <div class="tools-avatar-col">
-          <div class="avatar-slot tools-avatar-slot" aria-hidden="true"></div>
+          </a>
         </div>
       </div>
     </section>

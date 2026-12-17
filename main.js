@@ -68,8 +68,8 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
       { id: 'home', x: 0, y: -17, scale: 0.62, scaleMobile: 0.46, yaw: 0.1, roll: 0, xMobile: 0, yMobile: -17 },
       { id: 'chi_sono', x: 0, y: 7, scale: 0.56, scaleMobile: 0.36, yaw: 0.0, roll: 0, xMobile: 0, yMobile: -15 },
       { id: 'esperienze', x: -25, y: 8, scale: 0.50, scaleMobile: 0.36, yaw: 0.45, roll: 0, xMobile: 0, yMobile: -15 },
-      { id: 'ranking', x: 0, y: 8, scale: 0.42, scaleMobile: 0.34, yaw: 0.0, roll: 0, xMobile: 0, yMobile: -16 },
-      { id: 'tools', x: 24, y: 4, scale: 0.48, scaleMobile: 0.34, yaw: -0.45, roll: 0, xMobile: 0, yMobile: -16 },
+      { id: 'ranking', x: 0, y: -4, scale: 0.38, scaleMobile: 0.32, yaw: 0.0, roll: 0, xMobile: 0, yMobile: -16 },
+      { id: 'tools', x: 0, y: -4, scale: 0.38, scaleMobile: 0.32, yaw: 0.0, roll: 0, xMobile: 0, yMobile: -16 },
       { id: 'contatti', x: 0, y: -8, scale: 0.35, scaleMobile: 0.30, yaw: 0.0, roll: 0, xMobile: 0, yMobile: -18 }
     ],
     FLIGHT_ARC_X: 9,           // Extra arc horizontal offset in vw
@@ -102,6 +102,7 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
       navHome: '[ home ]',
       navAbout: '[ chi sono ]',
       navExp: '[ esperienze ]',
+      navRanking: '[ ranking ]',
       navTools: '[ tools ]',
       navContact: '[ contatti ]',
       scrollHint: '[ SCROLL ]',
@@ -194,6 +195,8 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
       navHome: '[ home ]',
       navAbout: '[ about me ]',
       navExp: '[ experience ]',
+      navRanking: '[ ranking ]',
+      navTools: '[ tools ]',
       navContact: '[ contact ]',
       scrollHint: '[ SCROLL ]',
       aboutTitle: 'About me',
@@ -2458,8 +2461,8 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
 
       let scale = 0.5;
       if (baseH > 0 && slotRect.height > 0) {
-        const scaleH = (slotRect.height * 0.96) / baseH;
-        const scaleW = (slotRect.width > 0) ? (slotRect.width / baseW) : scaleH;
+        const scaleH = (slotRect.height * 0.86) / baseH;
+        const scaleW = (slotRect.width > 0) ? ((slotRect.width * 0.86) / baseW) : scaleH;
         scale = Math.min(scaleH, scaleW);
       }
       scale = Math.max(0.20, Math.min(1.15, scale));
@@ -4968,6 +4971,10 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
     });
 
     document.querySelectorAll('.mobile-link').forEach((link) => {
+      link.classList.toggle('active', link.getAttribute('href') === `#${lookupId}`);
+    });
+
+    document.querySelectorAll('.mobile-link').forEach((link) => {
       if (link.getAttribute('href') === `#${lookupId}`) {
         link.classList.add('active');
       } else {
@@ -5038,35 +5045,66 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
 
     if (!sections.length) return;
 
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          activeSectionId = entry.target.id;
-          entry.target.classList.add('section-active');
+    const activateSection = (secEl) => {
+      if (!secEl || !secEl.id) return;
+      const nextId = secEl.id;
+      sections.forEach((s) => s.classList.toggle('section-active', s === secEl));
+      if (nextId !== activeSectionId) {
+        activeSectionId = nextId;
 
-          if (activeSectionId !== 'esperienze' && activeDetailId && (performance.now() - detailOpenedAt > 900)) {
-            closeExperienceDetail(false);
-            history.replaceState(null, '', `#${activeSectionId}`);
-          }
+        if (activeSectionId !== 'esperienze' && activeDetailId && (performance.now() - detailOpenedAt > 900)) {
+          closeExperienceDetail(false);
+          history.replaceState(null, '', `#${activeSectionId}`);
+        }
 
-          if (activeSectionId === 'esperienze' && activeDetailId) {
-            setAvatarState('esperienze-detail');
-          } else {
-            setAvatarState(activeSectionId);
-          }
-
-          updateNavIndicator(activeSectionId);
-          updateDocumentTitle(activeSectionId);
+        if (activeSectionId === 'esperienze' && activeDetailId) {
+          setAvatarState('esperienze-detail');
         } else {
-          entry.target.classList.remove('section-active');
+          setAvatarState(activeSectionId);
+        }
+      }
+      updateNavIndicator(activeSectionId);
+      updateDocumentTitle(activeSectionId);
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      let bestEntry = null;
+      entries.forEach((entry) => {
+        if (entry.isIntersecting && (!bestEntry || entry.intersectionRatio > bestEntry.intersectionRatio)) {
+          bestEntry = entry;
         }
       });
+      if (bestEntry) {
+        activateSection(bestEntry.target);
+      }
     }, {
       root: scrollContainer,
-      threshold: 0.6
+      threshold: [0.35, 0.55]
     });
 
     sections.forEach((sec) => observer.observe(sec));
+
+    if (scrollContainer) {
+      let scrollSyncRaf = null;
+      scrollContainer.addEventListener('scroll', () => {
+        if (scrollSyncRaf) return;
+        scrollSyncRaf = requestAnimationFrame(() => {
+          scrollSyncRaf = null;
+          const viewMid = scrollContainer.scrollTop + scrollContainer.clientHeight * 0.5;
+          let closest = null;
+          let closestDist = Infinity;
+          sections.forEach((sec) => {
+            const secMid = sec.offsetTop + sec.offsetHeight * 0.5;
+            const dist = Math.abs(secMid - viewMid);
+            if (dist < closestDist) {
+              closestDist = dist;
+              closest = sec;
+            }
+          });
+          if (closest) activateSection(closest);
+        });
+      }, { passive: true });
+    }
 
     // Nav Links smooth scroll click (any nav action closes open proofs viewer first)
     document.querySelectorAll('.brand-mark, .nav-link, .mobile-link').forEach((link) => {
@@ -5136,7 +5174,7 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
     const mobileLinks = document.querySelectorAll('.mobile-link');
 
     if (menuToggleBtn && mobileMenu) {
-      const mqMobile = window.matchMedia('(max-width: 1024px)');
+      const mqMobile = window.matchMedia('(max-width: 1120px)');
       const updateMenuA11y = (e) => {
         if (e.matches) {
           menuToggleBtn.removeAttribute('tabindex');
