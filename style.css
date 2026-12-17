@@ -26,6 +26,7 @@
   --text-soft: #c3c8e0;
   --muted: #7c83a8;
   --line: rgba(124, 131, 168, 0.22);
+  --line-strong: rgba(124, 131, 168, 0.42);
   --accent-gradient: linear-gradient(90deg, var(--cobalt) 0%, var(--ice) 100%);
 
   --gutter: clamp(1.5rem, 2.5vw, 3rem);
@@ -53,6 +54,12 @@
   --dur: 350ms;
   --dur-slow: 700ms;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@supports (background: linear-gradient(in oklch, red, blue)) {
+  :root {
+    --accent-gradient: linear-gradient(90deg in oklch, var(--cobalt) 0%, var(--ice) 100%);
+  }
 }
 
 html {
@@ -2258,10 +2265,13 @@ body {
 
   .about-block,
   .experiences-block,
+  .ranking-shell,
+  .tools-shell,
   .contact-block,
   .home-grid {
     height: auto;
     min-height: 100vh;
+    min-height: 100dvh;
     padding-top: max(4.5rem, 9vh);
     padding-bottom: 3rem;
     display: flex;
@@ -2427,6 +2437,7 @@ body {
   z-index: 1000;
   width: 290px;
   max-height: calc(100vh - 96px);
+  max-height: calc(100dvh - 96px);
   overflow-y: auto;
   background: var(--bg);
   border: 1px solid var(--line);
