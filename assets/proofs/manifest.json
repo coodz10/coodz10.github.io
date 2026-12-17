@@ -179,6 +179,26 @@
       "blur": []
     }
   ],
+  "axorarbw": [
+    {
+      "file": "01.webp",
+      "sm": "01-sm.webp",
+      "w": 692,
+      "h": 1024,
+      "alt": "",
+      "blur": []
+    }
+  ],
+  "balkantiers": [
+    {
+      "file": "01.webp",
+      "sm": "01-sm.webp",
+      "w": 644,
+      "h": 1024,
+      "alt": "",
+      "blur": []
+    }
+  ],
   "ranking": [
     {
       "file": "01.webp",
