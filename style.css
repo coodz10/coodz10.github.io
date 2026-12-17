@@ -1190,6 +1190,14 @@ body {
   flex-shrink: 0;
 }
 
+.exp-counts-summary {
+  font-size: var(--fs-label);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 0.45rem;
+}
+
 .exp-avatar-slot {
   width: 100%;
   flex: 1;
@@ -1272,12 +1280,17 @@ body {
 }
 
 .exp-group-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
   border-bottom: 1px solid var(--line);
   padding-bottom: var(--s2);
   margin-bottom: var(--s2);
 }
 
-.exp-group-tag {
+.exp-group-tag,
+.exp-group-count {
   font-family: var(--font-mono);
   font-size: var(--fs-label);
   font-weight: 400;

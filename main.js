@@ -4755,6 +4755,27 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
     }
     sortExperienceRows();
 
+    function updateExperienceCounts() {
+      const mcCount = document.querySelectorAll('.exp-group[data-category="minecraft"] .row-link').length;
+      const dsCount = document.querySelectorAll('.exp-group[data-category="ds"] .row-link').length;
+      const totalCount = mcCount + dsCount;
+
+      const summaryEl = document.getElementById('exp-counts-summary');
+      if (summaryEl) {
+        summaryEl.textContent = currentLang === 'it'
+          ? `${mcCount} SERVER MINECRAFT · ${dsCount} SERVER DISCORD · ${totalCount} TOTALI`
+          : `${mcCount} MINECRAFT SERVERS · ${dsCount} DISCORD SERVERS · ${totalCount} TOTAL`;
+      }
+
+      const mcBadge = document.querySelector('[data-exp-count="minecraft"]');
+      if (mcBadge) mcBadge.textContent = String(mcCount);
+
+      const dsBadge = document.querySelector('[data-exp-count="ds"]');
+      if (dsBadge) dsBadge.textContent = String(dsCount);
+    }
+    window.__coUpdateExpCounts = updateExperienceCounts;
+    updateExperienceCounts();
+
     // Experience Category Filter Tabs (Tutto / Minecraft / Discord)
     const tabBtns = document.querySelectorAll('.filter-tab, .exp-tab-btn, [data-filter]');
     const expGroups = document.querySelectorAll('.exp-group');
@@ -4978,6 +4999,9 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
     }
     if (window.__coUpdateVisitCounterUI) {
       window.__coUpdateVisitCounterUI();
+    }
+    if (window.__coUpdateExpCounts) {
+      window.__coUpdateExpCounts();
     }
 
     // If an experience detail is open, immediately re-render it with new language
