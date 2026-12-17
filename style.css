@@ -935,11 +935,7 @@ body {
   line-height: 1;
   text-align: center;
   white-space: nowrap;
-  background: var(--accent-gradient);
-  background-size: 200% auto;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: var(--text);
   cursor: default;
   user-select: none;
   margin: 0 auto;
@@ -948,27 +944,9 @@ body {
   transition: opacity var(--dur) var(--ease);
 }
 
-.hero-title.shimmer-active {
-  animation: titleShimmerOnce var(--dur-slow) var(--ease) 1;
-}
-
-@keyframes titleShimmerOnce {
-  0% {
-    background-position: 0% 50%;
-  }
-
-  100% {
-    background-position: 200% 50%;
-  }
-}
-
 .hero-title .ch {
   display: inline-block;
-  background: inherit;
-  background-size: inherit;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: inherit;
   transition: opacity var(--dur) var(--ease);
   will-change: transform, opacity;
 }
@@ -2067,59 +2045,10 @@ body {
 }
 
 .section-block {
-  opacity: 0;
-  transform: translateY(16px);
-  transition: opacity var(--dur) var(--ease), transform var(--dur) var(--ease);
-  will-change: opacity, transform;
+  opacity: 1;
+  transform: none;
   position: relative;
   z-index: 10;
-}
-
-.snap-section.section-active .section-block {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.snap-section.section-active .about-head,
-.snap-section.section-active .exp-head,
-.snap-section.section-active .ranking-head,
-.snap-section.section-active .tools-head,
-.snap-section.section-active .contact-head {
-  animation: revealItem var(--dur) var(--ease) forwards;
-  animation-delay: 0ms;
-}
-
-.snap-section.section-active .exp-category-tabs {
-  animation: revealItem var(--dur) var(--ease) forwards;
-  animation-delay: 90ms;
-}
-
-.snap-section.section-active .about-col--left,
-.snap-section.section-active .exp-group:nth-of-type(1),
-.snap-section.section-active .ranking-stage,
-.snap-section.section-active .tools-list,
-.snap-section.section-active .contact-rows-wrap {
-  animation: revealItem var(--dur) var(--ease) forwards;
-  animation-delay: 180ms;
-}
-
-.snap-section.section-active .about-col--right,
-.snap-section.section-active .exp-group:nth-of-type(2),
-.snap-section.section-active .footer-line {
-  animation: revealItem var(--dur) var(--ease) forwards;
-  animation-delay: 270ms;
-}
-
-@keyframes revealItem {
-  0% {
-    opacity: 0;
-    transform: translateY(16px);
-  }
-
-  100% {
-    opacity: 1;
-    transform: translateY(0);
-  }
 }
 
 .intro-locked,
