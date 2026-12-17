@@ -21,12 +21,12 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
     ROT_EXP: 0.50,             // esperienze: turns toward cards on the right
     ROT_EXP_DETAIL: 0.65,      // esperienze-detail: turns toward detail panel on right
 
-    // Lighting & Emissive Luminous Skin (Dark navy black texels, vivid blues)
-    GLOBAL_LIGHT: 5.5,         // Global ambient light intensity
-    CAMERA_LIGHT: 2.8,         // Directional camera light intensity
+    // Lighting & Emissive Luminous Skin (crisp rim separation, balanced front light, no glow)
+    GLOBAL_LIGHT: 3.2,         // Global ambient light intensity (keeps darks rich, not washed out)
+    CAMERA_LIGHT: 4.4,         // Front directional camera light intensity
     AVATAR_EMISSIVE: '#0b1536',
-    AVATAR_EMISSIVE_INTENSITY: 1.0, // Emissive intensity in 3D materials
-    AURA: 1.0,                 // Aura drop-shadow strength (0 to 1)
+    AVATAR_EMISSIVE_INTENSITY: 0.55, // Subtle emissive so dark navy texels stay legible
+    AURA: 0,                   // No glow or circle behind avatar
 
     // Hand-Writing Pen & IK
     PEN_ARM: 'left',           // 'left' arm faces viewer right when facing camera
@@ -1169,11 +1169,21 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
 
     function lockScrollHandler(e) {
       if (isIntroActive) {
-        e.preventDefault();
+        if (e.type === 'wheel' && Math.abs(e.deltaY) < 2 && Math.abs(e.deltaX) < 2) return;
+        finishIntroInstant();
       }
     }
-    window.addEventListener('wheel', lockScrollHandler, { passive: false });
-    window.addEventListener('touchmove', lockScrollHandler, { passive: false });
+    window.addEventListener('wheel', lockScrollHandler, { passive: true });
+    window.addEventListener('touchmove', lockScrollHandler, { passive: true });
+    const scrollContainerIntro = document.getElementById('scroll-container');
+    function onIntroContainerScroll() {
+      if (isIntroActive) {
+        finishIntroInstant();
+      }
+    }
+    if (scrollContainerIntro) {
+      scrollContainerIntro.addEventListener('scroll', onIntroContainerScroll, { passive: true });
+    }
 
     const urlParams = new URLSearchParams(window.location.search);
     const slowParam = parseFloat(urlParams.get('slow'));
@@ -1210,6 +1220,9 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
       }
 
       if (introCanvas) {
+        const ic = introCanvas.getContext('2d');
+        if (ic) ic.clearRect(0, 0, introCanvas.width, introCanvas.height);
+        introCanvas.style.opacity = '0';
         introCanvas.style.display = 'none';
       }
       if (titleEl) {
@@ -1266,6 +1279,9 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
       document.body.classList.remove('intro-locked');
       window.removeEventListener('wheel', lockScrollHandler);
       window.removeEventListener('touchmove', lockScrollHandler);
+      if (scrollContainerIntro) {
+        scrollContainerIntro.removeEventListener('scroll', onIntroContainerScroll);
+      }
 
       safeStorageSet('session', 'coodz_intro_seen', 'true');
 
@@ -1354,18 +1370,23 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
     function runFallbackWipe() {
       spans.forEach((sp, idx) => {
         setTimeout(() => {
+          if (!isIntroActive || introCancelRequested) return;
           sp.classList.add('intro-revealed');
           sp.style.transition = 'opacity 0.3s ease';
           sp.style.opacity = '1';
         }, idx * (2500 / Math.max(1, spans.length)));
       });
       setTimeout(() => {
+        if (!isIntroActive || introCancelRequested) return;
         finishIntroInstant();
       }, 2800);
     }
 
     function startIntroSequence() {
       isIntroActive = true;
+      // Allow immediate scroll to cancel intro cleanly instead of locking viewport
+      document.documentElement.classList.remove('intro-locked');
+      document.body.classList.remove('intro-locked');
       if (gateScreen) {
         gateScreen.classList.add('faded-out');
         setTimeout(() => {
@@ -1380,7 +1401,7 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
       }
 
       function onKeyDownSkip(e) {
-        if (e.key === 'Escape' || e.key === ' ' || e.key === 'Enter') {
+        if (e.key === 'Escape' || e.key === ' ' || e.key === 'Enter' || e.key === 'ArrowDown' || e.key === 'PageDown') {
           onSkipEvent();
         }
       }
@@ -3005,8 +3026,8 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
                 mat.emissive.set(CONFIG.AVATAR_EMISSIVE);
               }
               mat.emissiveIntensity = CONFIG.AVATAR_EMISSIVE_INTENSITY;
-              mat.roughness = 0.45;
-              mat.metalness = 0.12;
+              mat.roughness = 0.42;
+              mat.metalness = 0.14;
               mat.needsUpdate = true;
             }
           });
@@ -3018,13 +3039,21 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
       if (skinViewer.scene && !skinViewer._rimLight && skinViewer.cameraLight) {
         try {
           const LightClass = skinViewer.cameraLight.constructor;
-          const rimLight = new LightClass(0x3373ff, 2.5);
-          rimLight.position.set(-25, 30, -30);
+          // Cool rim light from behind-left to carve silhouette against #05060f
+          const rimLight = new LightClass(0x7aa4ff, 5.2);
+          rimLight.position.set(-28, 26, -34);
           skinViewer.scene.add(rimLight);
           skinViewer._rimLight = rimLight;
 
-          const fillLight = new LightClass(0xe8eaff, 1.8);
-          fillLight.position.set(25, 20, 25);
+          // Secondary cool cobalt side-back rim light from right
+          const rimLightRight = new LightClass(0x3373ff, 4.0);
+          rimLightRight.position.set(30, 18, -28);
+          skinViewer.scene.add(rimLightRight);
+          skinViewer._rimLightRight = rimLightRight;
+
+          // Front key/fill light to keep face & skin details crisp without washing out
+          const fillLight = new LightClass(0xe8eaff, 2.6);
+          fillLight.position.set(18, 22, 34);
           skinViewer.scene.add(fillLight);
           skinViewer._fillLight = fillLight;
         } catch (lightErr) {
@@ -3039,28 +3068,8 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
   function updateAvatarAura() {
     const canvas = document.getElementById('avatar-canvas');
     const fallbackAura = document.getElementById('avatar-aura-fallback');
-    if (!canvas) return;
-
-    const strength = (typeof CONFIG.AURA === 'number') ? Math.max(0, Math.min(1, CONFIG.AURA)) : 1.0;
-
-    if (qualityTier === 'low') {
-      canvas.style.filter = 'none';
-      if (fallbackAura) {
-        fallbackAura.style.display = strength > 0.05 ? 'block' : 'none';
-        fallbackAura.style.opacity = (strength * 0.18).toFixed(3);
-      }
-      return;
-    }
-
+    if (canvas) canvas.style.filter = 'none';
     if (fallbackAura) fallbackAura.style.display = 'none';
-
-    if (strength <= 0.01) {
-      canvas.style.filter = 'none';
-    } else {
-      const a1 = (0.16 * strength).toFixed(3);
-      const a2 = (0.10 * strength).toFixed(3);
-      canvas.style.filter = `drop-shadow(0 0 14px rgba(29, 78, 216, ${a1})) drop-shadow(0 0 40px rgba(29, 78, 216, ${a2}))`;
-    }
   }
 
   window.__updateAvatarAura = updateAvatarAura;
@@ -4991,7 +5000,9 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
 
     const skipBtn = document.getElementById('audio-skip-btn');
     if (skipBtn) {
-      skipBtn.setAttribute('aria-label', lang === 'it' ? 'Brano successivo' : 'Next track');
+      const skipLabel = lang === 'it' ? 'Brano successivo' : 'Next track';
+      skipBtn.setAttribute('aria-label', skipLabel);
+      skipBtn.setAttribute('title', skipLabel);
     }
 
     if (window.__coUpdateAudioUI) {
@@ -5125,7 +5136,7 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
     const mobileLinks = document.querySelectorAll('.mobile-link');
 
     if (menuToggleBtn && mobileMenu) {
-      const mqMobile = window.matchMedia('(max-width: 768px)');
+      const mqMobile = window.matchMedia('(max-width: 1024px)');
       const updateMenuA11y = (e) => {
         if (e.matches) {
           menuToggleBtn.removeAttribute('tabindex');
@@ -5363,19 +5374,14 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
       const isPlaying = !audio.paused && !isMutedNow;
       const dict = TRANSLATIONS[currentLang] || TRANSLATIONS.it;
 
-      const desktopLabel = muteBtn.querySelector('.audio-label-desktop');
-      const mobileLabel = muteBtn.querySelector('.audio-label-mobile');
-
       if (isPlaying) {
         muteBtn.classList.add('playing');
         muteBtn.setAttribute('aria-label', dict.musicAriaMute || 'Disattiva Musica');
-        if (desktopLabel) desktopLabel.textContent = dict.musicOn || '[ MUSICA ON ]';
-        if (mobileLabel) mobileLabel.textContent = dict.musicOnShort || '[ ON ]';
+        muteBtn.setAttribute('title', dict.musicAriaMute || 'Disattiva Musica');
       } else {
         muteBtn.classList.remove('playing');
         muteBtn.setAttribute('aria-label', dict.musicAriaUnmute || 'Attiva Musica');
-        if (desktopLabel) desktopLabel.textContent = dict.musicOff || '[ MUSICA OFF ]';
-        if (mobileLabel) mobileLabel.textContent = dict.musicOffShort || '[ OFF ]';
+        muteBtn.setAttribute('title', dict.musicAriaUnmute || 'Attiva Musica');
       }
     };
 
@@ -5453,9 +5459,7 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
       });
     }
 
-    const volumeWrap = document.getElementById('nav-volume');
-    const volumeBtn = document.getElementById('audio-volume-btn');
-    const volumePopover = document.getElementById('audio-volume-popover');
+    const volumeVal = document.getElementById('audio-volume-val');
     const volumeDownBtn = document.getElementById('audio-vol-down');
     const volumeUpBtn = document.getElementById('audio-vol-up');
     const volumeSlider = document.getElementById('audio-volume-slider');
@@ -5468,7 +5472,7 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
     }
     const syncVolumeUI = (vol) => {
       const pct = Math.round(Math.max(0, Math.min(1, vol)) * 100);
-      if (volumeBtn) volumeBtn.textContent = `[ VOL ${pct}% ]`;
+      if (volumeVal) volumeVal.textContent = `${pct}%`;
       if (volumeSlider) {
         volumeSlider.value = String(pct);
         volumeSlider.style.setProperty('--vol-pct', `${pct}%`);
@@ -5514,34 +5518,13 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
     };
     syncVolumeUI(CONFIG.AUDIO_VOLUME);
 
-    const setVolumePopoverOpen = (open) => {
-      if (!volumePopover || !volumeBtn) return;
-      volumePopover.hidden = !open;
-      volumeBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    };
-
-    if (volumeBtn && volumePopover) {
-      volumeBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        setVolumePopoverOpen(volumePopover.hidden);
-      });
-      volumeBtn.addEventListener('wheel', (e) => {
+    if (muteBtn) {
+      muteBtn.addEventListener('wheel', (e) => {
         e.preventDefault();
         e.stopPropagation();
         const curPct = Math.round(CONFIG.AUDIO_VOLUME * 100);
         applyVolumePct(curPct + (e.deltaY < 0 ? 5 : -5));
       }, { passive: false });
-      document.addEventListener('click', (e) => {
-        if (!volumePopover.hidden && volumeWrap && !volumeWrap.contains(e.target)) {
-          setVolumePopoverOpen(false);
-        }
-      });
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && !volumePopover.hidden) {
-          setVolumePopoverOpen(false);
-          volumeBtn.focus();
-        }
-      });
     }
 
     if (volumeDownBtn) {

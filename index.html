@@ -104,27 +104,42 @@
     <div class="nav-right">
       <button id="lang-toggle-btn" class="btn btn--chip nav-btn" aria-label="Cambia lingua">[ EN ]</button>
 
-      <button id="mute-btn" class="btn btn--chip nav-btn audio-toggle-btn" aria-label="Disattiva musica" title="Musica">
-        <span class="audio-label-desktop">[ MUSICA ON ]</span>
-        <span class="audio-label-mobile">[ ON ]</span>
-      </button>
+      <div class="nav-audio-wrap" id="nav-volume">
+        <button id="mute-btn" class="btn btn--chip nav-btn nav-icon-btn audio-toggle-btn" aria-label="Disattiva musica"
+          title="Musica" aria-controls="audio-volume-popover">
+          <svg class="nav-icon nav-icon--on" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.5 8.5a5 5 0 0 1 0 7"></path>
+            <path d="M19 5a9.5 9.5 0 0 1 0 14"></path>
+          </svg>
+          <svg class="nav-icon nav-icon--off" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="22" y1="9" x2="16" y2="15"></line>
+            <line x1="16" y1="9" x2="22" y2="15"></line>
+          </svg>
+        </button>
 
-      <button id="audio-skip-btn" class="btn btn--chip nav-btn skip-btn mono" aria-label="Brano successivo"
-        data-i18n="audioSkip">[ >> ]</button>
-
-      <div class="nav-volume desktop-only" id="nav-volume">
-        <button type="button" id="audio-volume-btn" class="btn btn--chip nav-btn mono cursor-pointer"
-          aria-label="Regola volume musica" aria-expanded="false" aria-controls="audio-volume-popover">[ VOL 75%
-          ]</button>
-        <div id="audio-volume-popover" class="nav-volume__popover" hidden>
+        <div id="audio-volume-popover" class="nav-volume__popover">
           <button type="button" id="audio-vol-down" class="btn btn--chip nav-btn mono cursor-pointer"
             aria-label="Abbassa volume">[ - ]</button>
           <input type="range" id="audio-volume-slider" class="nav-volume__slider cursor-pointer" min="0" max="100"
             step="1" value="75" aria-label="Volume musica">
           <button type="button" id="audio-vol-up" class="btn btn--chip nav-btn mono cursor-pointer"
             aria-label="Alza volume">[ + ]</button>
+          <span id="audio-volume-val" class="nav-volume__val mono">75%</span>
         </div>
       </div>
+
+      <button id="audio-skip-btn" class="btn btn--chip nav-btn nav-icon-btn skip-btn mono" aria-label="Brano successivo"
+        title="Brano successivo">
+        <svg class="nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+          <polygon points="4 5 14 12 4 19 4 5"></polygon>
+          <line x1="19" y1="5" x2="19" y2="19"></line>
+        </svg>
+      </button>
 
       <button id="menu-toggle-btn" class="btn btn--chip nav-btn mobile-only menu-btn" aria-label="Menu" tabindex="-1"
         aria-hidden="true">[ ☰ ]</button>
