@@ -199,6 +199,16 @@
       "blur": []
     }
   ],
+  "bridgefighting": [
+    {
+      "file": "01.webp",
+      "sm": "01-sm.webp",
+      "w": 656,
+      "h": 1024,
+      "alt": "",
+      "blur": []
+    }
+  ],
   "ranking": [
     {
       "file": "01.webp",
