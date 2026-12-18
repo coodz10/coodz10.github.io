@@ -128,8 +128,6 @@ body {
   overflow-y: scroll;
   overflow-x: hidden;
   scroll-snap-type: y mandatory;
-  scroll-padding-top: var(--header-h);
-  scroll-behavior: smooth;
   position: relative;
   z-index: 10;
   scrollbar-width: none;
@@ -234,12 +232,16 @@ body {
   transition: opacity 0.18s linear;
 }
 
+.avatar-stage.state-esperienze,
+.avatar-stage.state-esperienze-detail,
 .avatar-stage.state-ranking,
 .avatar-stage.state-tools {
   opacity: 0;
   pointer-events: none !important;
 }
 
+.avatar-stage.state-esperienze .avatar-canvas,
+.avatar-stage.state-esperienze-detail .avatar-canvas,
 .avatar-stage.state-ranking .avatar-canvas,
 .avatar-stage.state-tools .avatar-canvas {
   pointer-events: none !important;
@@ -317,10 +319,18 @@ body {
   max-width: 32ch;
 }
 
-#chi_sono .lead,
+#chi_sono .lead {
+  max-width: 100%;
+  text-wrap: wrap;
+  font-size: 1.18rem;
+  line-height: 1.45;
+}
+
 #chi_sono .about-item__body {
   max-width: 100%;
   text-wrap: wrap;
+  font-size: 0.94rem;
+  line-height: 1.52;
 }
 
 .about-item {
@@ -864,13 +874,11 @@ body {
   appearance: none;
   width: 8rem;
   height: 6px;
-  background: linear-gradient(
-    to right,
-    var(--accent) 0%,
-    var(--accent) var(--vol-pct, 75%),
-    rgba(255, 255, 255, 0.16) var(--vol-pct, 75%),
-    rgba(255, 255, 255, 0.16) 100%
-  );
+  background: linear-gradient(to right,
+      var(--accent) 0%,
+      var(--accent) var(--vol-pct, 75%),
+      rgba(255, 255, 255, 0.16) var(--vol-pct, 75%),
+      rgba(255, 255, 255, 0.16) 100%);
   outline: none;
   margin: 0;
   border-radius: 0;
@@ -1211,11 +1219,11 @@ body {
 .about-col {
   display: flex;
   flex-direction: column;
-  gap: 2rem;
+  gap: 1.25rem;
   width: 100%;
   max-width: 100%;
   max-height: 100%;
-  overflow-y: auto;
+  overflow: visible;
   scrollbar-width: none;
   align-self: start;
 }
@@ -1248,11 +1256,12 @@ body {
   margin-inline: auto;
   display: flex;
   flex-direction: column;
-  gap: clamp(1rem, 2vh, 1.75rem);
+  gap: clamp(0.65rem, 1.5vh, 1.35rem);
   padding-top: var(--section-pad-top);
   padding-bottom: var(--section-pad-bottom);
   position: relative;
   z-index: 10;
+  overflow: hidden;
 }
 
 .experiences-top {
@@ -1260,7 +1269,7 @@ body {
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: 0.75rem;
+  gap: 0.45rem;
   flex-shrink: 0;
 }
 
@@ -1276,46 +1285,29 @@ body {
 .experiences-body {
   flex: 1;
   min-height: 0;
-  display: grid;
-  grid-template-columns: 28% 72%;
-  column-gap: var(--gutter);
-  align-items: center;
-}
-
-.experiences-avatar-col {
   display: flex;
-  align-items: center;
+  flex-direction: column;
+  align-items: stretch;
   justify-content: center;
-  height: 100%;
 }
 
+.experiences-avatar-col,
 .exp-avatar-slot {
-  width: 100%;
-  height: 36vh;
-  min-height: 16rem;
-  max-height: 38vh;
+  display: none;
 }
 
 .experiences-content-col {
   width: 100%;
   height: 100%;
   min-height: 0;
-  justify-self: stretch;
-  overflow-y: auto;
-  overflow-x: hidden;
-  overscroll-behavior-y: contain;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(51, 115, 255, 0.35) transparent;
-  padding-right: 0.5rem;
+  overflow: hidden;
+  padding-right: 0;
   display: flex;
   flex-direction: column;
+  justify-content: center;
 }
 
-.experiences-content-col.is-scrollable {
-  -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 2.25rem), transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 2.25rem), transparent 100%);
-}
-
+.experiences-content-col.is-scrollable,
 .experiences-content-col.is-scrollable.is-at-bottom {
   -webkit-mask-image: none;
   mask-image: none;
@@ -1328,27 +1320,48 @@ body {
 }
 
 .experiences-cards-view {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: clamp(1.75rem, 3vw, 3.25rem);
-  row-gap: 1.25rem;
-  align-items: start;
-  padding-bottom: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.85rem, 1.8vh, 1.65rem);
+  padding-bottom: 0;
 }
 
 .experiences-cards-view .exp-category-tabs {
   grid-column: 1 / -1;
 }
 
-.experiences-cards-view:has(.exp-group.group-hidden) .exp-group:not(.group-hidden) {
-  grid-column: 1 / -1;
-  max-width: min(100%, 36rem);
+.experiences-cards-view .row-link {
+  min-height: 3.1rem;
+  padding: 0.32rem 0;
+  gap: 0.55rem;
 }
 
-.experiences-cards-view .row-link {
-  min-height: 3.75rem;
-  padding: 0.45rem 0;
-  gap: 0.85rem;
+.experiences-cards-view .row-link__main {
+  min-width: 0;
+  gap: 0.1rem;
+}
+
+.experiences-cards-view .row-link__title {
+  font-size: 0.96rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.experiences-cards-view .row-link__sub {
+  font-size: 0.68rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.experiences-cards-view .row-link__right {
+  gap: 0.45rem;
+  flex-shrink: 0;
+}
+
+.experiences-cards-view .row-link__status {
+  font-size: 0.68rem;
 }
 
 .experiences-cards-view.view-hidden {
@@ -1386,8 +1399,8 @@ body {
   justify-content: space-between;
   gap: 0.75rem;
   border-bottom: 1px solid var(--line);
-  padding-bottom: var(--s2);
-  margin-bottom: var(--s2);
+  padding-bottom: 0.35rem;
+  margin-bottom: 0.25rem;
 }
 
 .exp-group-tag,
@@ -1401,8 +1414,14 @@ body {
 }
 
 .cards-list {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: clamp(1.25rem, 2.2vw, 2.5rem);
+  row-gap: 0;
+}
+
+.exp-group[data-category="minecraft"] .cards-list {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
 .experience-detail-view {
@@ -1430,7 +1449,7 @@ body {
   gap: 0;
   overflow-y: auto;
   overflow-x: hidden;
-  overscroll-behavior-y: contain;
+  overscroll-behavior-y: auto;
   scrollbar-width: thin;
   scrollbar-color: rgba(51, 115, 255, 0.35) transparent;
   padding-right: 0.25rem;
@@ -1662,6 +1681,7 @@ body {
   padding-bottom: var(--section-pad-bottom);
   position: relative;
   z-index: 10;
+  overflow: hidden;
 }
 
 .ranking-head {
@@ -1681,7 +1701,7 @@ body {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: clamp(1.5rem, 3.4vh, 2.85rem);
+  gap: clamp(1.1rem, 2.6vh, 2.4rem);
   padding-top: 0;
 }
 
@@ -1696,7 +1716,7 @@ body {
 
 .ranking-letter {
   font-family: var(--font-sans);
-  font-size: clamp(9rem, min(33vh, 38vw), 20rem);
+  font-size: clamp(7.5rem, min(28vh, 36vw), 18rem);
   font-weight: 800;
   line-height: 0.78;
   letter-spacing: -0.05em;
@@ -1825,6 +1845,7 @@ body {
   padding-bottom: var(--section-pad-bottom);
   position: relative;
   z-index: 10;
+  overflow: hidden;
 }
 
 .tools-head {
@@ -2005,6 +2026,7 @@ body {
   padding-bottom: 25vh;
   position: relative;
   z-index: 10;
+  overflow: clip;
 }
 
 .contact-head {
@@ -2039,7 +2061,7 @@ body {
   display: inline-block;
   max-width: 100%;
   font-family: var(--font-sans);
-  font-size: clamp(2.6rem, 9.2vw, 6.6rem);
+  font-size: clamp(2.4rem, 7.8vw, 5.8rem);
   font-weight: 800;
   letter-spacing: -0.03em;
   line-height: 1.05;
@@ -2104,10 +2126,10 @@ body {
 .contact-avatar-slot {
   position: absolute;
   left: 50%;
-  bottom: -17vh;
+  bottom: 0;
   transform: translateX(-50%);
   width: min(26rem, 64vw);
-  height: 40vh;
+  height: 23vh;
   pointer-events: none;
 }
 
@@ -2380,12 +2402,9 @@ body {
 }
 
 @media (max-width: 1100px) {
-  .experiences-cards-view {
-    grid-template-columns: 1fr;
-  }
-
-  .exp-group {
-    margin-bottom: var(--s5);
+  .cards-list,
+  .exp-group[data-category="minecraft"] .cards-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -2566,7 +2585,7 @@ body {
     flex: 1;
     min-height: 0;
     overflow-y: auto;
-    overscroll-behavior-y: contain;
+    overscroll-behavior-y: auto;
     padding-right: 0.35rem;
     padding-bottom: 1.5rem;
     scrollbar-width: thin;
@@ -2626,20 +2645,9 @@ body {
     gap: 0.55rem;
   }
 
-  .experiences-avatar-col {
-    height: auto;
-    flex-shrink: 0;
-  }
-
+  .experiences-avatar-col,
   .exp-avatar-slot {
-    display: block;
-    height: 14.5vh;
-    min-height: 6rem;
-    max-height: 7.5rem;
-    margin-inline: auto;
-    width: 100%;
-    max-width: 15rem;
-    flex-shrink: 0;
+    display: none;
   }
 
   .experiences-content-col {
@@ -2650,9 +2658,20 @@ body {
     height: auto;
     max-height: none;
     overflow-y: auto;
-    overscroll-behavior-y: contain;
+    overscroll-behavior-y: auto;
+    justify-content: flex-start;
     padding-right: 0.35rem;
     margin-top: 0;
+  }
+
+  .cards-list,
+  .exp-group[data-category="minecraft"] .cards-list {
+    grid-template-columns: 1fr;
+  }
+
+  .experiences-cards-view .row-link__title,
+  .experiences-cards-view .row-link__sub {
+    white-space: normal;
   }
 
   .experience-detail-view {
@@ -2665,7 +2684,7 @@ body {
     flex: 1;
     min-height: 0;
     overflow-y: auto;
-    overscroll-behavior-y: contain;
+    overscroll-behavior-y: auto;
     padding-right: 0.25rem;
   }
 
@@ -2728,8 +2747,8 @@ body {
   }
 
   .contact-avatar-slot {
-    height: 36vh;
-    bottom: -15vh;
+    height: 21vh;
+    bottom: 0;
     width: min(19rem, 74vw);
   }
 

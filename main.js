@@ -2449,12 +2449,17 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
       const slotRelLeft = slotRect.left - secRect.left;
       const slotRelTop = slotRect.top - secRect.top;
 
+      const isContactPeek = id === 'contatti';
+      const effectiveSlotH = isContactPeek
+        ? (vw <= 768 ? vh * 0.36 : vh * 0.40)
+        : slotRect.height;
+
       const slotCenterX = slotRelLeft + slotRect.width * 0.5;
-      const slotCenterY = slotRelTop + slotRect.height * 0.5;
+      const slotCenterY = slotRelTop + effectiveSlotH * 0.5;
 
       let scale = 0.5;
-      if (baseH > 0 && slotRect.height > 0) {
-        const scaleH = (slotRect.height * 0.96) / baseH;
+      if (baseH > 0 && effectiveSlotH > 0) {
+        const scaleH = (effectiveSlotH * 0.96) / baseH;
         const scaleW = (slotRect.width > 0) ? (slotRect.width / baseW) : scaleH;
         scale = Math.min(scaleH, scaleW);
       }
@@ -2529,30 +2534,18 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
     syncFadeBox(document.getElementById('detail-scroll-body'), false, true);
   }
 
-  function attachInnerScrollFence(el, resolveActiveScroller) {
+  function attachInnerScrollFence(el) {
     if (!el) return;
-    el.addEventListener('wheel', (e) => {
-      const scroller = resolveActiveScroller ? resolveActiveScroller() : el;
-      if (!scroller) return;
-      const atTop = e.deltaY < 0 && scroller.scrollTop <= 0;
-      const atBottom = e.deltaY > 0 && scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 1;
-      if (scroller.scrollHeight <= scroller.clientHeight || atTop || atBottom) {
-        e.preventDefault();
-      }
-    }, { passive: false });
     el.addEventListener('scroll', () => updateScrollFadeStates(), { passive: true });
   }
 
   const expContentColEl = document.querySelector('.experiences-content-col');
   if (expContentColEl) {
-    attachInnerScrollFence(expContentColEl, () => {
-      const detailBody = document.getElementById('detail-scroll-body');
-      return (detailBody && detailBody.offsetParent !== null) ? detailBody : expContentColEl;
-    });
+    attachInnerScrollFence(expContentColEl);
   }
   const aboutColsScrollEl = document.getElementById('about-cols-scroll');
   if (aboutColsScrollEl) {
-    attachInnerScrollFence(aboutColsScrollEl, () => (window.innerWidth <= 768 ? aboutColsScrollEl : null));
+    attachInnerScrollFence(aboutColsScrollEl);
   }
 
   function updateSectionClearanceBounds(baseH) {
@@ -2828,9 +2821,9 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
     // Apply transform & section visibility opacity directly to #avatar-stage when intro is not running
     if (!isIntroActive) {
       let stageOpacity = 1;
-      if (fDisplay > 2.1 && fDisplay < 2.65) {
-        stageOpacity = 1 - (fDisplay - 2.1) / 0.55;
-      } else if (fDisplay >= 2.65 && fDisplay <= 4.35) {
+      if (fDisplay > 1.2 && fDisplay < 1.75) {
+        stageOpacity = 1 - (fDisplay - 1.2) / 0.55;
+      } else if (fDisplay >= 1.75 && fDisplay <= 4.35) {
         stageOpacity = 0;
       } else if (fDisplay > 4.35 && fDisplay < 4.85) {
         stageOpacity = (fDisplay - 4.35) / 0.50;
@@ -5919,9 +5912,9 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
       lastCompact = isCompact;
 
       const bytesPerRow = isCompact ? 8 : 16;
-      const padRowsBefore = isCompact ? 4 : 5;
+      const padRowsBefore = 4;
       const padRowsBetween = isCompact ? 2 : 3;
-      const padRowsAfter = isCompact ? 4 : 5;
+      const padRowsAfter = 4;
 
       const rand = mulberry32(0x53533231);
       rowsWrap.innerHTML = '';
