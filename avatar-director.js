@@ -903,7 +903,7 @@
       if (rig) rig.setPose('float');
       triggerGesture('settle', { force: true });
     } else if (step === 'finish') {
-      lookMode = 'mouse';
+      lookMode = 'ambient';
       setTimeout(() => {
         triggerGesture('wave', { force: true });
       }, 400);
@@ -919,7 +919,7 @@
 
     if (sectionId === 'home') {
       rig.setPose('float');
-      lookMode = 'mouse';
+      lookMode = 'ambient';
       readingState.active = false;
     } else if (sectionId === 'chi_sono') {
       rig.setPose('rest');
@@ -935,9 +935,13 @@
       lookMode = 'ambient';
       readingState.active = false;
     } else if (sectionId === 'contatti') {
-      rig.setPose('open');
-      lookMode = 'ambient';
+      rig.setPose('rest');
+      lookMode = 'mouse';
       readingState.active = false;
+      const vw = typeof window !== 'undefined' ? window.innerWidth : 960;
+      const vh = typeof window !== 'undefined' ? window.innerHeight : 540;
+      lookTargetScreen.x = vw * 0.5;
+      lookTargetScreen.y = vh * 0.22;
     }
   }
 
@@ -991,7 +995,7 @@
   function onLeave(element) {
     lastUserInteractionTime = performance.now() / 1000;
     setTimeout(() => {
-      if (currentSectionId === 'home') {
+      if (currentSectionId === 'contatti') {
         lookMode = 'mouse';
       } else if (currentSectionId === 'chi_sono') {
         lookMode = 'reading';
@@ -1054,7 +1058,7 @@
     if (currentSectionId === 'chi_sono') {
       lookMode = 'reading';
       readingState.active = true;
-    } else if (currentSectionId === 'home') {
+    } else if (currentSectionId === 'contatti') {
       lookMode = 'mouse';
     } else {
       lookMode = 'ambient';
@@ -1068,7 +1072,7 @@
   function onPointerMove(clientX, clientY) {
     lastUserInteractionTime = performance.now() / 1000;
     if (isTouchDevice || isProofsOpen) return; // Touch devices don't track hover mouse
-    if (lookMode === 'mouse' && currentSectionId === 'home') {
+    if (lookMode === 'mouse' && currentSectionId === 'contatti') {
       lookTargetScreen.x = clientX;
       lookTargetScreen.y = clientY;
     }
@@ -1103,8 +1107,6 @@
             triggerGesture('wave', { force: true });
           } else if (currentSectionId === 'esperienze') {
             triggerGesture('nod', { force: true });
-          } else if (currentSectionId === 'contatti') {
-            triggerGesture('wave', { force: true });
           }
         }, 500);
       }

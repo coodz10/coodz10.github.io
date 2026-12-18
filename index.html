@@ -97,8 +97,6 @@
       <a href="#home" class="nav-link active" data-i18n="navHome">[ home ]</a>
       <a href="#chi_sono" class="nav-link" data-i18n="navAbout">[ chi sono ]</a>
       <a href="#esperienze" class="nav-link" data-i18n="navExp">[ esperienze ]</a>
-      <a href="#ranking" class="nav-link" data-i18n="navRanking">[ ranking ]</a>
-      <a href="#tools" class="nav-link" data-i18n="navTools">[ tools ]</a>
       <a href="#contatti" class="nav-link" data-i18n="navContact">[ contatti ]</a>
       <span id="nav-indicator" class="nav-indicator"></span>
     </div>
@@ -153,8 +151,6 @@
       <a href="#home" class="mobile-link active" data-i18n="navHome">[ home ]</a>
       <a href="#chi_sono" class="mobile-link" data-i18n="navAbout">[ chi sono ]</a>
       <a href="#esperienze" class="mobile-link" data-i18n="navExp">[ esperienze ]</a>
-      <a href="#ranking" class="mobile-link" data-i18n="navRanking">[ ranking ]</a>
-      <a href="#tools" class="mobile-link" data-i18n="navTools">[ tools ]</a>
       <a href="#contatti" class="mobile-link" data-i18n="navContact">[ contatti ]</a>
     </div>
   </div>
@@ -242,24 +238,27 @@
     <section id="esperienze" class="snap-section section-experiences">
       <div class="section-block experiences-block">
 
-        <div class="experiences-head-col">
+        <div class="experiences-top">
           <header class="section-head section-head--center exp-head">
             <h1 class="section-head__title" data-i18n="expTitle">Esperienze</h1>
-            <p id="exp-counts-summary" class="exp-counts-summary mono"></p>
           </header>
-          <div class="avatar-slot exp-avatar-slot" aria-hidden="true"></div>
+          <div id="exp-category-tabs" class="exp-category-tabs mono">
+            <button type="button" class="filter-tab active cursor-pointer" data-filter="all" data-i18n="expTabAll">[
+              TUTTO ]</button>
+            <button type="button" class="filter-tab cursor-pointer" data-filter="minecraft"
+              data-i18n="expCatMinecraft">[ MINECRAFT ]</button>
+            <button type="button" class="filter-tab cursor-pointer" data-filter="ds" data-i18n="expCatDiscord">[
+              DISCORD ]</button>
+          </div>
         </div>
 
-        <div class="experiences-content-col">
-          <div id="experiences-cards-view" class="experiences-view experiences-cards-view">
-            <div class="exp-category-tabs mono">
-              <button type="button" class="filter-tab active cursor-pointer" data-filter="all" data-i18n="expTabAll">[
-                TUTTO ]</button>
-              <button type="button" class="filter-tab cursor-pointer" data-filter="minecraft"
-                data-i18n="expCatMinecraft">[ MINECRAFT ]</button>
-              <button type="button" class="filter-tab cursor-pointer" data-filter="ds" data-i18n="expCatDiscord">[
-                DISCORD ]</button>
-            </div>
+        <div class="experiences-body">
+          <div class="experiences-avatar-col">
+            <div class="avatar-slot exp-avatar-slot" aria-hidden="true"></div>
+          </div>
+
+          <div class="experiences-content-col">
+            <div id="experiences-cards-view" class="experiences-view experiences-cards-view">
 
             <div class="exp-group" data-category="minecraft">
               <div class="exp-group-header mono">
@@ -271,7 +270,7 @@
                   <div class="row-link__left">
                     <div class="row-link__meta">
                       <h2 class="row-link__title">RedisMC</h2>
-                      <p class="row-link__sub mono" data-i18n="expRedisRole">Mod · SS Verified ★★★★☆</p>
+                      <p class="row-link__sub mono" data-i18n="expRedisRole">Mod · SS Verified</p>
                     </div>
                   </div>
                   <div class="row-link__right mono">
@@ -285,7 +284,7 @@
                   <div class="row-link__left">
                     <div class="row-link__meta">
                       <h2 class="row-link__title">FruitMC</h2>
-                      <p class="row-link__sub mono" data-i18n="expFruitRole">Helper · SS Verified ★☆☆☆☆</p>
+                      <p class="row-link__sub mono" data-i18n="expFruitRole">Helper · SS Verified</p>
                     </div>
                   </div>
                   <div class="row-link__right mono">
@@ -299,7 +298,7 @@
                   <div class="row-link__left">
                     <div class="row-link__meta">
                       <h2 class="row-link__title">MetaMc</h2>
-                      <p class="row-link__sub mono" data-i18n="expMetaRole">Helper ★★★★☆</p>
+                      <p class="row-link__sub mono" data-i18n="expMetaRole">Helper</p>
                     </div>
                   </div>
                   <div class="row-link__right mono">
@@ -313,7 +312,7 @@
                   <div class="row-link__left">
                     <div class="row-link__meta">
                       <h2 class="row-link__title">PixyMC</h2>
-                      <p class="row-link__sub mono" data-i18n="expPixyRole">Owner · SS Manager ★★★★☆</p>
+                      <p class="row-link__sub mono" data-i18n="expPixyRole">Owner · SS Manager</p>
                     </div>
                   </div>
                   <div class="row-link__right mono">
@@ -519,6 +518,7 @@
 
           <div id="experience-detail-view" class="experiences-view experience-detail-view view-hidden"
             style="display: none;" aria-hidden="true"></div>
+          </div>
         </div>
 
       </div>
@@ -528,23 +528,30 @@
       <div class="section-block ranking-shell">
         <header class="section-head section-head--center ranking-head">
           <h1 class="section-head__title" data-i18n="rankingTitle">Ranking</h1>
-          <p class="ranking-sub" data-i18n="rankingSub">
-            Classifica ufficiale su SSTiers.cc · Screensharing &amp; Digital Forensics.
-          </p>
         </header>
 
-        <div class="avatar-slot ranking-avatar-slot" aria-hidden="true"></div>
-
         <div class="ranking-stage">
-          <div class="ranking-info">
-            <span class="ranking-tag mono" data-i18n="rankingTag">SSTIERS.CC · BY MEOWTOOLS</span>
-            <h2 class="ranking-tier-name" data-i18n="rankingTierName">Rank B · 217 ELO</h2>
-            <p class="ranking-meta mono" data-i18n="rankingMeta">EU · VALUTAZIONE 17/25 · NOVEMBRE 2026</p>
+          <div class="ranking-emblem-wrap" aria-label="Rank B">
+            <span class="ranking-letter" aria-hidden="true">B</span>
+          </div>
+
+          <div class="ranking-ruler" id="ranking-ruler" data-elo="217" data-min="0" data-max="400"
+            role="img" aria-label="217 ELO">
+            <div class="ranking-ruler__marker" id="ranking-ruler-marker">
+              <span class="ranking-ruler__value mono">217 ELO</span>
+              <span class="ranking-ruler__needle" aria-hidden="true"></span>
+            </div>
+            <div class="ranking-ruler__track" aria-hidden="true"></div>
+            <div class="ranking-ruler__ticks mono" id="ranking-ruler-ticks" aria-hidden="true"></div>
+          </div>
+
+          <div class="ranking-footer">
+            <p class="ranking-meta mono" data-i18n="rankingMeta">EU · 17/25 · novembre 2026</p>
             <div class="ranking-actions">
               <button type="button" id="ranking-proofs-btn" class="btn btn--primary mono cursor-pointer"
                 data-i18n="rankingProofsBtn">[ apri prove · 2 ]</button>
               <a href="https://sstiers.cc" target="_blank" rel="noopener noreferrer" class="btn btn--secondary mono"
-                data-i18n="rankingSiteBtn">[ apri sstiers.cc &rarr; ]</a>
+                data-i18n="rankingSiteBtn">[ apri sstiers.cc ]</a>
             </div>
           </div>
         </div>
@@ -555,25 +562,11 @@
       <div class="section-block tools-shell">
         <header class="section-head section-head--center tools-head">
           <h1 class="section-head__title" data-i18n="toolsTitle">Tools</h1>
-          <p class="tools-sub" data-i18n="toolsSub">
-            Utility sviluppate per analisi forense digitale e ScreenShare.
-          </p>
         </header>
 
-        <div class="avatar-slot tools-avatar-slot" aria-hidden="true"></div>
-
-        <div class="tools-list">
-          <a href="https://github.com/coodz10/DumpSift" target="_blank" rel="noopener noreferrer" class="tool-entry">
-            <span class="tool-entry__meta mono">C++ · WINDOWS · READ-ONLY</span>
-            <div class="tool-entry__row">
-              <h2 class="tool-entry__title">DumpSift</h2>
-              <span class="tool-entry__cta mono"><span data-i18n="toolDumpSiftAction">[ apri su github ]</span> <span
-                  class="row-link__arrow" aria-hidden="true">&rarr;</span></span>
-            </div>
-            <p class="tool-entry__desc" data-i18n="toolDumpSiftDesc">
-              Searcher Windows minimal e read-only per memory dump e kernel dump multi-GB
-            </p>
-          </a>
+        <div class="hexdump-stage" id="tools-hexdump">
+          <div class="hexdump-scanline" aria-hidden="true"></div>
+          <div class="hexdump-rows" id="hexdump-rows"></div>
         </div>
       </div>
     </section>
@@ -582,48 +575,28 @@
       <div class="section-block contact-block">
         <header class="section-head section-head--center contact-head">
           <h1 class="section-head__title" data-i18n="contactTitle">Parliamo</h1>
-          <p class="contact-sub" data-i18n="contactSub">
-            Per collaborazioni, richieste di servizi o investigazioni di sicurezza.
-          </p>
         </header>
 
-        <div class="avatar-slot contact-avatar-slot" aria-hidden="true"></div>
-
-        <div class="contact-rows-wrap">
+        <div class="contact-center">
           <a href="https://discord.com/users/951554850867519548" target="_blank" rel="noopener noreferrer"
-            class="row-link contact-row">
-            <div class="row-link__left">
-              <span class="row-link__title">Discord</span>
-            </div>
-            <div class="row-link__right">
-              <span class="row-link__handle">@_1samu1_</span>
-              <span class="row-link__arrow" aria-hidden="true">&rarr;</span>
-            </div>
+            id="contact-email-btn" class="contact-email-giant" data-copy="_1samu1_" title="@_1samu1_"
+            aria-label="Discord @_1samu1_">
+            <span class="contact-email-giant__text" id="contact-email-text">@_1samu1_</span>
           </a>
 
-          <a href="https://github.com/coodz10" target="_blank" rel="noopener noreferrer" class="row-link contact-row">
-            <div class="row-link__left">
-              <span class="row-link__title">GitHub</span>
-            </div>
-            <div class="row-link__right">
-              <span class="row-link__handle">coodz10</span>
-              <span class="row-link__arrow" aria-hidden="true">&rarr;</span>
-            </div>
-          </a>
+          <div class="contact-inline-links mono">
+            <a href="mailto:cood_ita@zohomail.eu" class="contact-inline-link"
+              aria-label="Email cood_ita@zohomail.eu" title="cood_ita@zohomail.eu">[ email ]</a>
+            <span class="contact-inline-sep" aria-hidden="true">·</span>
+            <a href="https://github.com/coodz10" target="_blank" rel="noopener noreferrer"
+              class="contact-inline-link" aria-label="GitHub coodz10" title="coodz10">[ github ]</a>
+          </div>
 
-          <a href="mailto:cood_ita@zohomail.eu" class="row-link contact-row">
-            <div class="row-link__left">
-              <span class="row-link__title">Email</span>
-            </div>
-            <div class="row-link__right">
-              <span class="row-link__handle" title="cood_ita@zohomail.eu">cood_ita@zohomail.eu</span>
-              <span class="row-link__arrow" aria-hidden="true">&rarr;</span>
-            </div>
-          </a>
+          <footer class="footer-line mono"><span data-i18n="footerEnd">coodz_10 · 2026</span><span
+              id="visit-counter-wrap" hidden> · <span id="visit-counter-val"></span></span></footer>
         </div>
 
-        <footer class="footer-line mono"><span data-i18n="footerEnd">coodz_10 · 2026</span><span id="visit-counter-wrap"
-            hidden> · <span id="visit-counter-val"></span></span></footer>
+        <div class="avatar-slot contact-avatar-slot" aria-hidden="true"></div>
       </div>
     </section>
 

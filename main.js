@@ -21,12 +21,12 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
     ROT_EXP: 0.50,             // esperienze: turns toward cards on the right
     ROT_EXP_DETAIL: 0.65,      // esperienze-detail: turns toward detail panel on right
 
-    // Lighting & Emissive Luminous Skin (crisp rim separation, balanced front light, no glow)
-    GLOBAL_LIGHT: 3.2,         // Global ambient light intensity (keeps darks rich, not washed out)
-    CAMERA_LIGHT: 4.4,         // Front directional camera light intensity
+    // Lighting & Emissive Luminous Skin (Dark navy black texels, vivid blues)
+    GLOBAL_LIGHT: 5.5,         // Global ambient light intensity
+    CAMERA_LIGHT: 2.8,         // Directional camera light intensity
     AVATAR_EMISSIVE: '#0b1536',
-    AVATAR_EMISSIVE_INTENSITY: 0.55, // Subtle emissive so dark navy texels stay legible
-    AURA: 0,                   // No glow or circle behind avatar
+    AVATAR_EMISSIVE_INTENSITY: 1.0, // Emissive intensity in 3D materials
+    AURA: 1.0,                 // Aura drop-shadow strength (0 to 1)
 
     // Hand-Writing Pen & IK
     PEN_ARM: 'left',           // 'left' arm faces viewer right when facing camera
@@ -68,9 +68,9 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
       { id: 'home', x: 0, y: -17, scale: 0.62, scaleMobile: 0.46, yaw: 0.1, roll: 0, xMobile: 0, yMobile: -17 },
       { id: 'chi_sono', x: 0, y: 7, scale: 0.56, scaleMobile: 0.36, yaw: 0.0, roll: 0, xMobile: 0, yMobile: -15 },
       { id: 'esperienze', x: -25, y: 8, scale: 0.50, scaleMobile: 0.36, yaw: 0.45, roll: 0, xMobile: 0, yMobile: -15 },
-      { id: 'ranking', x: 0, y: -4, scale: 0.38, scaleMobile: 0.32, yaw: 0.0, roll: 0, xMobile: 0, yMobile: -16 },
-      { id: 'tools', x: 0, y: -4, scale: 0.38, scaleMobile: 0.32, yaw: 0.0, roll: 0, xMobile: 0, yMobile: -16 },
-      { id: 'contatti', x: 0, y: -8, scale: 0.35, scaleMobile: 0.30, yaw: 0.0, roll: 0, xMobile: 0, yMobile: -18 }
+      { id: 'ranking', x: 0, y: 60, scale: 0.40, scaleMobile: 0.34, yaw: 0.0, roll: 0, xMobile: 0, yMobile: 60 },
+      { id: 'tools', x: 0, y: 60, scale: 0.42, scaleMobile: 0.34, yaw: 0.0, roll: 0, xMobile: 0, yMobile: 60 },
+      { id: 'contatti', x: 0, y: 48, scale: 0.44, scaleMobile: 0.36, yaw: 0.0, roll: 0, xMobile: 0, yMobile: 48 }
     ],
     FLIGHT_ARC_X: 9,           // Extra arc horizontal offset in vw
     FLIGHT_ARC_Y: 4,           // Extra arc vertical lift in vh
@@ -102,7 +102,6 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
       navHome: '[ home ]',
       navAbout: '[ chi sono ]',
       navExp: '[ esperienze ]',
-      navRanking: '[ ranking ]',
       navTools: '[ tools ]',
       navContact: '[ contatti ]',
       scrollHint: '[ SCROLL ]',
@@ -142,12 +141,6 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
       expPikabwStatus: 'attivo',
       expTlhubitaRole: 'SS Verified',
       expTlhubitaStatus: 'attivo',
-      expAxorarbwRole: 'Sr SS',
-      expAxorarbwStatus: 'attivo',
-      expBalkantiersRole: 'ScreenSharer · Helper',
-      expBalkantiersStatus: 'attivo',
-      expBridgefightingRole: 'ScreenSharer',
-      expBridgefightingStatus: 'attivo',
       expMetaRole: 'Helper ★★★★☆',
       expMetaStatus: 'dimesso',
       expPixyRole: 'Owner · SS Manager ★★★★☆',
@@ -155,24 +148,14 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
       expFruitRole: 'Helper · SS Verified ★☆☆☆☆',
       expFruitStatus: 'dimesso',
       rankingTitle: 'Ranking',
-      rankingSub: 'Classifica ufficiale su SSTiers.cc · Screensharing & Digital Forensics.',
-      rankingTag: 'SSTIERS.CC · BY MEOWTOOLS',
-      rankingTierName: 'Rank B · 217 ELO',
-      rankingMeta: 'EU · VALUTAZIONE 17/25 · NOVEMBRE 2026',
+      rankingMeta: 'EU · 17/25 · novembre 2026',
       rankingProofsBtn: '[ apri prove · 2 ]',
-      rankingSiteBtn: '[ apri sstiers.cc → ]',
+      rankingSiteBtn: '[ apri sstiers.cc ]',
       toolsTitle: 'Tools',
-      toolsSub: 'Utility sviluppate per analisi forense digitale e ScreenShare.',
       toolDumpSiftDesc: 'Searcher Windows minimal e read-only per memory dump e kernel dump multi-GB',
       toolDumpSiftAction: '[ apri repository ]',
-      toolSpecTargetLabel: 'TARGET',
-      toolSpecTargetVal: 'Dump multi-GB',
-      toolSpecModeLabel: 'ACCESSO',
-      toolSpecModeVal: 'Sola lettura',
-      toolSpecScopeLabel: 'USO',
-      toolSpecScopeVal: 'Kernel & Memory',
       contactTitle: 'Parliamo',
-      contactSub: 'Per collaborazioni, richieste di servizi o investigazioni di sicurezza.',
+      contactCopied: '[ copiato ]',
       footerEnd: 'coodz_10 · 2026',
       backToExperiences: '[ ← torna alle esperienze ]',
       openProofsCount: '[ apri prove · {n} ]',
@@ -197,8 +180,6 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
       navHome: '[ home ]',
       navAbout: '[ about me ]',
       navExp: '[ experience ]',
-      navRanking: '[ ranking ]',
-      navTools: '[ tools ]',
       navContact: '[ contact ]',
       scrollHint: '[ SCROLL ]',
       aboutTitle: 'About me',
@@ -237,12 +218,6 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
       expPikabwStatus: 'active',
       expTlhubitaRole: 'SS Verified',
       expTlhubitaStatus: 'active',
-      expAxorarbwRole: 'Sr SS',
-      expAxorarbwStatus: 'active',
-      expBalkantiersRole: 'ScreenSharer · Helper',
-      expBalkantiersStatus: 'active',
-      expBridgefightingRole: 'ScreenSharer',
-      expBridgefightingStatus: 'active',
       expMetaRole: 'Helper ★★★★☆',
       expMetaStatus: 'resigned',
       expPixyRole: 'Owner · SS Manager ★★★★☆',
@@ -250,24 +225,14 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
       expFruitRole: 'Helper · SS Verified ★☆☆☆☆',
       expFruitStatus: 'resigned',
       rankingTitle: 'Ranking',
-      rankingSub: 'Official ranking on SSTiers.cc · Screensharing & Digital Forensics.',
-      rankingTag: 'SSTIERS.CC · BY MEOWTOOLS',
-      rankingTierName: 'Rank B · 217 ELO',
-      rankingMeta: 'EU · EVALUATION 17/25 · NOVEMBER 2026',
+      rankingMeta: 'EU · 17/25 · november 2026',
       rankingProofsBtn: '[ open proofs · 2 ]',
-      rankingSiteBtn: '[ open sstiers.cc → ]',
+      rankingSiteBtn: '[ open sstiers.cc ]',
       toolsTitle: 'Tools',
-      toolsSub: 'Utilities built for digital forensics and ScreenSharing.',
       toolDumpSiftDesc: 'Minimal, read-only Windows searcher for multi-GB memory and kernel dumps',
       toolDumpSiftAction: '[ open repository ]',
-      toolSpecTargetLabel: 'TARGET',
-      toolSpecTargetVal: 'Multi-GB dumps',
-      toolSpecModeLabel: 'ACCESS',
-      toolSpecModeVal: 'Read-only',
-      toolSpecScopeLabel: 'SCOPE',
-      toolSpecScopeVal: 'Kernel & Memory',
       contactTitle: "Let's talk",
-      contactSub: 'For collaborations, service requests or security investigations.',
+      contactCopied: '[ copied ]',
       footerEnd: 'coodz_10 · 2026',
       backToExperiences: '[ ← back to experience ]',
       openProofsCount: '[ open proofs · {n} ]',
@@ -527,54 +492,6 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
       title: 'TL Hub Ita',
       category: 'ds',
       role: { it: 'SS Verified', en: 'SS Verified' },
-      stars: '',
-      status: { it: 'attivo', en: 'active' },
-      period: { it: 'da dicembre 2026', en: 'since december 2026' },
-      inProgress: true,
-      noticeTag: { it: 'in lavorazione', en: 'in progress' },
-      noticeText: {
-        it: 'I dettagli e la recensione di questa esperienza sono attualmente in fase di stesura.',
-        en: 'Details and review for this experience are currently work in progress.'
-      },
-      proofCount: 1
-    },
-    axorarbw: {
-      index: '10',
-      title: 'Axora RBW',
-      category: 'ds',
-      role: { it: 'Sr SS', en: 'Sr SS' },
-      stars: '',
-      status: { it: 'attivo', en: 'active' },
-      period: { it: 'da dicembre 2026', en: 'since december 2026' },
-      inProgress: true,
-      noticeTag: { it: 'in lavorazione', en: 'in progress' },
-      noticeText: {
-        it: 'I dettagli e la recensione di questa esperienza sono attualmente in fase di stesura.',
-        en: 'Details and review for this experience are currently work in progress.'
-      },
-      proofCount: 1
-    },
-    balkantiers: {
-      index: '11',
-      title: 'Balkan Tiers',
-      category: 'ds',
-      role: { it: 'ScreenSharer · Helper', en: 'ScreenSharer · Helper' },
-      stars: '',
-      status: { it: 'attivo', en: 'active' },
-      period: { it: 'da dicembre 2026', en: 'since december 2026' },
-      inProgress: true,
-      noticeTag: { it: 'in lavorazione', en: 'in progress' },
-      noticeText: {
-        it: 'I dettagli e la recensione di questa esperienza sono attualmente in fase di stesura.',
-        en: 'Details and review for this experience are currently work in progress.'
-      },
-      proofCount: 1
-    },
-    bridgefighting: {
-      index: '12',
-      title: 'Bridge Fighting',
-      category: 'ds',
-      role: { it: 'ScreenSharer', en: 'ScreenSharer' },
       stars: '',
       status: { it: 'attivo', en: 'active' },
       period: { it: 'da dicembre 2026', en: 'since december 2026' },
@@ -868,37 +785,36 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
       desiredLookTargetX = cachedWindowWidth * 0.5;
       desiredLookTargetY = cachedWindowHeight * 0.5;
     } else if (activeSectionId === 'home') {
+      // Slowly scan between title and buttons (head follows cursor only in contatti)
+      const titleEl = getDomHeroTitle();
+      const actionsEl = getDomActionsEl();
+      let p1 = { x: window.innerWidth * 0.5, y: window.innerHeight * 0.85 };
+      let p2 = { x: window.innerWidth * 0.5, y: window.innerHeight * 0.94 };
+
+      if (titleEl) {
+        const r1 = titleEl.getBoundingClientRect();
+        p1 = { x: r1.left + r1.width * 0.5, y: r1.top + r1.height * 0.5 };
+      }
+      if (actionsEl) {
+        const r2 = actionsEl.getBoundingClientRect();
+        p2 = { x: r2.left + r2.width * 0.5, y: r2.top + r2.height * 0.5 };
+      }
+
+      const scan = (Math.sin(nowSec * (2 * Math.PI / 5.0)) + 1) / 2;
+      desiredLookTargetX = p1.x * (1 - scan) + p2.x * scan;
+      desiredLookTargetY = p1.y * (1 - scan) + p2.y * scan;
+    } else if (activeSectionId === 'contatti') {
       if (mouseInWindow && !isTouchDevice) {
         desiredLookTargetX = mouseX;
         desiredLookTargetY = mouseY;
       } else {
-        // Slowly scan between title and buttons
-        const titleEl = getDomHeroTitle();
-        const actionsEl = getDomActionsEl();
-        let p1 = { x: window.innerWidth * 0.5, y: window.innerHeight * 0.85 };
-        let p2 = { x: window.innerWidth * 0.5, y: window.innerHeight * 0.94 };
-
-        if (titleEl) {
-          const r1 = titleEl.getBoundingClientRect();
-          p1 = { x: r1.left + r1.width * 0.5, y: r1.top + r1.height * 0.5 };
-        }
-        if (actionsEl) {
-          const r2 = actionsEl.getBoundingClientRect();
-          p2 = { x: r2.left + r2.width * 0.5, y: r2.top + r2.height * 0.5 };
-        }
-
-        const scan = (Math.sin(nowSec * (2 * Math.PI / 5.0)) + 1) / 2;
-        desiredLookTargetX = p1.x * (1 - scan) + p2.x * scan;
-        desiredLookTargetY = p1.y * (1 - scan) + p2.y * scan;
+        desiredLookTargetX = cachedWindowWidth * 0.5;
+        desiredLookTargetY = cachedWindowHeight * 0.22;
       }
     } else {
       // In other sections: ignore mouse completely
       if (activeSectionId === 'esperienze' && hoveredCard) {
         const rect = hoveredCard.getBoundingClientRect();
-        desiredLookTargetX = rect.left + rect.width * 0.5;
-        desiredLookTargetY = rect.top + rect.height * 0.5;
-      } else if (activeSectionId === 'contatti' && hoveredContactRow) {
-        const rect = hoveredContactRow.getBoundingClientRect();
         desiredLookTargetX = rect.left + rect.width * 0.5;
         desiredLookTargetY = rect.top + rect.height * 0.5;
       }
@@ -1192,21 +1108,11 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
 
     function lockScrollHandler(e) {
       if (isIntroActive) {
-        if (e.type === 'wheel' && Math.abs(e.deltaY) < 2 && Math.abs(e.deltaX) < 2) return;
-        finishIntroInstant();
+        e.preventDefault();
       }
     }
-    window.addEventListener('wheel', lockScrollHandler, { passive: true });
-    window.addEventListener('touchmove', lockScrollHandler, { passive: true });
-    const scrollContainerIntro = document.getElementById('scroll-container');
-    function onIntroContainerScroll() {
-      if (isIntroActive) {
-        finishIntroInstant();
-      }
-    }
-    if (scrollContainerIntro) {
-      scrollContainerIntro.addEventListener('scroll', onIntroContainerScroll, { passive: true });
-    }
+    window.addEventListener('wheel', lockScrollHandler, { passive: false });
+    window.addEventListener('touchmove', lockScrollHandler, { passive: false });
 
     const urlParams = new URLSearchParams(window.location.search);
     const slowParam = parseFloat(urlParams.get('slow'));
@@ -1243,9 +1149,6 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
       }
 
       if (introCanvas) {
-        const ic = introCanvas.getContext('2d');
-        if (ic) ic.clearRect(0, 0, introCanvas.width, introCanvas.height);
-        introCanvas.style.opacity = '0';
         introCanvas.style.display = 'none';
       }
       if (titleEl) {
@@ -1302,9 +1205,6 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
       document.body.classList.remove('intro-locked');
       window.removeEventListener('wheel', lockScrollHandler);
       window.removeEventListener('touchmove', lockScrollHandler);
-      if (scrollContainerIntro) {
-        scrollContainerIntro.removeEventListener('scroll', onIntroContainerScroll);
-      }
 
       safeStorageSet('session', 'coodz_intro_seen', 'true');
 
@@ -1393,23 +1293,18 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
     function runFallbackWipe() {
       spans.forEach((sp, idx) => {
         setTimeout(() => {
-          if (!isIntroActive || introCancelRequested) return;
           sp.classList.add('intro-revealed');
           sp.style.transition = 'opacity 0.3s ease';
           sp.style.opacity = '1';
         }, idx * (2500 / Math.max(1, spans.length)));
       });
       setTimeout(() => {
-        if (!isIntroActive || introCancelRequested) return;
         finishIntroInstant();
       }, 2800);
     }
 
     function startIntroSequence() {
       isIntroActive = true;
-      // Allow immediate scroll to cancel intro cleanly instead of locking viewport
-      document.documentElement.classList.remove('intro-locked');
-      document.body.classList.remove('intro-locked');
       if (gateScreen) {
         gateScreen.classList.add('faded-out');
         setTimeout(() => {
@@ -1424,7 +1319,7 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
       }
 
       function onKeyDownSkip(e) {
-        if (e.key === 'Escape' || e.key === ' ' || e.key === 'Enter' || e.key === 'ArrowDown' || e.key === 'PageDown') {
+        if (e.key === 'Escape' || e.key === ' ' || e.key === 'Enter') {
           onSkipEvent();
         }
       }
@@ -2481,8 +2376,8 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
 
       let scale = 0.5;
       if (baseH > 0 && slotRect.height > 0) {
-        const scaleH = (slotRect.height * 0.86) / baseH;
-        const scaleW = (slotRect.width > 0) ? ((slotRect.width * 0.86) / baseW) : scaleH;
+        const scaleH = (slotRect.height * 0.96) / baseH;
+        const scaleW = (slotRect.width > 0) ? (slotRect.width / baseW) : scaleH;
         scale = Math.min(scaleH, scaleW);
       }
       scale = Math.max(0.20, Math.min(1.15, scale));
@@ -3049,8 +2944,8 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
                 mat.emissive.set(CONFIG.AVATAR_EMISSIVE);
               }
               mat.emissiveIntensity = CONFIG.AVATAR_EMISSIVE_INTENSITY;
-              mat.roughness = 0.42;
-              mat.metalness = 0.14;
+              mat.roughness = 0.45;
+              mat.metalness = 0.12;
               mat.needsUpdate = true;
             }
           });
@@ -3062,21 +2957,13 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
       if (skinViewer.scene && !skinViewer._rimLight && skinViewer.cameraLight) {
         try {
           const LightClass = skinViewer.cameraLight.constructor;
-          // Cool rim light from behind-left to carve silhouette against #05060f
-          const rimLight = new LightClass(0x7aa4ff, 5.2);
-          rimLight.position.set(-28, 26, -34);
+          const rimLight = new LightClass(0x3373ff, 2.5);
+          rimLight.position.set(-25, 30, -30);
           skinViewer.scene.add(rimLight);
           skinViewer._rimLight = rimLight;
 
-          // Secondary cool cobalt side-back rim light from right
-          const rimLightRight = new LightClass(0x3373ff, 4.0);
-          rimLightRight.position.set(30, 18, -28);
-          skinViewer.scene.add(rimLightRight);
-          skinViewer._rimLightRight = rimLightRight;
-
-          // Front key/fill light to keep face & skin details crisp without washing out
-          const fillLight = new LightClass(0xe8eaff, 2.6);
-          fillLight.position.set(18, 22, 34);
+          const fillLight = new LightClass(0xe8eaff, 1.8);
+          fillLight.position.set(25, 20, 25);
           skinViewer.scene.add(fillLight);
           skinViewer._fillLight = fillLight;
         } catch (lightErr) {
@@ -3091,8 +2978,28 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
   function updateAvatarAura() {
     const canvas = document.getElementById('avatar-canvas');
     const fallbackAura = document.getElementById('avatar-aura-fallback');
-    if (canvas) canvas.style.filter = 'none';
+    if (!canvas) return;
+
+    const strength = (typeof CONFIG.AURA === 'number') ? Math.max(0, Math.min(1, CONFIG.AURA)) : 1.0;
+
+    if (qualityTier === 'low') {
+      canvas.style.filter = 'none';
+      if (fallbackAura) {
+        fallbackAura.style.display = strength > 0.05 ? 'block' : 'none';
+        fallbackAura.style.opacity = (strength * 0.18).toFixed(3);
+      }
+      return;
+    }
+
     if (fallbackAura) fallbackAura.style.display = 'none';
+
+    if (strength <= 0.01) {
+      canvas.style.filter = 'none';
+    } else {
+      const a1 = (0.16 * strength).toFixed(3);
+      const a2 = (0.10 * strength).toFixed(3);
+      canvas.style.filter = `drop-shadow(0 0 14px rgba(29, 78, 216, ${a1})) drop-shadow(0 0 40px rgba(29, 78, 216, ${a2}))`;
+    }
   }
 
   window.__updateAvatarAura = updateAvatarAura;
@@ -4787,27 +4694,6 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
     }
     sortExperienceRows();
 
-    function updateExperienceCounts() {
-      const mcCount = document.querySelectorAll('.exp-group[data-category="minecraft"] .row-link').length;
-      const dsCount = document.querySelectorAll('.exp-group[data-category="ds"] .row-link').length;
-      const totalCount = mcCount + dsCount;
-
-      const summaryEl = document.getElementById('exp-counts-summary');
-      if (summaryEl) {
-        summaryEl.textContent = currentLang === 'it'
-          ? `${mcCount} SERVER MINECRAFT · ${dsCount} SERVER DISCORD · ${totalCount} TOTALI`
-          : `${mcCount} MINECRAFT SERVERS · ${dsCount} DISCORD SERVERS · ${totalCount} TOTAL`;
-      }
-
-      const mcBadge = document.querySelector('[data-exp-count="minecraft"]');
-      if (mcBadge) mcBadge.textContent = String(mcCount);
-
-      const dsBadge = document.querySelector('[data-exp-count="ds"]');
-      if (dsBadge) dsBadge.textContent = String(dsCount);
-    }
-    window.__coUpdateExpCounts = updateExperienceCounts;
-    updateExperienceCounts();
-
     // Experience Category Filter Tabs (Tutto / Minecraft / Discord)
     const tabBtns = document.querySelectorAll('.filter-tab, .exp-tab-btn, [data-filter]');
     const expGroups = document.querySelectorAll('.exp-group');
@@ -4974,33 +4860,26 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
     const navIndicator = document.getElementById('nav-indicator');
     const lookupId = (activeId === 'esperienze-detail') ? 'esperienze' : activeId;
     const activeLink = document.querySelector(`.nav-link[href="#${lookupId}"]`);
-    if (!navIndicator || !activeLink) return;
-
-    const left = activeLink.offsetLeft;
-    const width = activeLink.offsetWidth;
-
-    navIndicator.style.transform = `translateX(${left}px)`;
-    navIndicator.style.width = `${width}px`;
 
     document.querySelectorAll('.nav-link').forEach((link) => {
-      if (link === activeLink) {
-        link.classList.add('active');
-      } else {
-        link.classList.remove('active');
-      }
+      link.classList.toggle('active', link === activeLink);
     });
 
     document.querySelectorAll('.mobile-link').forEach((link) => {
       link.classList.toggle('active', link.getAttribute('href') === `#${lookupId}`);
     });
 
-    document.querySelectorAll('.mobile-link').forEach((link) => {
-      if (link.getAttribute('href') === `#${lookupId}`) {
-        link.classList.add('active');
-      } else {
-        link.classList.remove('active');
-      }
-    });
+    if (!navIndicator) return;
+    if (!activeLink) {
+      navIndicator.style.width = '0px';
+      return;
+    }
+
+    const left = activeLink.offsetLeft;
+    const width = activeLink.offsetWidth;
+
+    navIndicator.style.transform = `translateX(${left}px)`;
+    navIndicator.style.width = `${width}px`;
   }
 
   function applyLanguage(lang) {
@@ -5027,9 +4906,7 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
 
     const skipBtn = document.getElementById('audio-skip-btn');
     if (skipBtn) {
-      const skipLabel = lang === 'it' ? 'Brano successivo' : 'Next track';
-      skipBtn.setAttribute('aria-label', skipLabel);
-      skipBtn.setAttribute('title', skipLabel);
+      skipBtn.setAttribute('aria-label', lang === 'it' ? 'Brano successivo' : 'Next track');
     }
 
     if (window.__coUpdateAudioUI) {
@@ -5037,9 +4914,6 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
     }
     if (window.__coUpdateVisitCounterUI) {
       window.__coUpdateVisitCounterUI();
-    }
-    if (window.__coUpdateExpCounts) {
-      window.__coUpdateExpCounts();
     }
 
     // If an experience detail is open, immediately re-render it with new language
@@ -5065,66 +4939,35 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
 
     if (!sections.length) return;
 
-    const activateSection = (secEl) => {
-      if (!secEl || !secEl.id) return;
-      const nextId = secEl.id;
-      sections.forEach((s) => s.classList.toggle('section-active', s === secEl));
-      if (nextId !== activeSectionId) {
-        activeSectionId = nextId;
-
-        if (activeSectionId !== 'esperienze' && activeDetailId && (performance.now() - detailOpenedAt > 900)) {
-          closeExperienceDetail(false);
-          history.replaceState(null, '', `#${activeSectionId}`);
-        }
-
-        if (activeSectionId === 'esperienze' && activeDetailId) {
-          setAvatarState('esperienze-detail');
-        } else {
-          setAvatarState(activeSectionId);
-        }
-      }
-      updateNavIndicator(activeSectionId);
-      updateDocumentTitle(activeSectionId);
-    };
-
     const observer = new IntersectionObserver((entries) => {
-      let bestEntry = null;
       entries.forEach((entry) => {
-        if (entry.isIntersecting && (!bestEntry || entry.intersectionRatio > bestEntry.intersectionRatio)) {
-          bestEntry = entry;
+        if (entry.isIntersecting) {
+          activeSectionId = entry.target.id;
+          entry.target.classList.add('section-active');
+
+          if (activeSectionId !== 'esperienze' && activeDetailId && (performance.now() - detailOpenedAt > 900)) {
+            closeExperienceDetail(false);
+            history.replaceState(null, '', `#${activeSectionId}`);
+          }
+
+          if (activeSectionId === 'esperienze' && activeDetailId) {
+            setAvatarState('esperienze-detail');
+          } else {
+            setAvatarState(activeSectionId);
+          }
+
+          updateNavIndicator(activeSectionId);
+          updateDocumentTitle(activeSectionId);
+        } else {
+          entry.target.classList.remove('section-active');
         }
       });
-      if (bestEntry) {
-        activateSection(bestEntry.target);
-      }
     }, {
       root: scrollContainer,
-      threshold: [0.35, 0.55]
+      threshold: 0.6
     });
 
     sections.forEach((sec) => observer.observe(sec));
-
-    if (scrollContainer) {
-      let scrollSyncRaf = null;
-      scrollContainer.addEventListener('scroll', () => {
-        if (scrollSyncRaf) return;
-        scrollSyncRaf = requestAnimationFrame(() => {
-          scrollSyncRaf = null;
-          const viewMid = scrollContainer.scrollTop + scrollContainer.clientHeight * 0.5;
-          let closest = null;
-          let closestDist = Infinity;
-          sections.forEach((sec) => {
-            const secMid = sec.offsetTop + sec.offsetHeight * 0.5;
-            const dist = Math.abs(secMid - viewMid);
-            if (dist < closestDist) {
-              closestDist = dist;
-              closest = sec;
-            }
-          });
-          if (closest) activateSection(closest);
-        });
-      }, { passive: true });
-    }
 
     // Nav Links smooth scroll click (any nav action closes open proofs viewer first)
     document.querySelectorAll('.brand-mark, .nav-link, .mobile-link').forEach((link) => {
@@ -5139,7 +4982,9 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
             closeExperienceDetail(true);
           }
           const targetSec = document.querySelector(targetId);
-          if (targetSec) {
+          if (targetSec && scrollContainer) {
+            scrollContainer.scrollTo({ top: targetSec.offsetTop, behavior: 'smooth' });
+          } else if (targetSec) {
             targetSec.scrollIntoView({ behavior: 'smooth' });
           }
         }
@@ -5194,7 +5039,7 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
     const mobileLinks = document.querySelectorAll('.mobile-link');
 
     if (menuToggleBtn && mobileMenu) {
-      const mqMobile = window.matchMedia('(max-width: 1120px)');
+      const mqMobile = window.matchMedia('(max-width: 768px)');
       const updateMenuA11y = (e) => {
         if (e.matches) {
           menuToggleBtn.removeAttribute('tabindex');
@@ -5432,14 +5277,19 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
       const isPlaying = !audio.paused && !isMutedNow;
       const dict = TRANSLATIONS[currentLang] || TRANSLATIONS.it;
 
+      const desktopLabel = muteBtn.querySelector('.audio-label-desktop');
+      const mobileLabel = muteBtn.querySelector('.audio-label-mobile');
+
       if (isPlaying) {
         muteBtn.classList.add('playing');
         muteBtn.setAttribute('aria-label', dict.musicAriaMute || 'Disattiva Musica');
-        muteBtn.setAttribute('title', dict.musicAriaMute || 'Disattiva Musica');
+        if (desktopLabel) desktopLabel.textContent = dict.musicOn || '[ MUSICA ON ]';
+        if (mobileLabel) mobileLabel.textContent = dict.musicOnShort || '[ ON ]';
       } else {
         muteBtn.classList.remove('playing');
         muteBtn.setAttribute('aria-label', dict.musicAriaUnmute || 'Attiva Musica');
-        muteBtn.setAttribute('title', dict.musicAriaUnmute || 'Attiva Musica');
+        if (desktopLabel) desktopLabel.textContent = dict.musicOff || '[ MUSICA OFF ]';
+        if (mobileLabel) mobileLabel.textContent = dict.musicOffShort || '[ OFF ]';
       }
     };
 
@@ -5517,7 +5367,9 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
       });
     }
 
-    const volumeVal = document.getElementById('audio-volume-val');
+    const volumeWrap = document.getElementById('nav-volume');
+    const volumeBtn = document.getElementById('audio-volume-btn');
+    const volumePopover = document.getElementById('audio-volume-popover');
     const volumeDownBtn = document.getElementById('audio-vol-down');
     const volumeUpBtn = document.getElementById('audio-vol-up');
     const volumeSlider = document.getElementById('audio-volume-slider');
@@ -5530,7 +5382,7 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
     }
     const syncVolumeUI = (vol) => {
       const pct = Math.round(Math.max(0, Math.min(1, vol)) * 100);
-      if (volumeVal) volumeVal.textContent = `${pct}%`;
+      if (volumeBtn) volumeBtn.textContent = `[ VOL ${pct}% ]`;
       if (volumeSlider) {
         volumeSlider.value = String(pct);
         volumeSlider.style.setProperty('--vol-pct', `${pct}%`);
@@ -5576,13 +5428,34 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
     };
     syncVolumeUI(CONFIG.AUDIO_VOLUME);
 
-    if (muteBtn) {
-      muteBtn.addEventListener('wheel', (e) => {
+    const setVolumePopoverOpen = (open) => {
+      if (!volumePopover || !volumeBtn) return;
+      volumePopover.hidden = !open;
+      volumeBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    };
+
+    if (volumeBtn && volumePopover) {
+      volumeBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setVolumePopoverOpen(volumePopover.hidden);
+      });
+      volumeBtn.addEventListener('wheel', (e) => {
         e.preventDefault();
         e.stopPropagation();
         const curPct = Math.round(CONFIG.AUDIO_VOLUME * 100);
         applyVolumePct(curPct + (e.deltaY < 0 ? 5 : -5));
       }, { passive: false });
+      document.addEventListener('click', (e) => {
+        if (!volumePopover.hidden && volumeWrap && !volumeWrap.contains(e.target)) {
+          setVolumePopoverOpen(false);
+        }
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !volumePopover.hidden) {
+          setVolumePopoverOpen(false);
+          volumeBtn.focus();
+        }
+      });
     }
 
     if (volumeDownBtn) {
@@ -5807,6 +5680,252 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
       .catch(() => { });
   }
 
+  function initRankingRuler() {
+    const ruler = document.getElementById('ranking-ruler');
+    const ticksEl = document.getElementById('ranking-ruler-ticks');
+    const marker = document.getElementById('ranking-ruler-marker');
+    const rankingSec = document.getElementById('ranking');
+    if (!ruler || !ticksEl || !marker || !rankingSec) return;
+
+    const minElo = Number(ruler.getAttribute('data-min') || 0);
+    const maxElo = Number(ruler.getAttribute('data-max') || 400);
+    const elo = Number(ruler.getAttribute('data-elo') || 217);
+    const pct = Math.max(0, Math.min(100, ((elo - minElo) / (maxElo - minElo)) * 100));
+    marker.style.setProperty('--marker-pos', `${pct.toFixed(2)}%`);
+
+    ticksEl.innerHTML = '';
+    const step = 10;
+    const majorStep = 50;
+    for (let v = minElo; v <= maxElo; v += step) {
+      const tickPct = ((v - minElo) / (maxElo - minElo)) * 100;
+      const isMajor = v % majorStep === 0;
+      const isOddMajor = isMajor && (v % (majorStep * 2) !== 0);
+      const tick = document.createElement('div');
+      tick.className = 'ranking-tick' + (isMajor ? ' ranking-tick--major' : '') + (isOddMajor ? ' ranking-tick--odd-major' : '');
+      tick.style.left = `${tickPct.toFixed(2)}%`;
+
+      const mark = document.createElement('span');
+      mark.className = 'ranking-tick__mark';
+      tick.appendChild(mark);
+
+      if (isMajor) {
+        const num = document.createElement('span');
+        num.className = 'ranking-tick__num';
+        num.textContent = String(v);
+        tick.appendChild(num);
+      }
+      ticksEl.appendChild(tick);
+    }
+
+    if (prefersReducedMotion) {
+      marker.classList.add('is-measured');
+      return;
+    }
+
+    let measured = false;
+    const triggerMeasure = () => {
+      if (measured) return;
+      measured = true;
+      requestAnimationFrame(() => {
+        marker.classList.add('is-measured');
+      });
+    };
+
+    if ('IntersectionObserver' in window) {
+      const scroller = document.getElementById('scroll-container');
+      const obs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting && entry.intersectionRatio >= 0.35) {
+              triggerMeasure();
+              obs.disconnect();
+            }
+          });
+        },
+        { root: scroller || null, threshold: [0.35] }
+      );
+      obs.observe(rankingSec);
+    } else {
+      triggerMeasure();
+    }
+  }
+
+  const TOOLS_DATA = [
+    {
+      id: 'dumpsift',
+      name: 'DumpSift',
+      lang: 'C++ · Windows',
+      descKey: 'toolDumpSiftDesc',
+      actionKey: 'toolDumpSiftAction',
+      url: 'https://github.com/coodz10/DumpSift'
+    }
+  ];
+
+  function initToolsHexDump() {
+    const rowsWrap = document.getElementById('hexdump-rows');
+    if (!rowsWrap) return;
+
+    const mulberry32 = (seed) => {
+      let a = seed >>> 0;
+      return () => {
+        a |= 0;
+        a = (a + 0x6D2B79F5) | 0;
+        let t = Math.imul(a ^ (a >>> 15), 1 | a);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    };
+
+    const makeHexRow = (offset, bytesPerRow, rand, delaySec) => {
+      const bytes = [];
+      let ascii = '';
+      for (let b = 0; b < bytesPerRow; b++) {
+        const val = Math.floor(rand() * 256);
+        bytes.push(val.toString(16).padStart(2, '0'));
+        ascii += (val >= 0x21 && val <= 0x7E) ? String.fromCharCode(val) : '.';
+      }
+      const hexStr = bytesPerRow === 16
+        ? `${bytes.slice(0, 8).join(' ')}  ${bytes.slice(8).join(' ')}`
+        : bytes.join(' ');
+
+      const row = document.createElement('div');
+      row.className = 'hex-row';
+      row.setAttribute('aria-hidden', 'true');
+      row.style.setProperty('--row-delay', `${delaySec.toFixed(2)}s`);
+
+      const offEl = document.createElement('span');
+      offEl.className = 'hex-row__offset';
+      offEl.textContent = `0x${offset.toString(16).padStart(4, '0')}`;
+
+      const bytesEl = document.createElement('span');
+      bytesEl.className = 'hex-row__bytes';
+      bytesEl.textContent = hexStr;
+
+      const asciiEl = document.createElement('span');
+      asciiEl.className = 'hex-row__ascii';
+      asciiEl.textContent = ascii;
+
+      row.append(offEl, bytesEl, asciiEl);
+      return row;
+    };
+
+    let lastCompact = null;
+    const render = () => {
+      const isCompact = window.innerWidth <= 768;
+      if (isCompact === lastCompact && rowsWrap.children.length > 0) return;
+      lastCompact = isCompact;
+
+      const bytesPerRow = isCompact ? 8 : 16;
+      const padRowsBefore = isCompact ? 4 : 5;
+      const padRowsBetween = isCompact ? 2 : 3;
+      const padRowsAfter = isCompact ? 4 : 5;
+      const totalVisualSlots = padRowsBefore + padRowsAfter + TOOLS_DATA.length * 3 + Math.max(0, TOOLS_DATA.length - 1) * padRowsBetween;
+
+      const rand = mulberry32(0x53533231);
+      rowsWrap.innerHTML = '';
+
+      let offset = 0;
+      let slotIdx = 0;
+      const scanDur = 9.0;
+      const delayFor = (idx) => (idx / Math.max(1, totalVisualSlots)) * scanDur;
+
+      for (let i = 0; i < padRowsBefore; i++) {
+        rowsWrap.appendChild(makeHexRow(offset, bytesPerRow, rand, delayFor(slotIdx++)));
+        offset += bytesPerRow;
+      }
+
+      const dict = TRANSLATIONS[currentLang] || TRANSLATIONS.it;
+      TOOLS_DATA.forEach((tool, tIdx) => {
+        const entry = document.createElement('div');
+        entry.className = 'hexdump-tool';
+
+        const offEl = document.createElement('span');
+        offEl.className = 'hexdump-tool__offset';
+        offEl.setAttribute('aria-hidden', 'true');
+        offEl.textContent = `0x${offset.toString(16).padStart(4, '0')}`;
+        offset += bytesPerRow * 3;
+        slotIdx += 3;
+
+        const mainEl = document.createElement('div');
+        mainEl.className = 'hexdump-tool__main';
+
+        const nameEl = document.createElement('h2');
+        nameEl.className = 'hexdump-tool__name';
+        nameEl.textContent = tool.name;
+
+        const langEl = document.createElement('p');
+        langEl.className = 'hexdump-tool__lang';
+        langEl.textContent = tool.lang;
+
+        const descEl = document.createElement('p');
+        descEl.className = 'hexdump-tool__desc';
+        descEl.setAttribute('data-i18n', tool.descKey);
+        descEl.textContent = dict[tool.descKey] || '';
+
+        mainEl.append(nameEl, langEl, descEl);
+
+        const linkEl = document.createElement('a');
+        linkEl.className = 'hexdump-tool__link';
+        linkEl.href = tool.url;
+        linkEl.target = '_blank';
+        linkEl.rel = 'noopener noreferrer';
+        linkEl.setAttribute('data-i18n', tool.actionKey);
+        linkEl.textContent = dict[tool.actionKey] || '[ apri repository ]';
+
+        entry.append(offEl, mainEl, linkEl);
+        rowsWrap.appendChild(entry);
+
+        if (tIdx < TOOLS_DATA.length - 1) {
+          for (let j = 0; j < padRowsBetween; j++) {
+            rowsWrap.appendChild(makeHexRow(offset, bytesPerRow, rand, delayFor(slotIdx++)));
+            offset += bytesPerRow;
+          }
+        }
+      });
+
+      for (let i = 0; i < padRowsAfter; i++) {
+        rowsWrap.appendChild(makeHexRow(offset, bytesPerRow, rand, delayFor(slotIdx++)));
+        offset += bytesPerRow;
+      }
+    };
+
+    render();
+    window.addEventListener('resize', render);
+  }
+
+  function initContactEmailCopy() {
+    const contactBtn = document.getElementById('contact-email-btn');
+    const contactText = document.getElementById('contact-email-text');
+    if (!contactBtn || !contactText) return;
+
+    const valueToCopy = contactBtn.getAttribute('data-copy') || '_1samu1_';
+    const defaultLabel = '@_1samu1_';
+    const fallbackHref = contactBtn.getAttribute('href') || 'https://discord.com/users/951554850867519548';
+    let resetTimer = null;
+
+    contactBtn.addEventListener('click', (e) => {
+      if (!navigator.clipboard || typeof navigator.clipboard.writeText !== 'function') {
+        return; // fallback to Discord profile link
+      }
+      e.preventDefault();
+      navigator.clipboard.writeText(valueToCopy).then(() => {
+        const dict = TRANSLATIONS[currentLang] || TRANSLATIONS.it;
+        contactText.textContent = dict.contactCopied || '[ copiato ]';
+        contactBtn.classList.add('is-copied');
+        if (window.AvatarDirector) {
+          window.AvatarDirector.onClick(contactBtn, 'contact-link');
+        }
+        clearTimeout(resetTimer);
+        resetTimer = setTimeout(() => {
+          contactText.textContent = defaultLabel;
+          contactBtn.classList.remove('is-copied');
+        }, 2000);
+      }).catch(() => {
+        window.open(fallbackHref, '_blank', 'noopener,noreferrer');
+      });
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
     initAudio();
     initVisitCounter();
@@ -5818,6 +5937,9 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
     initNavigation();
     initExperienceCards();
     initProofsModal();
+    initRankingRuler();
+    initToolsHexDump();
+    initContactEmailCopy();
     const rankingProofsBtn = document.getElementById('ranking-proofs-btn');
     if (rankingProofsBtn) {
       rankingProofsBtn.addEventListener('click', (e) => {
