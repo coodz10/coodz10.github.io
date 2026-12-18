@@ -21,10 +21,10 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
     ROT_EXP: 0.50,             // esperienze: turns toward cards on the right
     ROT_EXP_DETAIL: 0.65,      // esperienze-detail: turns toward detail panel on right
 
-    // Lighting & Emissive Luminous Skin (crisp rim separation, balanced front light, no glow)
+    // Lighting & Emissive Luminous Skin (Dark navy black texels, vivid blues)
     GLOBAL_LIGHT: 5.5,         // Global ambient light intensity
-    CAMERA_LIGHT: 3.6,         // Directional camera light intensity
-    AVATAR_EMISSIVE: '#182b6e',
+    CAMERA_LIGHT: 2.8,         // Directional camera light intensity
+    AVATAR_EMISSIVE: '#0b1536',
     AVATAR_EMISSIVE_INTENSITY: 1.0, // Emissive intensity in 3D materials
     AURA: 0,                   // No glow or circle behind avatar
 
@@ -3070,18 +3070,13 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
       if (skinViewer.scene && !skinViewer._rimLight && skinViewer.cameraLight) {
         try {
           const LightClass = skinViewer.cameraLight.constructor;
-          const rimLight = new LightClass(0x7aa4ff, 3.8);
-          rimLight.position.set(-24, 34, -8);
+          const rimLight = new LightClass(0x3373ff, 2.5);
+          rimLight.position.set(-25, 30, -30);
           skinViewer.scene.add(rimLight);
           skinViewer._rimLight = rimLight;
 
-          const rimLightRight = new LightClass(0x3373ff, 2.8);
-          rimLightRight.position.set(24, 24, -8);
-          skinViewer.scene.add(rimLightRight);
-          skinViewer._rimLightRight = rimLightRight;
-
-          const fillLight = new LightClass(0xe8eaff, 2.4);
-          fillLight.position.set(15, 25, 35);
+          const fillLight = new LightClass(0xe8eaff, 1.8);
+          fillLight.position.set(25, 20, 25);
           skinViewer.scene.add(fillLight);
           skinViewer._fillLight = fillLight;
         } catch (lightErr) {
