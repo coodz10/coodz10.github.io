@@ -29,17 +29,19 @@
   --line-strong: rgba(124, 131, 168, 0.45);
   --accent-gradient: linear-gradient(90deg, var(--cobalt) 0%, var(--ice) 100%);
 
-  --gutter: clamp(1.5rem, 2.5vw, 3rem);
+  --gutter: clamp(1.5rem, 2.6vw, 3.25rem);
   --header-h: 4.5rem;
-  --section-max: min(76rem, 90vw);
+  --section-max: min(140rem, 86vw);
   --section-pad-top: calc(var(--header-h) + clamp(1rem, 2.2vh, 1.75rem));
-  --section-pad-bottom: max(1.75rem, 3.5vh);
+  --section-pad-bottom: max(1.5rem, 3vh);
+  --avatar-col-w: clamp(9.5rem, 14vw, 18rem);
+  --avatar-slot-h: clamp(12rem, 32vh, 24rem);
 
   --font-sans: 'Bricolage Grotesque', system-ui, sans-serif;
   --font-mono: 'Martian Mono', ui-monospace, monospace;
 
   --fs-display: clamp(2.8rem, 6.9vw, 8.5rem);
-  --fs-h1: 2.6rem;
+  --fs-h1: clamp(2rem, 2.3vw, 3.3rem);
   --fs-lead: 1.4rem;
   --fs-h2: 1.2rem;
   --fs-body: 1rem;
@@ -52,7 +54,7 @@
   --s5: 1.5rem;
   --s6: 2rem;
   --s7: 3rem;
-  --page-pad: clamp(1rem, 5vw, 4.5rem);
+  --page-pad: clamp(1rem, 4vw, 4.5rem);
 
   --dur-fast: 150ms;
   --dur: 350ms;
@@ -304,26 +306,22 @@ body {
   max-width: 32ch;
 }
 
-#chi_sono .section-head__title {
-  font-size: 3.18rem;
-}
-
 #chi_sono .lead {
   max-width: 100%;
   text-wrap: wrap;
-  font-size: 1.44rem;
+  font-size: clamp(1.15rem, 1.35vw, 1.85rem);
   line-height: 1.44;
 }
 
 #chi_sono .about-item__title {
-  font-size: 1.47rem;
+  font-size: clamp(1.08rem, 1.2vw, 1.65rem);
 }
 
 #chi_sono .about-item__body {
   max-width: 100%;
   text-wrap: wrap;
-  font-size: 1.15rem;
-  line-height: 1.5;
+  font-size: clamp(0.95rem, 0.98vw, 1.38rem);
+  line-height: 1.52;
 }
 
 .about-item {
@@ -1169,8 +1167,7 @@ body {
 }
 
 .about-grid {
-  --avatar-col: clamp(16rem, 21vw, 25rem);
-  --gutter: clamp(2.5rem, 4vw, 4.75rem);
+  --avatar-col: var(--avatar-col-w);
   width: 100%;
   max-width: 100%;
   margin-inline: auto;
@@ -1196,9 +1193,7 @@ body {
   grid-column: 2;
   grid-row: 1;
   width: 100%;
-  height: 36vh;
-  min-height: 16rem;
-  max-height: 38vh;
+  height: var(--avatar-slot-h);
   align-self: center;
 }
 
@@ -1235,13 +1230,13 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 0 clamp(1rem, 4vw, 4.5rem);
+  padding: 0 var(--page-pad);
   position: relative;
 }
 
 .experiences-block {
   width: 100%;
-  max-width: min(145rem, 86vw);
+  max-width: var(--section-max);
   height: 100vh;
   height: 100dvh;
   margin-inline: auto;
@@ -1264,10 +1259,6 @@ body {
   flex-shrink: 0;
 }
 
-.experiences-top .section-head__title {
-  font-size: clamp(1.9rem, 2.07vw, 3.3rem);
-}
-
 .experiences-top .exp-category-tabs {
   justify-content: center;
   margin-bottom: 0;
@@ -1286,8 +1277,8 @@ body {
   flex: 1;
   min-height: 0;
   display: grid;
-  grid-template-columns: clamp(9rem, 13vw, 17rem) minmax(0, 1fr);
-  column-gap: clamp(1.5rem, 2.6vw, 3.25rem);
+  grid-template-columns: var(--avatar-col-w) minmax(0, 1fr);
+  column-gap: var(--gutter);
   align-items: center;
 }
 
@@ -1302,7 +1293,7 @@ body {
 .exp-avatar-slot {
   display: block;
   width: 100%;
-  height: clamp(12.5rem, 34vh, 26rem);
+  height: var(--avatar-slot-h);
   pointer-events: none;
 }
 
@@ -1787,8 +1778,8 @@ body {
 
 .ranking-avatar-slot {
   display: block;
-  width: clamp(9rem, 13vw, 17rem);
-  height: clamp(11rem, 29vh, 24rem);
+  width: var(--avatar-col-w);
+  height: var(--avatar-slot-h);
   justify-self: start;
   pointer-events: none;
 }
@@ -1941,8 +1932,8 @@ body {
   min-height: 0;
   width: 100%;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) clamp(9rem, 13vw, 17rem);
-  column-gap: clamp(1.5rem, 2.6vw, 3.25rem);
+  grid-template-columns: minmax(0, 1fr) var(--avatar-col-w);
+  column-gap: var(--gutter);
   align-items: center;
 }
 
@@ -1960,7 +1951,7 @@ body {
 .tools-avatar-slot {
   display: block;
   width: 100%;
-  height: clamp(12.5rem, 34vh, 26rem);
+  height: var(--avatar-slot-h);
   pointer-events: none;
 }
 
@@ -2109,7 +2100,7 @@ body {
 
 .contact-block {
   width: 100%;
-  max-width: min(145rem, 90vw);
+  max-width: var(--section-max);
   height: 100vh;
   height: 100dvh;
   margin-inline: auto;
@@ -2119,7 +2110,7 @@ body {
   justify-content: flex-start;
   text-align: center;
   padding-top: var(--section-pad-top);
-  padding-bottom: clamp(1rem, 2vh, 1.75rem);
+  padding-bottom: var(--section-pad-bottom);
   position: relative;
   z-index: 10;
   overflow: hidden;
@@ -2241,8 +2232,8 @@ body {
 
 .contact-avatar-slot {
   position: relative;
-  width: min(28rem, 64vw);
-  height: clamp(11rem, 30vh, 26rem);
+  width: var(--avatar-col-w);
+  height: var(--avatar-slot-h);
   flex-shrink: 0;
   pointer-events: none;
 }
