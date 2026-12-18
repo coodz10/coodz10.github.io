@@ -38,7 +38,7 @@
   --font-sans: 'Bricolage Grotesque', system-ui, sans-serif;
   --font-mono: 'Martian Mono', ui-monospace, monospace;
 
-  --fs-display: clamp(2.8rem, 7.65vw, 8.5rem);
+  --fs-display: clamp(2.8rem, 6.9vw, 8.5rem);
   --fs-h1: 2.6rem;
   --fs-lead: 1.4rem;
   --fs-h2: 1.2rem;
@@ -67,7 +67,7 @@
 }
 
 html {
-  font-size: clamp(14.4px, min(0.54vw + 8.1px, 1.71vh + 0.9px), 20.7px);
+  font-size: clamp(13px, min(0.486vw + 7.29px, 1.54vh + 0.81px), 18.6px);
 }
 
 *,
@@ -319,18 +319,26 @@ body {
   max-width: 32ch;
 }
 
+#chi_sono .section-head__title {
+  font-size: 3.18rem;
+}
+
 #chi_sono .lead {
   max-width: 100%;
   text-wrap: wrap;
-  font-size: 1.18rem;
-  line-height: 1.45;
+  font-size: 1.44rem;
+  line-height: 1.44;
+}
+
+#chi_sono .about-item__title {
+  font-size: 1.47rem;
 }
 
 #chi_sono .about-item__body {
   max-width: 100%;
   text-wrap: wrap;
-  font-size: 0.94rem;
-  line-height: 1.52;
+  font-size: 1.15rem;
+  line-height: 1.5;
 }
 
 .about-item {
@@ -1272,7 +1280,7 @@ body {
 }
 
 .experiences-top .section-head__title {
-  font-size: clamp(1.9rem, 2.3vw, 3.3rem);
+  font-size: clamp(1.9rem, 2.07vw, 3.3rem);
 }
 
 .experiences-top .exp-category-tabs {
@@ -1282,7 +1290,7 @@ body {
 }
 
 .experiences-top .filter-tab {
-  font-size: clamp(0.75rem, 0.75vw, 1.08rem);
+  font-size: clamp(0.75rem, 0.68vw, 1.08rem);
 }
 
 .experiences-top .exp-category-tabs.is-hidden {
@@ -1356,7 +1364,7 @@ body {
 }
 
 .experiences-cards-view .row-link__title {
-  font-size: clamp(0.95rem, 1.02vw, 1.48rem);
+  font-size: clamp(0.95rem, 0.92vw, 1.48rem);
   line-height: 1.22;
   white-space: normal;
   overflow: visible;
@@ -1364,7 +1372,7 @@ body {
 }
 
 .experiences-cards-view .row-link__sub {
-  font-size: clamp(0.68rem, 0.68vw, 0.96rem);
+  font-size: clamp(0.68rem, 0.61vw, 0.96rem);
   line-height: 1.35;
   margin-top: 0.18rem;
   white-space: normal;
@@ -1463,7 +1471,7 @@ body {
 .exp-group-tag,
 .exp-group-count {
   font-family: var(--font-mono);
-  font-size: clamp(0.82rem, 0.85vw, 1.18rem);
+  font-size: clamp(0.82rem, 0.77vw, 1.18rem);
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -1771,7 +1779,7 @@ body {
 
 .ranking-letter {
   font-family: var(--font-sans);
-  font-size: clamp(7.5rem, min(25.2vh, 32.4vw), 18rem);
+  font-size: clamp(7.5rem, min(22.7vh, 29.2vw), 18rem);
   font-weight: 800;
   line-height: 0.78;
   letter-spacing: -0.05em;
@@ -2113,7 +2121,7 @@ body {
 
 .contact-sub {
   font-family: var(--font-sans);
-  font-size: clamp(0.95rem, 1.15vw, 1.55rem);
+  font-size: clamp(0.95rem, 1.04vw, 1.55rem);
   font-weight: 400;
   line-height: 1.45;
   color: var(--text-soft);
@@ -2126,7 +2134,7 @@ body {
   display: inline-block;
   max-width: 100%;
   font-family: var(--font-sans);
-  font-size: clamp(2.4rem, 9.6vw, 16rem);
+  font-size: clamp(2.4rem, 8.6vw, 14.4rem);
   font-weight: 800;
   letter-spacing: -0.03em;
   line-height: 0.96;
@@ -2180,14 +2188,14 @@ body {
 }
 
 .contact-secondary__label {
-  font-size: clamp(0.66rem, 0.65vw, 0.85rem);
+  font-size: clamp(0.66rem, 0.59vw, 0.85rem);
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--muted);
 }
 
 .contact-secondary__value {
-  font-size: clamp(0.82rem, 0.88vw, 1.15rem);
+  font-size: clamp(0.82rem, 0.8vw, 1.15rem);
   letter-spacing: 0.02em;
   color: var(--text-soft);
   transition: color var(--dur-fast) var(--ease);
