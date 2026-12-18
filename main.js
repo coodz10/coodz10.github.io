@@ -21,11 +21,11 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
     ROT_EXP: 0.50,             // esperienze: turns toward cards on the right
     ROT_EXP_DETAIL: 0.65,      // esperienze-detail: turns toward detail panel on right
 
-    // Lighting & Emissive Luminous Skin (Dark navy black texels, vivid blues)
-    GLOBAL_LIGHT: 5.5,         // Global ambient light intensity
-    CAMERA_LIGHT: 2.8,         // Directional camera light intensity
-    AVATAR_EMISSIVE: '#0b1536',
-    AVATAR_EMISSIVE_INTENSITY: 1.0, // Emissive intensity in 3D materials
+    // Natural neutral skin lighting (true skin.png colors, no blue tint)
+    GLOBAL_LIGHT: 3.0,         // Default skinview3d ambient light
+    CAMERA_LIGHT: 1.2,         // Clean neutral front directional light
+    AVATAR_EMISSIVE: '#000000',
+    AVATAR_EMISSIVE_INTENSITY: 0,
     AURA: 0,                   // No glow or circle behind avatar
 
     // Hand-Writing Pen & IK
@@ -3066,23 +3066,6 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
       });
       if (skinViewer.globalLight) skinViewer.globalLight.intensity = CONFIG.GLOBAL_LIGHT;
       if (skinViewer.cameraLight) skinViewer.cameraLight.intensity = CONFIG.CAMERA_LIGHT;
-
-      if (skinViewer.scene && !skinViewer._rimLight && skinViewer.cameraLight) {
-        try {
-          const LightClass = skinViewer.cameraLight.constructor;
-          const rimLight = new LightClass(0x3373ff, 2.5);
-          rimLight.position.set(-25, 30, -30);
-          skinViewer.scene.add(rimLight);
-          skinViewer._rimLight = rimLight;
-
-          const fillLight = new LightClass(0xe8eaff, 1.8);
-          fillLight.position.set(25, 20, 25);
-          skinViewer.scene.add(fillLight);
-          skinViewer._fillLight = fillLight;
-        } catch (lightErr) {
-          if (window.AvatarDebug) console.warn('[Avatar] Error adding studio rim/fill lights:', lightErr);
-        }
-      }
     } catch (err) {
       if (window.AvatarDebug) console.warn('[Avatar] Error applying emissive material settings:', err);
     }
