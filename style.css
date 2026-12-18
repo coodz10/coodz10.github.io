@@ -34,8 +34,8 @@
   --section-max: min(140rem, 86vw);
   --section-pad-top: calc(var(--header-h) + clamp(1rem, 2.2vh, 1.75rem));
   --section-pad-bottom: max(1.5rem, 3vh);
-  --avatar-col-w: clamp(9.5rem, 14vw, 18rem);
-  --avatar-slot-h: clamp(12rem, 32vh, 24rem);
+  --avatar-col-w: clamp(10.45rem, 15.4vw, 19.8rem);
+  --avatar-slot-h: clamp(13.2rem, 35.2vh, 26.4rem);
 
   --font-sans: 'Bricolage Grotesque', system-ui, sans-serif;
   --font-mono: 'Martian Mono', ui-monospace, monospace;
@@ -991,9 +991,9 @@ body {
 }
 
 .home-avatar-slot {
-  width: min(60vw, 480px);
+  width: min(60vw, 528px);
   height: 100%;
-  max-height: 40vh;
+  max-height: 44vh;
   min-height: 0;
   justify-self: center;
   align-self: center;
@@ -2158,7 +2158,7 @@ body {
   display: inline-block;
   max-width: 100%;
   font-family: var(--font-sans);
-  font-size: clamp(2.4rem, 8.6vw, 14.4rem);
+  font-size: clamp(2.2rem, 6.2vw, 9.5rem);
   font-weight: 800;
   letter-spacing: -0.03em;
   line-height: 0.96;
