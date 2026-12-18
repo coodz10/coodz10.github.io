@@ -941,7 +941,7 @@
       const vw = typeof window !== 'undefined' ? window.innerWidth : 960;
       const vh = typeof window !== 'undefined' ? window.innerHeight : 540;
       lookTargetScreen.x = vw * 0.5;
-      lookTargetScreen.y = vh * 0.22;
+      lookTargetScreen.y = vh * 0.42;
     }
   }
 

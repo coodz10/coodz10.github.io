@@ -693,9 +693,7 @@ body {
   image-rendering: pixelated;
   display: block;
   flex-shrink: 0;
-  background-color: #0d1738;
-  border: 1px solid rgba(122, 164, 255, 0.45);
-  filter: brightness(1.55) contrast(1.15);
+  filter: brightness(2.8);
 }
 
 .brand-mark__name {
@@ -1244,19 +1242,19 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 0 var(--page-pad);
+  padding: 0 clamp(1rem, 4vw, 4.5rem);
   position: relative;
 }
 
 .experiences-block {
   width: 100%;
-  max-width: var(--section-max);
+  max-width: min(145rem, 86vw);
   height: 100vh;
   height: 100dvh;
   margin-inline: auto;
   display: flex;
   flex-direction: column;
-  gap: clamp(0.65rem, 1.5vh, 1.35rem);
+  gap: clamp(0.65rem, 1.4vh, 1.5rem);
   padding-top: var(--section-pad-top);
   padding-bottom: var(--section-pad-bottom);
   position: relative;
@@ -1269,13 +1267,22 @@ body {
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: 0.65rem;
+  gap: clamp(0.45rem, 0.9vh, 0.85rem);
   flex-shrink: 0;
+}
+
+.experiences-top .section-head__title {
+  font-size: clamp(1.9rem, 2.3vw, 3.3rem);
 }
 
 .experiences-top .exp-category-tabs {
   justify-content: center;
   margin-bottom: 0;
+  gap: clamp(1rem, 1.8vw, 2.25rem);
+}
+
+.experiences-top .filter-tab {
+  font-size: clamp(0.75rem, 0.75vw, 1.08rem);
 }
 
 .experiences-top .exp-category-tabs.is-hidden {
@@ -1322,7 +1329,7 @@ body {
 .experiences-cards-view {
   display: flex;
   flex-direction: column;
-  gap: clamp(1.75rem, 3.6vh, 3rem);
+  gap: clamp(1.25rem, 2.8vh, 2.75rem);
   padding-bottom: 0;
 }
 
@@ -1331,37 +1338,87 @@ body {
 }
 
 .experiences-cards-view .row-link {
-  min-height: 3.15rem;
-  padding: 0.42rem 0;
-  gap: 0.75rem;
+  height: 100%;
+  min-height: clamp(2.85rem, 3.6vw, 4.4rem);
+  padding: clamp(0.32rem, 0.5vw, 0.65rem) 0;
+  gap: clamp(0.65rem, 1vw, 1.15rem);
+  align-items: center;
 }
 
-.experiences-cards-view .row-link__main {
+.experiences-cards-view .row-link__left {
   min-width: 0;
-  gap: 0.16rem;
+  flex: 1;
+}
+
+.experiences-cards-view .row-link__meta {
+  min-width: 0;
+  width: 100%;
 }
 
 .experiences-cards-view .row-link__title {
-  font-size: 0.94rem;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  font-size: clamp(0.95rem, 1.02vw, 1.48rem);
+  line-height: 1.22;
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
 }
 
 .experiences-cards-view .row-link__sub {
-  font-size: 0.67rem;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  font-size: clamp(0.68rem, 0.68vw, 0.96rem);
+  line-height: 1.35;
+  margin-top: 0.18rem;
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
 }
 
 .experiences-cards-view .row-link__right {
-  gap: 0.5rem;
+  gap: clamp(0.4rem, 0.7vw, 0.85rem);
   flex-shrink: 0;
+  align-items: center;
 }
 
-.experiences-cards-view .row-link__status {
-  font-size: 0.67rem;
+.experiences-cards-view .status-indicator-tag {
+  font-size: clamp(0.66rem, 0.66vw, 0.92rem);
+  letter-spacing: 0.08em;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.experiences-cards-view .status--active > span:not(.status-dot-accent) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.experiences-cards-view .status--active .status-dot-accent {
+  font-size: clamp(0.62rem, 0.65vw, 0.9rem);
+  line-height: 1;
+}
+
+.experiences-cards-view .status--dimesso .status-dot-muted {
+  display: none;
+}
+
+.experiences-cards-view .row-link__arrow {
+  font-size: clamp(0.95rem, 1vw, 1.35rem);
+  opacity: 0;
+  transform: translateX(-4px);
+  transition: opacity var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+
+.experiences-cards-view .row-link:hover .row-link__arrow,
+.experiences-cards-view .row-link:focus-visible .row-link__arrow {
+  opacity: 1;
+  transform: translateX(4px);
+  color: var(--accent);
 }
 
 .experiences-cards-view.view-hidden {
@@ -1398,31 +1455,28 @@ body {
   align-items: baseline;
   justify-content: space-between;
   gap: 0.75rem;
-  border-bottom: 1px solid var(--line);
-  padding-bottom: 0.55rem;
-  margin-bottom: 0.55rem;
+  border-bottom: 1px solid var(--line-strong);
+  padding-bottom: clamp(0.4rem, 0.6vw, 0.75rem);
+  margin-bottom: clamp(0.35rem, 0.55vw, 0.7rem);
 }
 
 .exp-group-tag,
 .exp-group-count {
   font-family: var(--font-mono);
-  font-size: var(--fs-label);
-  font-weight: 400;
-  letter-spacing: 0.08em;
+  font-size: clamp(0.82rem, 0.85vw, 1.18rem);
+  font-weight: 600;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: var(--text-soft);
 }
 
 .cards-list {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  column-gap: clamp(2rem, 3.4vw, 3.5rem);
-  row-gap: 0.45rem;
-}
-
-.exp-group[data-category="minecraft"] .cards-list {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  column-gap: clamp(1.75rem, 2.8vw, 3rem);
+  grid-auto-rows: 1fr;
+  column-gap: clamp(1.75rem, 3vw, 3.75rem);
+  row-gap: clamp(0.2rem, 0.45vh, 0.6rem);
+  align-items: stretch;
 }
 
 .experience-detail-view {
@@ -2014,20 +2068,38 @@ body {
 
 .contact-block {
   width: 100%;
-  max-width: var(--section-max);
+  max-width: min(145rem, 90vw);
   height: 100vh;
   height: 100dvh;
   margin-inline: auto;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   text-align: center;
   padding-top: var(--section-pad-top);
-  padding-bottom: 25vh;
+  padding-bottom: clamp(1rem, 2vh, 1.75rem);
   position: relative;
   z-index: 10;
-  overflow: clip;
+  overflow: hidden;
+}
+
+.contact-upper {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.contact-main {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.65rem, 1.6vh, 1.4rem);
 }
 
 .contact-head {
@@ -2039,22 +2111,14 @@ body {
   flex-shrink: 0;
 }
 
-.contact-center {
-  flex: 1;
-  min-height: 0;
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: clamp(0.75rem, 1.8vh, 1.35rem);
-}
-
-.contact-eyebrow {
-  font-size: var(--fs-label);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--muted);
+.contact-sub {
+  font-family: var(--font-sans);
+  font-size: clamp(0.95rem, 1.15vw, 1.55rem);
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--text-soft);
+  max-width: 46ch;
+  margin-top: clamp(0.3rem, 0.6vh, 0.55rem);
 }
 
 .contact-email-giant {
@@ -2062,14 +2126,14 @@ body {
   display: inline-block;
   max-width: 100%;
   font-family: var(--font-sans);
-  font-size: clamp(2.4rem, 7vw, 5.8rem);
+  font-size: clamp(2.4rem, 9.6vw, 16rem);
   font-weight: 800;
   letter-spacing: -0.03em;
-  line-height: 1.05;
+  line-height: 0.96;
   color: var(--text);
   text-decoration: none;
   text-align: center;
-  padding-bottom: 0.25rem;
+  padding-bottom: clamp(0.18rem, 0.35vw, 0.4rem);
   cursor: pointer;
   transition: color var(--dur-fast) var(--ease);
 }
@@ -2097,50 +2161,62 @@ body {
   color: var(--accent);
 }
 
-.contact-inline-links {
-  display: inline-flex;
-  align-items: center;
+.contact-secondary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
   justify-content: center;
-  gap: 0.85rem;
-  margin-top: 0.35rem;
-  font-size: var(--fs-label);
-  letter-spacing: 0.08em;
+  gap: clamp(1.25rem, 4vw, 4.5rem);
+  margin-top: clamp(0.25rem, 0.7vh, 0.75rem);
+}
+
+.contact-secondary__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.22rem;
+  text-decoration: none;
+  color: inherit;
+}
+
+.contact-secondary__label {
+  font-size: clamp(0.66rem, 0.65vw, 0.85rem);
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--muted);
 }
 
-.contact-inline-link {
+.contact-secondary__value {
+  font-size: clamp(0.82rem, 0.88vw, 1.15rem);
+  letter-spacing: 0.02em;
   color: var(--text-soft);
-  text-decoration: none;
   transition: color var(--dur-fast) var(--ease);
 }
 
-.contact-inline-link:hover,
-.contact-inline-link:focus-visible {
+.contact-secondary__item:hover .contact-secondary__value,
+.contact-secondary__item:focus-visible .contact-secondary__value {
   color: var(--accent);
 }
 
-.contact-inline-sep {
-  color: var(--muted);
-}
-
 .contact-avatar-slot {
-  position: absolute;
-  left: 50%;
-  bottom: 0;
-  transform: translateX(-50%);
-  width: min(26rem, 64vw);
-  height: 23vh;
+  position: relative;
+  width: min(28rem, 64vw);
+  height: clamp(11rem, 30vh, 26rem);
+  flex-shrink: 0;
   pointer-events: none;
 }
 
 .contact-block .footer-line {
-  font-size: 0.72rem;
+  font-size: clamp(0.68rem, 0.66vw, 0.84rem);
   letter-spacing: 0.06em;
-  color: rgba(155, 163, 199, 0.72);
+  color: rgba(155, 163, 199, 0.65);
   align-self: center;
   flex-shrink: 0;
-  margin-top: 0;
+  margin-top: 2rem;
+}
+
+#visit-counter-wrap {
+  color: rgba(155, 163, 199, 0.48);
 }
 
 .footer-line {
@@ -2402,9 +2478,8 @@ body {
   }
 }
 
-@media (max-width: 1100px) {
-  .cards-list,
-  .exp-group[data-category="minecraft"] .cards-list {
+@media (max-width: 1024px) {
+  .cards-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
@@ -2665,9 +2740,9 @@ body {
     margin-top: 0;
   }
 
-  .cards-list,
-  .exp-group[data-category="minecraft"] .cards-list {
+  .cards-list {
     grid-template-columns: 1fr;
+    grid-auto-rows: auto;
   }
 
   .experiences-cards-view .row-link__title,
@@ -2695,7 +2770,7 @@ body {
   }
 
   .contact-block {
-    padding-bottom: 24vh;
+    padding-bottom: 1rem;
   }
 
   .ranking-letter {
@@ -2743,19 +2818,19 @@ body {
   }
 
   .contact-email-giant {
-    font-size: clamp(2.55rem, 13vw, 3.45rem);
-    line-height: 1.1;
+    font-size: clamp(2.15rem, 11.5vw, 3.2rem);
+    line-height: 1.05;
   }
 
   .contact-avatar-slot {
-    height: 21vh;
-    bottom: 0;
-    width: min(19rem, 74vw);
+    height: clamp(8.5rem, 22vh, 12.5rem);
+    width: min(16rem, 68vw);
   }
 
-  .footer-line {
-    padding-top: 0.5rem;
-    align-self: stretch;
+  .contact-block .footer-line {
+    margin-top: 2rem;
+    padding-top: 0;
+    align-self: center;
   }
 }
 

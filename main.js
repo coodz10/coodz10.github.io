@@ -118,7 +118,7 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
       expCatMinecraft: '[ MINECRAFT ]',
       expCatDiscord: '[ DISCORD ]',
       expGroupMinecraft: 'MINECRAFT',
-      expGroupDiscord: 'DISCORD · DS',
+      expGroupDiscord: 'DISCORD',
       expRedisRole: 'Mod · SS Verified',
       expRedisStatus: 'dimesso',
       expElysianRole: 'SS Verified',
@@ -161,6 +161,7 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
       toolDumpSiftDesc: 'Searcher Windows minimal e read-only per memory dump e kernel dump multi\u2011GB',
       toolDumpSiftAction: '[ apri repository ]',
       contactTitle: 'Parliamo',
+      contactSub: 'Per collaborazioni, richieste di servizi o investigazioni di sicurezza.',
       contactCopied: '[ copiato ]',
       footerEnd: 'coodz_10 · 2026',
       backToExperiences: '[ ← torna alle esperienze ]',
@@ -201,7 +202,7 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
       expCatMinecraft: '[ MINECRAFT ]',
       expCatDiscord: '[ DISCORD ]',
       expGroupMinecraft: 'MINECRAFT',
-      expGroupDiscord: 'DISCORD · DS',
+      expGroupDiscord: 'DISCORD',
       expRedisRole: 'Mod · SS Verified',
       expRedisStatus: 'resigned',
       expElysianRole: 'SS Verified',
@@ -244,6 +245,7 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
       toolDumpSiftDesc: 'Minimal, read-only Windows searcher for multi\u2011GB memory and kernel dumps',
       toolDumpSiftAction: '[ open repository ]',
       contactTitle: "Let's talk",
+      contactSub: 'For collaborations, service requests, or security investigations.',
       contactCopied: '[ copied ]',
       footerEnd: 'coodz_10 · 2026',
       backToExperiences: '[ ← back to experience ]',
@@ -2449,10 +2451,7 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
       const slotRelLeft = slotRect.left - secRect.left;
       const slotRelTop = slotRect.top - secRect.top;
 
-      const isContactPeek = id === 'contatti';
-      const effectiveSlotH = isContactPeek
-        ? (vw <= 768 ? vh * 0.36 : vh * 0.40)
-        : slotRect.height;
+      const effectiveSlotH = slotRect.height;
 
       const slotCenterX = slotRelLeft + slotRect.width * 0.5;
       const slotCenterY = slotRelTop + effectiveSlotH * 0.5;
@@ -3175,9 +3174,20 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
         floatAnimation = skinViewer.animation;
       }
 
-      // Apply light intensities and 3D emissive material luminosity
+      // Apply light intensities and subtle neutral rim light for silhouette separation
       if (skinViewer.globalLight) skinViewer.globalLight.intensity = CONFIG.GLOBAL_LIGHT;
       if (skinViewer.cameraLight) skinViewer.cameraLight.intensity = CONFIG.CAMERA_LIGHT;
+      try {
+        if (skinViewer.scene && skinViewer.cameraLight) {
+          const LightCtor = skinViewer.cameraLight.constructor;
+          const rimLeft = new LightCtor(0xe4eeff, 1.45);
+          rimLeft.position.set(-20, 14, -22);
+          skinViewer.scene.add(rimLeft);
+          const rimRight = new LightCtor(0xdce6ff, 0.95);
+          rimRight.position.set(20, 8, -18);
+          skinViewer.scene.add(rimRight);
+        }
+      } catch (_) {}
       applyAvatarMaterialSettings();
       updateAvatarAura();
 
