@@ -21,12 +21,12 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
     ROT_EXP: 0.50,             // esperienze: turns toward cards on the right
     ROT_EXP_DETAIL: 0.65,      // esperienze-detail: turns toward detail panel on right
 
-    // Lighting & Emissive Luminous Skin (Dark navy black texels, vivid blues)
+    // Lighting & Emissive Luminous Skin (crisp rim separation, balanced front light, no glow)
     GLOBAL_LIGHT: 5.5,         // Global ambient light intensity
-    CAMERA_LIGHT: 2.8,         // Directional camera light intensity
-    AVATAR_EMISSIVE: '#0b1536',
+    CAMERA_LIGHT: 3.6,         // Directional camera light intensity
+    AVATAR_EMISSIVE: '#182b6e',
     AVATAR_EMISSIVE_INTENSITY: 1.0, // Emissive intensity in 3D materials
-    AURA: 1.0,                 // Aura drop-shadow strength (0 to 1)
+    AURA: 0,                   // No glow or circle behind avatar
 
     // Hand-Writing Pen & IK
     PEN_ARM: 'left',           // 'left' arm faces viewer right when facing camera
@@ -119,7 +119,7 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
       expCatDiscord: '[ DISCORD ]',
       expGroupMinecraft: 'MINECRAFT',
       expGroupDiscord: 'DISCORD · DS',
-      expRedisRole: 'Mod · SS Verified ★★★★☆',
+      expRedisRole: 'Mod · SS Verified',
       expRedisStatus: 'dimesso',
       expElysianRole: 'SS Verified',
       expElysianStatus: 'attivo',
@@ -141,18 +141,24 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
       expPikabwStatus: 'attivo',
       expTlhubitaRole: 'SS Verified',
       expTlhubitaStatus: 'attivo',
-      expMetaRole: 'Helper ★★★★☆',
+      expAxorarbwRole: 'Sr SS',
+      expAxorarbwStatus: 'attivo',
+      expBalkantiersRole: 'ScreenSharer · Helper',
+      expBalkantiersStatus: 'attivo',
+      expBridgefightingRole: 'ScreenSharer',
+      expBridgefightingStatus: 'attivo',
+      expMetaRole: 'Helper',
       expMetaStatus: 'dimesso',
-      expPixyRole: 'Owner · SS Manager ★★★★☆',
+      expPixyRole: 'Owner · SS Manager',
       expPixyStatus: 'dimesso',
-      expFruitRole: 'Helper · SS Verified ★☆☆☆☆',
+      expFruitRole: 'Helper · SS Verified',
       expFruitStatus: 'dimesso',
       rankingTitle: 'Ranking',
       rankingMeta: 'EU · 17/25 · novembre 2026',
       rankingProofsBtn: '[ apri prove · 2 ]',
       rankingSiteBtn: '[ apri sstiers.cc ]',
       toolsTitle: 'Tools',
-      toolDumpSiftDesc: 'Searcher Windows minimal e read-only per memory dump e kernel dump multi-GB',
+      toolDumpSiftDesc: 'Searcher Windows minimal e read-only per memory dump e kernel dump multi\u2011GB',
       toolDumpSiftAction: '[ apri repository ]',
       contactTitle: 'Parliamo',
       contactCopied: '[ copiato ]',
@@ -196,7 +202,7 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
       expCatDiscord: '[ DISCORD ]',
       expGroupMinecraft: 'MINECRAFT',
       expGroupDiscord: 'DISCORD · DS',
-      expRedisRole: 'Mod · SS Verified ★★★★☆',
+      expRedisRole: 'Mod · SS Verified',
       expRedisStatus: 'resigned',
       expElysianRole: 'SS Verified',
       expElysianStatus: 'active',
@@ -218,18 +224,24 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
       expPikabwStatus: 'active',
       expTlhubitaRole: 'SS Verified',
       expTlhubitaStatus: 'active',
-      expMetaRole: 'Helper ★★★★☆',
+      expAxorarbwRole: 'Sr SS',
+      expAxorarbwStatus: 'active',
+      expBalkantiersRole: 'ScreenSharer · Helper',
+      expBalkantiersStatus: 'active',
+      expBridgefightingRole: 'ScreenSharer',
+      expBridgefightingStatus: 'active',
+      expMetaRole: 'Helper',
       expMetaStatus: 'resigned',
-      expPixyRole: 'Owner · SS Manager ★★★★☆',
+      expPixyRole: 'Owner · SS Manager',
       expPixyStatus: 'resigned',
-      expFruitRole: 'Helper · SS Verified ★☆☆☆☆',
+      expFruitRole: 'Helper · SS Verified',
       expFruitStatus: 'resigned',
       rankingTitle: 'Ranking',
       rankingMeta: 'EU · 17/25 · november 2026',
       rankingProofsBtn: '[ open proofs · 2 ]',
       rankingSiteBtn: '[ open sstiers.cc ]',
       toolsTitle: 'Tools',
-      toolDumpSiftDesc: 'Minimal, read-only Windows searcher for multi-GB memory and kernel dumps',
+      toolDumpSiftDesc: 'Minimal, read-only Windows searcher for multi\u2011GB memory and kernel dumps',
       toolDumpSiftAction: '[ open repository ]',
       contactTitle: "Let's talk",
       contactCopied: '[ copied ]',
@@ -254,7 +266,7 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
       title: 'RedisMC',
       category: 'minecraft',
       role: { it: 'Mod · SS Verified', en: 'Mod · SS Verified' },
-      stars: '★★★★☆',
+      stars: '',
       status: { it: 'dimesso', en: 'resigned' },
       period: { it: 'da ottobre 2026', en: 'since october 2026' },
       inProgress: true,
@@ -270,7 +282,7 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
       title: 'MetaMc',
       category: 'minecraft',
       role: { it: 'Helper', en: 'Helper' },
-      stars: '★★★★☆',
+      stars: '',
       status: { it: 'dimesso', en: 'resigned' },
       period: { it: 'agosto - settembre 2026', en: 'august - september 2026' },
       experienceTitle: { it: 'La mia esperienza', en: 'My experience' },
@@ -311,7 +323,7 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
       title: 'PixyMC',
       category: 'minecraft',
       role: { it: 'Owner · SS Manager', en: 'Owner · SS Manager' },
-      stars: '★★★★☆',
+      stars: '',
       status: { it: 'dimesso', en: 'resigned' },
       period: { it: 'agosto 2025 - luglio 2026', en: 'august 2025 - july 2026' },
       experienceTitle: { it: 'La mia esperienza', en: 'My experience' },
@@ -503,12 +515,60 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
       },
       proofCount: 1
     },
+    axorarbw: {
+      index: '10',
+      title: 'Axora RBW',
+      category: 'ds',
+      role: { it: 'Sr SS', en: 'Sr SS' },
+      stars: '',
+      status: { it: 'attivo', en: 'active' },
+      period: { it: 'da dicembre 2026', en: 'since december 2026' },
+      inProgress: true,
+      noticeTag: { it: 'in lavorazione', en: 'in progress' },
+      noticeText: {
+        it: 'I dettagli e la recensione di questa esperienza sono attualmente in fase di stesura.',
+        en: 'Details and review for this experience are currently work in progress.'
+      },
+      proofCount: 1
+    },
+    balkantiers: {
+      index: '11',
+      title: 'Balkan Tiers',
+      category: 'ds',
+      role: { it: 'ScreenSharer · Helper', en: 'ScreenSharer · Helper' },
+      stars: '',
+      status: { it: 'attivo', en: 'active' },
+      period: { it: 'da dicembre 2026', en: 'since december 2026' },
+      inProgress: true,
+      noticeTag: { it: 'in lavorazione', en: 'in progress' },
+      noticeText: {
+        it: 'I dettagli e la recensione di questa esperienza sono attualmente in fase di stesura.',
+        en: 'Details and review for this experience are currently work in progress.'
+      },
+      proofCount: 1
+    },
+    bridgefighting: {
+      index: '12',
+      title: 'Bridge Fighting',
+      category: 'ds',
+      role: { it: 'ScreenSharer', en: 'ScreenSharer' },
+      stars: '',
+      status: { it: 'attivo', en: 'active' },
+      period: { it: 'da dicembre 2026', en: 'since december 2026' },
+      inProgress: true,
+      noticeTag: { it: 'in lavorazione', en: 'in progress' },
+      noticeText: {
+        it: 'I dettagli e la recensione di questa esperienza sono attualmente in fase di stesura.',
+        en: 'Details and review for this experience are currently work in progress.'
+      },
+      proofCount: 1
+    },
     fruitmc: {
       index: '04',
       title: 'FruitMC',
       category: 'minecraft',
       role: { it: 'Helper · SS Verified', en: 'Helper · SS Verified' },
-      stars: '★☆☆☆☆',
+      stars: '',
       status: { it: 'dimesso', en: 'resigned' },
       period: { it: 'inizio ottobre 2026', en: 'early october 2026' },
       experienceTitle: { it: 'La mia esperienza', en: 'My experience' },
@@ -1108,11 +1168,21 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
 
     function lockScrollHandler(e) {
       if (isIntroActive) {
-        e.preventDefault();
+        if (e.type === 'wheel' && Math.abs(e.deltaY) < 2 && Math.abs(e.deltaX) < 2) return;
+        finishIntroInstant();
       }
     }
-    window.addEventListener('wheel', lockScrollHandler, { passive: false });
-    window.addEventListener('touchmove', lockScrollHandler, { passive: false });
+    window.addEventListener('wheel', lockScrollHandler, { passive: true });
+    window.addEventListener('touchmove', lockScrollHandler, { passive: true });
+    const scrollContainerIntro = document.getElementById('scroll-container');
+    function onIntroContainerScroll() {
+      if (isIntroActive) {
+        finishIntroInstant();
+      }
+    }
+    if (scrollContainerIntro) {
+      scrollContainerIntro.addEventListener('scroll', onIntroContainerScroll, { passive: true });
+    }
 
     const urlParams = new URLSearchParams(window.location.search);
     const slowParam = parseFloat(urlParams.get('slow'));
@@ -1149,6 +1219,9 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
       }
 
       if (introCanvas) {
+        const ic = introCanvas.getContext('2d');
+        if (ic) ic.clearRect(0, 0, introCanvas.width, introCanvas.height);
+        introCanvas.style.opacity = '0';
         introCanvas.style.display = 'none';
       }
       if (titleEl) {
@@ -1205,6 +1278,9 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
       document.body.classList.remove('intro-locked');
       window.removeEventListener('wheel', lockScrollHandler);
       window.removeEventListener('touchmove', lockScrollHandler);
+      if (scrollContainerIntro) {
+        scrollContainerIntro.removeEventListener('scroll', onIntroContainerScroll);
+      }
 
       safeStorageSet('session', 'coodz_intro_seen', 'true');
 
@@ -1305,6 +1381,8 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
 
     function startIntroSequence() {
       isIntroActive = true;
+      document.documentElement.classList.remove('intro-locked');
+      document.body.classList.remove('intro-locked');
       if (gateScreen) {
         gateScreen.classList.add('faded-out');
         setTimeout(() => {
@@ -1319,7 +1397,7 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
       }
 
       function onKeyDownSkip(e) {
-        if (e.key === 'Escape' || e.key === ' ' || e.key === 'Enter') {
+        if (e.key === 'Escape' || e.key === ' ' || e.key === 'Enter' || e.key === 'ArrowDown' || e.key === 'PageDown') {
           onSkipEvent();
         }
       }
@@ -2429,32 +2507,52 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
   }
 
   function updateScrollFadeStates() {
-    document.querySelectorAll('#chi_sono .about-col').forEach((col) => {
-      col.classList.remove('is-scrollable');
-      const canScroll = window.innerWidth > 768 && col.scrollHeight > col.clientHeight + 2;
-      col.classList.toggle('is-scrollable', canScroll);
-    });
-    const detailBody = document.getElementById('detail-scroll-body');
-    if (detailBody) {
-      detailBody.classList.remove('is-scrollable');
-      const canScroll = window.innerWidth > 768 && detailBody.scrollHeight > detailBody.clientHeight + 2;
-      detailBody.classList.toggle('is-scrollable', canScroll);
-    }
+    const syncFadeBox = (el, mobileOnly = false, desktopOnly = false) => {
+      if (!el) return;
+      const isMob = window.innerWidth <= 768;
+      if ((mobileOnly && !isMob) || (desktopOnly && isMob)) {
+        el.classList.remove('is-scrollable', 'is-at-bottom');
+        return;
+      }
+      const canScroll = el.scrollHeight > el.clientHeight + 2;
+      el.classList.toggle('is-scrollable', canScroll);
+      if (canScroll) {
+        el.classList.toggle('is-at-bottom', el.scrollTop + el.clientHeight >= el.scrollHeight - 4);
+      } else {
+        el.classList.remove('is-at-bottom');
+      }
+    };
+
+    document.querySelectorAll('#chi_sono .about-col').forEach((col) => syncFadeBox(col, false, true));
+    syncFadeBox(document.getElementById('about-cols-scroll'), true, false);
+    syncFadeBox(document.querySelector('.experiences-content-col'), false, false);
+    syncFadeBox(document.getElementById('detail-scroll-body'), false, true);
+  }
+
+  function attachInnerScrollFence(el, resolveActiveScroller) {
+    if (!el) return;
+    el.addEventListener('wheel', (e) => {
+      const scroller = resolveActiveScroller ? resolveActiveScroller() : el;
+      if (!scroller) return;
+      const atTop = e.deltaY < 0 && scroller.scrollTop <= 0;
+      const atBottom = e.deltaY > 0 && scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 1;
+      if (scroller.scrollHeight <= scroller.clientHeight || atTop || atBottom) {
+        e.preventDefault();
+      }
+    }, { passive: false });
+    el.addEventListener('scroll', () => updateScrollFadeStates(), { passive: true });
   }
 
   const expContentColEl = document.querySelector('.experiences-content-col');
   if (expContentColEl) {
-    expContentColEl.addEventListener('wheel', (e) => {
+    attachInnerScrollFence(expContentColEl, () => {
       const detailBody = document.getElementById('detail-scroll-body');
-      const activeScroller = (detailBody && detailBody.offsetParent !== null)
-        ? detailBody
-        : expContentColEl;
-      const atTop = e.deltaY < 0 && activeScroller.scrollTop <= 0;
-      const atBottom = e.deltaY > 0 && activeScroller.scrollTop + activeScroller.clientHeight >= activeScroller.scrollHeight - 1;
-      if (activeScroller.scrollHeight <= activeScroller.clientHeight || atTop || atBottom) {
-        e.preventDefault();
-      }
-    }, { passive: false });
+      return (detailBody && detailBody.offsetParent !== null) ? detailBody : expContentColEl;
+    });
+  }
+  const aboutColsScrollEl = document.getElementById('about-cols-scroll');
+  if (aboutColsScrollEl) {
+    attachInnerScrollFence(aboutColsScrollEl, () => (window.innerWidth <= 768 ? aboutColsScrollEl : null));
   }
 
   function updateSectionClearanceBounds(baseH) {
@@ -2698,18 +2796,18 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
     const baseYaw = kfA.yaw + (kfB.yaw - kfA.yaw) * t;
     const baseRoll = kfA.roll + (kfB.roll - kfA.roll) * t;
 
-    // Flight curved arc (alternate direction per segment)
+    // Flight curved arc (alternate direction per segment; keep centered across lower sections)
     const dir = (seg % 2 === 0) ? 1 : -1;
     const sinT = Math.sin(Math.PI * t);
-    const arcX = (CONFIG.FLIGHT_ARC_X / 100) * cachedWindowWidth * sinT * dir;
+    const arcX = (seg >= 2) ? 0 : (CONFIG.FLIGHT_ARC_X / 100) * cachedWindowWidth * sinT * dir;
     const arcY = -(CONFIG.FLIGHT_ARC_Y / 100) * cachedWindowHeight * sinT; // lift
     const swoop = 1 + CONFIG.FLIGHT_SWOOP * sinT;
-    const bankRoll = CONFIG.FLIGHT_ROLL * sinT * dir;
+    const bankRoll = (seg >= 2) ? 0 : CONFIG.FLIGHT_ROLL * sinT * dir;
 
-    const finalX = baseX + arcX;
+    const finalX = (fDisplay >= 4.0) ? 0 : (baseX + arcX);
     const finalY = baseY + arcY;
     const finalScale = baseScale * swoop;
-    const finalRoll = baseRoll + bankRoll;
+    const finalRoll = (fDisplay >= 4.0) ? 0 : (baseRoll + bankRoll);
 
     lastComputedStageX = finalX;
     lastComputedStageY = finalY;
@@ -2727,11 +2825,26 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
     prevStageVx = stageVx;
     prevStageVy = stageVy;
 
-    // Apply transform directly to #avatar-stage (translate3d, scale, rotate) when intro is not running
+    // Apply transform & section visibility opacity directly to #avatar-stage when intro is not running
     if (!isIntroActive) {
+      let stageOpacity = 1;
+      if (fDisplay > 2.1 && fDisplay < 2.65) {
+        stageOpacity = 1 - (fDisplay - 2.1) / 0.55;
+      } else if (fDisplay >= 2.65 && fDisplay <= 4.35) {
+        stageOpacity = 0;
+      } else if (fDisplay > 4.35 && fDisplay < 4.85) {
+        stageOpacity = (fDisplay - 4.35) / 0.50;
+      }
+      stageOpacity = Math.max(0, Math.min(1, stageOpacity));
+
       const stage = getDomStage();
       if (stage) {
         stage.style.transform = `translate3d(${finalX.toFixed(2)}px, ${finalY.toFixed(2)}px, 0) scale(${finalScale.toFixed(3)}) rotate(${finalRoll.toFixed(4)}rad)`;
+        stage.style.opacity = stageOpacity.toFixed(3);
+      }
+      const canvas = document.getElementById('avatar-canvas');
+      if (canvas) {
+        canvas.style.pointerEvents = stageOpacity < 0.15 ? 'none' : 'auto';
       }
     }
 
@@ -2957,13 +3070,18 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
       if (skinViewer.scene && !skinViewer._rimLight && skinViewer.cameraLight) {
         try {
           const LightClass = skinViewer.cameraLight.constructor;
-          const rimLight = new LightClass(0x3373ff, 2.5);
-          rimLight.position.set(-25, 30, -30);
+          const rimLight = new LightClass(0x7aa4ff, 3.8);
+          rimLight.position.set(-24, 34, -8);
           skinViewer.scene.add(rimLight);
           skinViewer._rimLight = rimLight;
 
-          const fillLight = new LightClass(0xe8eaff, 1.8);
-          fillLight.position.set(25, 20, 25);
+          const rimLightRight = new LightClass(0x3373ff, 2.8);
+          rimLightRight.position.set(24, 24, -8);
+          skinViewer.scene.add(rimLightRight);
+          skinViewer._rimLightRight = rimLightRight;
+
+          const fillLight = new LightClass(0xe8eaff, 2.4);
+          fillLight.position.set(15, 25, 35);
           skinViewer.scene.add(fillLight);
           skinViewer._fillLight = fillLight;
         } catch (lightErr) {
@@ -2978,28 +3096,8 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
   function updateAvatarAura() {
     const canvas = document.getElementById('avatar-canvas');
     const fallbackAura = document.getElementById('avatar-aura-fallback');
-    if (!canvas) return;
-
-    const strength = (typeof CONFIG.AURA === 'number') ? Math.max(0, Math.min(1, CONFIG.AURA)) : 1.0;
-
-    if (qualityTier === 'low') {
-      canvas.style.filter = 'none';
-      if (fallbackAura) {
-        fallbackAura.style.display = strength > 0.05 ? 'block' : 'none';
-        fallbackAura.style.opacity = (strength * 0.18).toFixed(3);
-      }
-      return;
-    }
-
+    if (canvas) canvas.style.filter = 'none';
     if (fallbackAura) fallbackAura.style.display = 'none';
-
-    if (strength <= 0.01) {
-      canvas.style.filter = 'none';
-    } else {
-      const a1 = (0.16 * strength).toFixed(3);
-      const a2 = (0.10 * strength).toFixed(3);
-      canvas.style.filter = `drop-shadow(0 0 14px rgba(29, 78, 216, ${a1})) drop-shadow(0 0 40px rgba(29, 78, 216, ${a2}))`;
-    }
   }
 
   window.__updateAvatarAura = updateAvatarAura;
@@ -3759,7 +3857,6 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
           </div>
           <p class="detail-role mono">${exp.role[currentLang]}</p>
           <div class="detail-meta-row mono">
-            ${exp.stars ? `<span class="detail-meta-item">${exp.stars}</span><span class="detail-meta-sep" aria-hidden="true">·</span>` : ''}
             <span class="status-indicator-tag ${exp.status && exp.status.en === 'active' ? 'status--active' : 'status--dimesso'}">
               <span class="${exp.status && exp.status.en === 'active' ? 'status-dot-accent' : 'status-dot-muted'}" aria-hidden="true">${exp.status && exp.status.en === 'active' ? '●' : '○'}</span>
               <span>${exp.status ? exp.status[currentLang] : (currentLang === 'it' ? 'dimesso' : 'resigned')}</span>
@@ -3817,6 +3914,8 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
     cardsView.classList.add('view-hidden');
     cardsView.style.display = 'none';
     cardsView.setAttribute('aria-hidden', 'true');
+    const expTabs = document.getElementById('exp-category-tabs');
+    if (expTabs) expTabs.classList.add('is-hidden');
 
     detailView.classList.remove('view-active');
     detailView.classList.add('view-hidden');
@@ -3872,6 +3971,8 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
     cardsView.classList.add('view-hidden');
     cardsView.style.display = '';
     cardsView.setAttribute('aria-hidden', 'false');
+    const expTabs = document.getElementById('exp-category-tabs');
+    if (expTabs) expTabs.classList.remove('is-hidden');
     void cardsView.offsetWidth;
 
     requestAnimationFrame(() => {
@@ -5039,7 +5140,7 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
     const mobileLinks = document.querySelectorAll('.mobile-link');
 
     if (menuToggleBtn && mobileMenu) {
-      const mqMobile = window.matchMedia('(max-width: 768px)');
+      const mqMobile = window.matchMedia('(max-width: 900px)');
       const updateMenuA11y = (e) => {
         if (e.matches) {
           menuToggleBtn.removeAttribute('tabindex');
@@ -5367,9 +5468,7 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
       });
     }
 
-    const volumeWrap = document.getElementById('nav-volume');
-    const volumeBtn = document.getElementById('audio-volume-btn');
-    const volumePopover = document.getElementById('audio-volume-popover');
+    const volumeVal = document.getElementById('audio-volume-val');
     const volumeDownBtn = document.getElementById('audio-vol-down');
     const volumeUpBtn = document.getElementById('audio-vol-up');
     const volumeSlider = document.getElementById('audio-volume-slider');
@@ -5382,7 +5481,7 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
     }
     const syncVolumeUI = (vol) => {
       const pct = Math.round(Math.max(0, Math.min(1, vol)) * 100);
-      if (volumeBtn) volumeBtn.textContent = `[ VOL ${pct}% ]`;
+      if (volumeVal) volumeVal.textContent = `${pct}%`;
       if (volumeSlider) {
         volumeSlider.value = String(pct);
         volumeSlider.style.setProperty('--vol-pct', `${pct}%`);
@@ -5428,34 +5527,13 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
     };
     syncVolumeUI(CONFIG.AUDIO_VOLUME);
 
-    const setVolumePopoverOpen = (open) => {
-      if (!volumePopover || !volumeBtn) return;
-      volumePopover.hidden = !open;
-      volumeBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    };
-
-    if (volumeBtn && volumePopover) {
-      volumeBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        setVolumePopoverOpen(volumePopover.hidden);
-      });
-      volumeBtn.addEventListener('wheel', (e) => {
+    if (muteBtn) {
+      muteBtn.addEventListener('wheel', (e) => {
         e.preventDefault();
         e.stopPropagation();
         const curPct = Math.round(CONFIG.AUDIO_VOLUME * 100);
         applyVolumePct(curPct + (e.deltaY < 0 ? 5 : -5));
       }, { passive: false });
-      document.addEventListener('click', (e) => {
-        if (!volumePopover.hidden && volumeWrap && !volumeWrap.contains(e.target)) {
-          setVolumePopoverOpen(false);
-        }
-      });
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && !volumePopover.hidden) {
-          setVolumePopoverOpen(false);
-          volumeBtn.focus();
-        }
-      });
     }
 
     if (volumeDownBtn) {
@@ -5763,6 +5841,7 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
 
   function initToolsHexDump() {
     const rowsWrap = document.getElementById('hexdump-rows');
+    const toolsSec = document.getElementById('tools');
     if (!rowsWrap) return;
 
     const mulberry32 = (seed) => {
@@ -5776,7 +5855,7 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
       };
     };
 
-    const makeHexRow = (offset, bytesPerRow, rand, delaySec) => {
+    const makeHexRow = (offset, bytesPerRow, rand) => {
       const bytes = [];
       let ascii = '';
       for (let b = 0; b < bytesPerRow; b++) {
@@ -5791,7 +5870,6 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
       const row = document.createElement('div');
       row.className = 'hex-row';
       row.setAttribute('aria-hidden', 'true');
-      row.style.setProperty('--row-delay', `${delaySec.toFixed(2)}s`);
 
       const offEl = document.createElement('span');
       offEl.className = 'hex-row__offset';
@@ -5809,28 +5887,76 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
       return row;
     };
 
+    let scanlineEl = null;
+    let hexRowMetrics = [];
+    let scanRafId = null;
+    let isToolsVisible = false;
+
+    const measureHexRows = () => {
+      const totalH = rowsWrap.offsetHeight;
+      if (totalH <= 0) {
+        hexRowMetrics = [];
+        return;
+      }
+      hexRowMetrics = Array.from(rowsWrap.querySelectorAll('.hex-row')).map((el) => ({
+        el,
+        midRatio: (el.offsetTop + el.offsetHeight * 0.5) / totalH
+      }));
+    };
+
+    const stopScan = () => {
+      if (scanRafId !== null) {
+        cancelAnimationFrame(scanRafId);
+        scanRafId = null;
+      }
+    };
+
+    const stepScan = () => {
+      if (!isToolsVisible || prefersReducedMotion || !scanlineEl) {
+        scanRafId = null;
+        return;
+      }
+      const p = (performance.now() % 9000) / 9000;
+      scanlineEl.style.top = `${(p * 100).toFixed(2)}%`;
+      for (let i = 0; i < hexRowMetrics.length; i++) {
+        const item = hexRowMetrics[i];
+        item.el.classList.toggle('is-scanned', Math.abs(item.midRatio - p) < 0.06);
+      }
+      scanRafId = requestAnimationFrame(stepScan);
+    };
+
+    const startScan = () => {
+      if (prefersReducedMotion || !isToolsVisible || scanRafId !== null) return;
+      if (hexRowMetrics.length === 0) measureHexRows();
+      scanRafId = requestAnimationFrame(stepScan);
+    };
+
     let lastCompact = null;
     const render = () => {
       const isCompact = window.innerWidth <= 768;
-      if (isCompact === lastCompact && rowsWrap.children.length > 0) return;
+      if (isCompact === lastCompact && rowsWrap.children.length > 0) {
+        requestAnimationFrame(measureHexRows);
+        return;
+      }
       lastCompact = isCompact;
 
       const bytesPerRow = isCompact ? 8 : 16;
       const padRowsBefore = isCompact ? 4 : 5;
       const padRowsBetween = isCompact ? 2 : 3;
       const padRowsAfter = isCompact ? 4 : 5;
-      const totalVisualSlots = padRowsBefore + padRowsAfter + TOOLS_DATA.length * 3 + Math.max(0, TOOLS_DATA.length - 1) * padRowsBetween;
 
       const rand = mulberry32(0x53533231);
       rowsWrap.innerHTML = '';
 
-      let offset = 0;
-      let slotIdx = 0;
-      const scanDur = 9.0;
-      const delayFor = (idx) => (idx / Math.max(1, totalVisualSlots)) * scanDur;
+      scanlineEl = document.createElement('div');
+      scanlineEl.id = 'hexdump-scanline';
+      scanlineEl.className = 'hexdump-scanline';
+      scanlineEl.setAttribute('aria-hidden', 'true');
+      rowsWrap.appendChild(scanlineEl);
 
+      let offset = 0;
       for (let i = 0; i < padRowsBefore; i++) {
-        rowsWrap.appendChild(makeHexRow(offset, bytesPerRow, rand, delayFor(slotIdx++)));
+        rowsWrap.appendChild(makeHexRow(offset, bytesPerRow, rand));
         offset += bytesPerRow;
       }
 
@@ -5844,7 +5970,6 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
         offEl.setAttribute('aria-hidden', 'true');
         offEl.textContent = `0x${offset.toString(16).padStart(4, '0')}`;
         offset += bytesPerRow * 3;
-        slotIdx += 3;
 
         const mainEl = document.createElement('div');
         mainEl.className = 'hexdump-tool__main';
@@ -5877,20 +6002,49 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
 
         if (tIdx < TOOLS_DATA.length - 1) {
           for (let j = 0; j < padRowsBetween; j++) {
-            rowsWrap.appendChild(makeHexRow(offset, bytesPerRow, rand, delayFor(slotIdx++)));
+            rowsWrap.appendChild(makeHexRow(offset, bytesPerRow, rand));
             offset += bytesPerRow;
           }
         }
       });
 
       for (let i = 0; i < padRowsAfter; i++) {
-        rowsWrap.appendChild(makeHexRow(offset, bytesPerRow, rand, delayFor(slotIdx++)));
+        rowsWrap.appendChild(makeHexRow(offset, bytesPerRow, rand));
         offset += bytesPerRow;
       }
+
+      requestAnimationFrame(measureHexRows);
     };
 
     render();
     window.addEventListener('resize', render);
+
+    if (toolsSec && 'IntersectionObserver' in window) {
+      const scroller = document.getElementById('scroll-container');
+      const obs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            isToolsVisible = entry.isIntersecting && entry.intersectionRatio >= 0.25;
+            if (isToolsVisible) {
+              requestAnimationFrame(() => {
+                measureHexRows();
+                startScan();
+              });
+            } else {
+              stopScan();
+            }
+          });
+        },
+        { root: scroller || null, threshold: [0.25] }
+      );
+      obs.observe(toolsSec);
+    } else if (!prefersReducedMotion) {
+      isToolsVisible = true;
+      requestAnimationFrame(() => {
+        measureHexRows();
+        startScan();
+      });
+    }
   }
 
   function initContactEmailCopy() {
