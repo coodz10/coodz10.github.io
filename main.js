@@ -67,10 +67,10 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
     AVATAR_KEYFRAMES: [
       { id: 'home', x: 0, y: -17, scale: 0.62, scaleMobile: 0.46, yaw: 0.1, roll: 0, xMobile: 0, yMobile: -17 },
       { id: 'chi_sono', x: 0, y: 7, scale: 0.56, scaleMobile: 0.36, yaw: 0.0, roll: 0, xMobile: 0, yMobile: -15 },
-      { id: 'esperienze', x: -25, y: 8, scale: 0.50, scaleMobile: 0.36, yaw: 0.45, roll: 0, xMobile: 0, yMobile: -15 },
-      { id: 'ranking', x: 0, y: 60, scale: 0.40, scaleMobile: 0.34, yaw: 0.0, roll: 0, xMobile: 0, yMobile: 60 },
-      { id: 'tools', x: 0, y: 60, scale: 0.42, scaleMobile: 0.34, yaw: 0.0, roll: 0, xMobile: 0, yMobile: 60 },
-      { id: 'contatti', x: 0, y: 48, scale: 0.44, scaleMobile: 0.36, yaw: 0.0, roll: 0, xMobile: 0, yMobile: 48 }
+      { id: 'esperienze', x: -25, y: 8, scale: 0.50, scaleMobile: 0.36, yaw: 0.32, roll: 0, xMobile: 0, yMobile: -15 },
+      { id: 'ranking', x: 24, y: 0, scale: 0.44, scaleMobile: 0.34, yaw: -0.32, roll: 0, xMobile: 0, yMobile: 10 },
+      { id: 'tools', x: 34, y: 0, scale: 0.46, scaleMobile: 0.34, yaw: -0.32, roll: 0, xMobile: 0, yMobile: 25 },
+      { id: 'contatti', x: 0, y: 30, scale: 0.44, scaleMobile: 0.36, yaw: 0.0, roll: 0, xMobile: 0, yMobile: 30 }
     ],
     FLIGHT_ARC_X: 9,           // Extra arc horizontal offset in vw
     FLIGHT_ARC_Y: 4,           // Extra arc vertical lift in vh
@@ -2788,18 +2788,18 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
     const baseYaw = kfA.yaw + (kfB.yaw - kfA.yaw) * t;
     const baseRoll = kfA.roll + (kfB.roll - kfA.roll) * t;
 
-    // Flight curved arc (alternate direction per segment; keep centered across lower sections)
+    // Flight curved arc (alternate direction per segment)
     const dir = (seg % 2 === 0) ? 1 : -1;
     const sinT = Math.sin(Math.PI * t);
-    const arcX = (seg >= 2) ? 0 : (CONFIG.FLIGHT_ARC_X / 100) * cachedWindowWidth * sinT * dir;
+    const arcX = (CONFIG.FLIGHT_ARC_X / 100) * cachedWindowWidth * sinT * dir * 0.65;
     const arcY = -(CONFIG.FLIGHT_ARC_Y / 100) * cachedWindowHeight * sinT; // lift
     const swoop = 1 + CONFIG.FLIGHT_SWOOP * sinT;
-    const bankRoll = (seg >= 2) ? 0 : CONFIG.FLIGHT_ROLL * sinT * dir;
+    const bankRoll = CONFIG.FLIGHT_ROLL * sinT * dir * 0.75;
 
-    const finalX = (fDisplay >= 4.0) ? 0 : (baseX + arcX);
+    const finalX = baseX + arcX;
     const finalY = baseY + arcY;
     const finalScale = baseScale * swoop;
-    const finalRoll = (fDisplay >= 4.0) ? 0 : (baseRoll + bankRoll);
+    const finalRoll = baseRoll + bankRoll;
 
     lastComputedStageX = finalX;
     lastComputedStageY = finalY;
@@ -2817,26 +2817,16 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
     prevStageVx = stageVx;
     prevStageVy = stageVy;
 
-    // Apply transform & section visibility opacity directly to #avatar-stage when intro is not running
+    // Apply transform directly to #avatar-stage when intro is not running (always visible across all sections)
     if (!isIntroActive) {
-      let stageOpacity = 1;
-      if (fDisplay > 1.2 && fDisplay < 1.75) {
-        stageOpacity = 1 - (fDisplay - 1.2) / 0.55;
-      } else if (fDisplay >= 1.75 && fDisplay <= 4.35) {
-        stageOpacity = 0;
-      } else if (fDisplay > 4.35 && fDisplay < 4.85) {
-        stageOpacity = (fDisplay - 4.35) / 0.50;
-      }
-      stageOpacity = Math.max(0, Math.min(1, stageOpacity));
-
       const stage = getDomStage();
       if (stage) {
         stage.style.transform = `translate3d(${finalX.toFixed(2)}px, ${finalY.toFixed(2)}px, 0) scale(${finalScale.toFixed(3)}) rotate(${finalRoll.toFixed(4)}rad)`;
-        stage.style.opacity = stageOpacity.toFixed(3);
+        stage.style.opacity = '1';
       }
       const canvas = document.getElementById('avatar-canvas');
       if (canvas) {
-        canvas.style.pointerEvents = stageOpacity < 0.15 ? 'none' : 'auto';
+        canvas.style.pointerEvents = 'auto';
       }
     }
 

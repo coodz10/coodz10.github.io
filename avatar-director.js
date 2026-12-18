@@ -932,8 +932,24 @@
       readingState.nextDuration = 1.0;
     } else if (sectionId === 'esperienze' || sectionId === 'ranking' || sectionId === 'tools') {
       rig.setPose('neutral');
-      lookMode = 'ambient';
+      lookMode = 'element';
       readingState.active = false;
+      const focusSelectors = {
+        esperienze: '#experiences-cards-view',
+        ranking: '.ranking-letter',
+        tools: '.hexdump-tool__name'
+      };
+      const focusEl = typeof document !== 'undefined' ? document.querySelector(focusSelectors[sectionId]) : null;
+      if (focusEl) {
+        const rect = focusEl.getBoundingClientRect();
+        lookTargetScreen.x = rect.left + rect.width * 0.5;
+        lookTargetScreen.y = rect.top + rect.height * 0.5;
+      } else {
+        const vw = typeof window !== 'undefined' ? window.innerWidth : 960;
+        const vh = typeof window !== 'undefined' ? window.innerHeight : 540;
+        lookTargetScreen.x = vw * 0.5;
+        lookTargetScreen.y = vh * 0.5;
+      }
     } else if (sectionId === 'contatti') {
       rig.setPose('rest');
       lookMode = 'mouse';
