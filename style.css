@@ -38,12 +38,12 @@
   --font-sans: 'Bricolage Grotesque', system-ui, sans-serif;
   --font-mono: 'Martian Mono', ui-monospace, monospace;
 
-  --fs-display: clamp(2.4rem, 7.2vw, 7rem);
-  --fs-h1: 2.25rem;
-  --fs-lead: 1.25rem;
-  --fs-h2: 1.1rem;
-  --fs-body: 0.95rem;
-  --fs-label: 0.76rem;
+  --fs-display: clamp(2.8rem, 7.65vw, 8.5rem);
+  --fs-h1: 2.6rem;
+  --fs-lead: 1.4rem;
+  --fs-h2: 1.2rem;
+  --fs-body: 1rem;
+  --fs-label: 0.8125rem;
 
   --s1: 0.5rem;
   --s2: 0.5rem;
@@ -67,7 +67,7 @@
 }
 
 html {
-  font-size: clamp(14.5px, min(0.45vw + 8.5px, 1.55vh + 1px), 19px);
+  font-size: clamp(14.4px, min(0.54vw + 8.1px, 1.71vh + 0.9px), 20.7px);
 }
 
 *,
@@ -1717,7 +1717,7 @@ body {
 
 .ranking-letter {
   font-family: var(--font-sans);
-  font-size: clamp(6.5rem, min(24vh, 30vw), 14.5rem);
+  font-size: clamp(7.5rem, min(25.2vh, 32.4vw), 18rem);
   font-weight: 800;
   line-height: 0.78;
   letter-spacing: -0.05em;
@@ -2062,7 +2062,7 @@ body {
   display: inline-block;
   max-width: 100%;
   font-family: var(--font-sans);
-  font-size: clamp(2rem, 6.4vw, 4.8rem);
+  font-size: clamp(2.4rem, 7vw, 5.8rem);
   font-weight: 800;
   letter-spacing: -0.03em;
   line-height: 1.05;
