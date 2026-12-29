@@ -2605,7 +2605,6 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
 
     document.querySelectorAll('#chi_sono .about-col').forEach((col) => syncFadeBox(col, false, true));
     syncFadeBox(document.getElementById('about-cols-scroll'), true, false);
-    syncFadeBox(document.querySelector('.experiences-content-col'), false, false);
     syncFadeBox(document.getElementById('detail-scroll-body'), false, true);
   }
 
@@ -5072,6 +5071,10 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
       sections.forEach((sec) => {
         sec.classList.toggle('section-active', sec.id === secId);
       });
+
+      if (scrollContainer) {
+        scrollContainer.classList.toggle('is-exp-free', secId === 'esperienze');
+      }
 
       if (changed) {
         if (activeSectionId !== 'esperienze' && activeDetailId && (performance.now() - detailOpenedAt > 900)) {
