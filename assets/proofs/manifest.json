@@ -209,6 +209,56 @@
       "blur": []
     }
   ],
+  "meowic": [
+    {
+      "file": "01.webp",
+      "sm": "01-sm.webp",
+      "w": 933,
+      "h": 1389,
+      "alt": "",
+      "blur": []
+    }
+  ],
+  "whisperacademy": [
+    {
+      "file": "01.webp",
+      "sm": "01-sm.webp",
+      "w": 879,
+      "h": 1384,
+      "alt": "",
+      "blur": []
+    }
+  ],
+  "traceforensics": [
+    {
+      "file": "01.webp",
+      "sm": "01-sm.webp",
+      "w": 875,
+      "h": 1385,
+      "alt": "",
+      "blur": []
+    }
+  ],
+  "turkishpvp": [
+    {
+      "file": "01.webp",
+      "sm": "01-sm.webp",
+      "w": 870,
+      "h": 1385,
+      "alt": "",
+      "blur": []
+    }
+  ],
+  "bedwarsshithards": [
+    {
+      "file": "01.webp",
+      "sm": "01-sm.webp",
+      "w": 877,
+      "h": 1386,
+      "alt": "",
+      "blur": []
+    }
+  ],
   "ranking": [
     {
       "file": "01.webp",

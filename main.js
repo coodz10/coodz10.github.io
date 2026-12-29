@@ -559,6 +559,86 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
       },
       proofCount: 1
     },
+    meowic: {
+      index: '13',
+      title: 'Meowic | Gen PvP',
+      category: 'ds',
+      role: { it: 'SS Mentor · Screenshare Team', en: 'SS Mentor · Screenshare Team' },
+      stars: '',
+      status: { it: 'attivo', en: 'active' },
+      period: { it: 'da dicembre 2026', en: 'since december 2026' },
+      inProgress: true,
+      noticeTag: { it: 'in lavorazione', en: 'in progress' },
+      noticeText: {
+        it: 'I dettagli e la recensione di questa esperienza sono attualmente in fase di stesura.',
+        en: 'Details and review for this experience are currently work in progress.'
+      },
+      proofCount: 1
+    },
+    whisperacademy: {
+      index: '14',
+      title: 'Whisper Academy',
+      category: 'ds',
+      role: { it: 'Normal Screensharer · Basic Screensharer', en: 'Normal Screensharer · Basic Screensharer' },
+      stars: '',
+      status: { it: 'attivo', en: 'active' },
+      period: { it: 'da dicembre 2026', en: 'since december 2026' },
+      inProgress: true,
+      noticeTag: { it: 'in lavorazione', en: 'in progress' },
+      noticeText: {
+        it: 'I dettagli e la recensione di questa esperienza sono attualmente in fase di stesura.',
+        en: 'Details and review for this experience are currently work in progress.'
+      },
+      proofCount: 1
+    },
+    traceforensics: {
+      index: '15',
+      title: 'Trace Forensics',
+      category: 'ds',
+      role: { it: 'Jr. Screensharer · Ap Screensharer', en: 'Jr. Screensharer · Ap Screensharer' },
+      stars: '',
+      status: { it: 'attivo', en: 'active' },
+      period: { it: 'da dicembre 2026', en: 'since december 2026' },
+      inProgress: true,
+      noticeTag: { it: 'in lavorazione', en: 'in progress' },
+      noticeText: {
+        it: 'I dettagli e la recensione di questa esperienza sono attualmente in fase di stesura.',
+        en: 'Details and review for this experience are currently work in progress.'
+      },
+      proofCount: 1
+    },
+    turkishpvp: {
+      index: '16',
+      title: 'Turkish PvP Community',
+      category: 'ds',
+      role: { it: 'Screensharer', en: 'Screensharer' },
+      stars: '',
+      status: { it: 'attivo', en: 'active' },
+      period: { it: 'da dicembre 2026', en: 'since december 2026' },
+      inProgress: true,
+      noticeTag: { it: 'in lavorazione', en: 'in progress' },
+      noticeText: {
+        it: 'I dettagli e la recensione di questa esperienza sono attualmente in fase di stesura.',
+        en: 'Details and review for this experience are currently work in progress.'
+      },
+      proofCount: 1
+    },
+    bedwarsshithards: {
+      index: '17',
+      title: 'BedwarsShithards',
+      category: 'ds',
+      role: { it: 'Screensharer', en: 'Screensharer' },
+      stars: '',
+      status: { it: 'attivo', en: 'active' },
+      period: { it: 'da dicembre 2026', en: 'since december 2026' },
+      inProgress: true,
+      noticeTag: { it: 'in lavorazione', en: 'in progress' },
+      noticeText: {
+        it: 'I dettagli e la recensione di questa esperienza sono attualmente in fase di stesura.',
+        en: 'Details and review for this experience are currently work in progress.'
+      },
+      proofCount: 1
+    },
     fruitmc: {
       index: '04',
       title: 'FruitMC',
