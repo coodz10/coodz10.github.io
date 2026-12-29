@@ -114,11 +114,8 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
       aboutPillarTitle3: 'Hardware e custom PC',
       aboutPillarDesc3: "Sul lato hardware, mi occupo di assemblaggio e configurazione di PC personalizzati, seguendo l'intero processo: dalla scelta dei componenti in base alle esigenze e al budget, fino all'assemblaggio, all'ottimizzazione e alla risoluzione di eventuali problemi. Offro inoltre supporto a chi necessita di una configurazione o di una build su misura.",
       expTitle: 'Esperienze',
-      expTabDiscord: 'Discord',
-      expTabMinecraft: 'Minecraft',
-      expPastLabel: 'Esperienze passate',
-      expMoreBtn: '+ altri 8',
-      expLessBtn: '− mostra meno',
+      expActiveHeading: 'ATTIVO · 13',
+      expInactiveHeading: 'NON PIÙ ATTIVO · 4',
       expRedisRole: 'Mod · SS Verified',
       expRedisStatus: 'dimesso',
       expElysianRole: 'SS Verified',
@@ -198,11 +195,8 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
       aboutPillarTitle3: 'Hardware and custom PCs',
       aboutPillarDesc3: "On the hardware side, I build and configure custom PCs, overseeing the entire process: from component selection based on needs and budget, to assembly, optimization, and troubleshooting. I also provide guidance and support to anyone in need of a tailored configuration or build.",
       expTitle: 'Experience',
-      expTabDiscord: 'Discord',
-      expTabMinecraft: 'Minecraft',
-      expPastLabel: 'Past experiences',
-      expMoreBtn: '+ 8 more',
-      expLessBtn: '− show less',
+      expActiveHeading: 'ACTIVE · 13',
+      expInactiveHeading: 'NO LONGER ACTIVE · 4',
       expRedisRole: 'Mod · SS Verified',
       expRedisStatus: 'resigned',
       expElysianRole: 'SS Verified',
@@ -1296,6 +1290,8 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
 
       if (isDeepLink) {
         setTimeout(handleRoute, 120);
+      } else if (window.__coSyncActiveSection) {
+        window.__coSyncActiveSection();
       } else {
         updateNavIndicator('home');
       }
@@ -4751,154 +4747,9 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
   }
 
   function initExperienceCards() {
-    const tabsWrap = document.getElementById('exp-category-tabs');
-    const tabBtns = Array.from(document.querySelectorAll('#exp-category-tabs .filter-tab'));
-    const tabIndicator = document.getElementById('exp-tab-indicator');
-    const expPanels = Array.from(document.querySelectorAll('#experiences-cards-view .exp-panel'));
-    const moreToggle = document.getElementById('exp-more-toggle');
-    const moreList = document.getElementById('exp-more-list');
-
-    let activeFilter = 'ds';
-    let filterAnimToken = 0;
-
-    function updateExpTabIndicator(instant = false) {
-      if (!tabsWrap || !tabIndicator) return;
-      const activeBtn = tabBtns.find((b) => b.classList.contains('active')) || tabBtns[0];
-      if (!activeBtn) return;
-      const left = activeBtn.offsetLeft;
-      const width = activeBtn.offsetWidth;
-      if (instant || prefersReducedMotion) {
-        tabIndicator.style.transition = 'none';
-        tabIndicator.style.transform = `translate3d(${left}px, 0, 0)`;
-        tabIndicator.style.width = `${width}px`;
-        void tabIndicator.offsetWidth;
-        tabIndicator.style.transition = '';
-      } else {
-        tabIndicator.style.transform = `translate3d(${left}px, 0, 0)`;
-        tabIndicator.style.width = `${width}px`;
-      }
-    }
-
-    window.__coUpdateExpTabIndicator = updateExpTabIndicator;
-    requestAnimationFrame(() => updateExpTabIndicator(true));
-    if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(() => updateExpTabIndicator(true));
-    }
-    window.addEventListener('resize', () => updateExpTabIndicator(true), { passive: true });
-
-    function getPanelAnimItems(panel) {
-      if (!panel) return [];
-      const items = [];
-      const pastLabel = panel.querySelector('.exp-past-label');
-      if (pastLabel) items.push(pastLabel);
-      panel.querySelectorAll('.exp-row').forEach((r) => items.push(r));
-      const moreWrap = panel.querySelector('.exp-more-wrap');
-      if (moreWrap) items.push(moreWrap);
-      return items;
-    }
-
-    function switchExperienceFilter(nextFilter) {
-      if (!nextFilter || nextFilter === activeFilter) return;
-      const prevPanel = expPanels.find((p) => p.getAttribute('data-category') === activeFilter);
-      const nextPanel = expPanels.find((p) => p.getAttribute('data-category') === nextFilter);
-      if (!nextPanel) return;
-
-      activeFilter = nextFilter;
-      const token = ++filterAnimToken;
-
-      tabBtns.forEach((b) => {
-        const isAct = b.getAttribute('data-filter') === nextFilter;
-        b.classList.toggle('active', isAct);
-        b.setAttribute('aria-selected', isAct ? 'true' : 'false');
-      });
-      updateExpTabIndicator(false);
-
-      // Clear hover state during transition
-      hoveredCard = null;
-      document.querySelectorAll('#experiences-cards-view .exp-list.is-hovering').forEach((l) => {
-        l.classList.remove('is-hovering');
-      });
-
-      if (prefersReducedMotion || !prevPanel) {
-        expPanels.forEach((p) => {
-          const isMatch = p === nextPanel;
-          p.hidden = !isMatch;
-          p.classList.toggle('is-active', isMatch);
-        });
-        updateScrollFadeStates();
-        return;
-      }
-
-      const prevItems = getPanelAnimItems(prevPanel);
-      prevItems.forEach((item, idx) => {
-        item.classList.remove('is-entering');
-        item.style.transitionDelay = `${idx * 14}ms`;
-        item.classList.add('is-exiting');
-      });
-
-      setTimeout(() => {
-        if (token !== filterAnimToken) return;
-
-        prevItems.forEach((item) => {
-          item.classList.remove('is-exiting');
-          item.style.transitionDelay = '';
-        });
-        prevPanel.hidden = true;
-        prevPanel.classList.remove('is-active');
-
-        const nextItems = getPanelAnimItems(nextPanel);
-        nextItems.forEach((item) => {
-          item.classList.remove('is-exiting');
-          item.style.transitionDelay = '';
-          item.classList.add('is-entering');
-        });
-
-        nextPanel.hidden = false;
-        nextPanel.classList.add('is-active');
-        void nextPanel.offsetWidth;
-
-        requestAnimationFrame(() => {
-          if (token !== filterAnimToken) return;
-          nextItems.forEach((item, idx) => {
-            item.style.transitionDelay = `${idx * 22}ms`;
-            item.classList.remove('is-entering');
-          });
-          setTimeout(() => {
-            if (token !== filterAnimToken) return;
-            nextItems.forEach((item) => {
-              item.style.transitionDelay = '';
-            });
-            updateScrollFadeStates();
-          }, 190 + nextItems.length * 22);
-        });
-      }, 115);
-    }
-
-    tabBtns.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const filter = btn.getAttribute('data-filter');
-        switchExperienceFilter(filter);
-      });
-    });
-
-    if (moreToggle && moreList) {
-      moreToggle.addEventListener('click', () => {
-        const willOpen = moreList.hidden;
-        moreList.hidden = !willOpen;
-        moreToggle.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
-        const i18nKey = willOpen ? 'expLessBtn' : 'expMoreBtn';
-        moreToggle.setAttribute('data-i18n', i18nKey);
-        const dict = TRANSLATIONS[currentLang] || TRANSLATIONS.it;
-        if (dict[i18nKey]) {
-          moreToggle.textContent = dict[i18nKey];
-        }
-        requestAnimationFrame(updateScrollFadeStates);
-      });
-    }
-
-    // Intercept clicks & hover on experience rows and compact items
-    document.querySelectorAll('#experiences-cards-view [data-exp]').forEach((item) => {
-      const parentList = item.closest('.exp-list');
+    // Intercept clicks & hover on experience items
+    document.querySelectorAll('#experiences-cards-view .exp-item[data-exp]').forEach((item) => {
+      const parentGrid = item.closest('.exp-grid');
 
       item.addEventListener('click', (e) => {
         e.preventDefault();
@@ -4910,7 +4761,7 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
 
       const onEnter = () => {
         hoveredCard = item;
-        if (parentList) parentList.classList.add('is-hovering');
+        if (parentGrid) parentGrid.classList.add('is-hovering');
         const r = item.getBoundingClientRect();
         setDesiredLookTarget(r.left + r.width * 0.5, r.top + r.height * 0.5, 0.5);
         if (window.AvatarDirector) {
@@ -4923,7 +4774,7 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
 
       const onLeave = () => {
         if (hoveredCard === item) hoveredCard = null;
-        if (parentList) parentList.classList.remove('is-hovering');
+        if (parentGrid) parentGrid.classList.remove('is-hovering');
         if (window.AvatarDirector) {
           window.AvatarDirector.onLeave(item);
         }
@@ -5129,39 +4980,79 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
 
   function initSectionObserver() {
     const scrollContainer = document.getElementById('scroll-container');
-    const sections = document.querySelectorAll('.snap-section');
+    const sections = Array.from(document.querySelectorAll('.snap-section'));
 
     if (!sections.length) return;
 
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          activeSectionId = entry.target.id;
-          entry.target.classList.add('section-active');
+    function activateSection(secId) {
+      if (!secId) return;
+      const changed = activeSectionId !== secId;
+      activeSectionId = secId;
 
-          if (activeSectionId !== 'esperienze' && activeDetailId && (performance.now() - detailOpenedAt > 900)) {
-            closeExperienceDetail(false);
-            history.replaceState(null, '', `#${activeSectionId}`);
-          }
-
-          if (activeSectionId === 'esperienze' && activeDetailId) {
-            setAvatarState('esperienze-detail');
-          } else {
-            setAvatarState(activeSectionId);
-          }
-
-          updateNavIndicator(activeSectionId);
-          updateDocumentTitle(activeSectionId);
-        } else {
-          entry.target.classList.remove('section-active');
-        }
+      sections.forEach((sec) => {
+        sec.classList.toggle('section-active', sec.id === secId);
       });
-    }, {
-      root: scrollContainer,
-      threshold: 0.6
-    });
 
-    sections.forEach((sec) => observer.observe(sec));
+      if (changed) {
+        if (activeSectionId !== 'esperienze' && activeDetailId && (performance.now() - detailOpenedAt > 900)) {
+          closeExperienceDetail(false);
+          history.replaceState(null, '', `#${activeSectionId}`);
+        }
+
+        if (activeSectionId === 'esperienze' && activeDetailId) {
+          setAvatarState('esperienze-detail');
+        } else {
+          setAvatarState(activeSectionId);
+        }
+
+        updateDocumentTitle(activeSectionId);
+      }
+
+      updateNavIndicator(activeSectionId);
+    }
+
+    function syncActiveSectionFromScroll() {
+      if (!scrollContainer) return;
+      const viewTop = scrollContainer.scrollTop;
+      const probeY = viewTop + scrollContainer.clientHeight * 0.4;
+
+      let matched = sections[0];
+      for (let i = 0; i < sections.length; i++) {
+        const sec = sections[i];
+        const top = sec.offsetTop;
+        const bottom = top + sec.offsetHeight;
+        if (probeY >= top && probeY < bottom) {
+          matched = sec;
+          break;
+        }
+        if (top <= probeY) {
+          matched = sec;
+        }
+      }
+
+      if (matched && matched.id) {
+        activateSection(matched.id);
+      }
+    }
+
+    window.__coSyncActiveSection = syncActiveSectionFromScroll;
+
+    if (scrollContainer) {
+      let scrollSyncRaf = 0;
+      scrollContainer.addEventListener('scroll', () => {
+        if (scrollSyncRaf) return;
+        scrollSyncRaf = requestAnimationFrame(() => {
+          scrollSyncRaf = 0;
+          syncActiveSectionFromScroll();
+        });
+      }, { passive: true });
+    }
+
+    // Sync once on startup and when fonts/layout settle
+    requestAnimationFrame(syncActiveSectionFromScroll);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => requestAnimationFrame(syncActiveSectionFromScroll));
+    }
 
     // Nav Links smooth scroll click (any nav action closes open proofs viewer first)
     document.querySelectorAll('.brand-mark, .nav-link, .mobile-link').forEach((link) => {
@@ -5175,22 +5066,17 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
           if (activeDetailId && targetId !== '#esperienze') {
             closeExperienceDetail(true);
           }
-          const targetSec = document.querySelector(targetId);
-          if (targetSec && scrollContainer) {
-            scrollContainer.scrollTo({ top: targetSec.offsetTop, behavior: 'smooth' });
-          } else if (targetSec) {
-            targetSec.scrollIntoView({ behavior: 'smooth' });
+          const secId = targetId.slice(1);
+          const targetSec = document.getElementById(secId);
+          if (targetSec) {
+            activateSection(secId);
+            if (scrollContainer) {
+              scrollContainer.scrollTo({ top: targetSec.offsetTop, behavior: 'smooth' });
+            } else {
+              targetSec.scrollIntoView({ behavior: 'smooth' });
+            }
           }
         }
-      });
-    });
-
-    // Experience Card Mouse Spotlight (--mx, --my)
-    document.querySelectorAll('.card-minimal').forEach((card) => {
-      card.addEventListener('mousemove', (e) => {
-        const rect = card.getBoundingClientRect();
-        card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
-        card.style.setProperty('--my', `${e.clientY - rect.top}px`);
       });
     });
   }

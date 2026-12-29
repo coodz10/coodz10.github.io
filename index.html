@@ -246,76 +246,87 @@
           <header class="section-head section-head--center exp-head">
             <h1 class="section-head__title" data-i18n="expTitle">Esperienze</h1>
           </header>
-          <div id="exp-category-tabs" class="exp-category-tabs" role="tablist" aria-label="Categorie esperienze">
-            <button type="button" class="filter-tab active cursor-pointer" role="tab" aria-selected="true"
-              data-filter="ds" data-i18n="expTabDiscord">Discord</button>
-            <button type="button" class="filter-tab cursor-pointer" role="tab" aria-selected="false"
-              data-filter="minecraft" data-i18n="expTabMinecraft">Minecraft</button>
-            <span id="exp-tab-indicator" class="exp-tab-indicator" aria-hidden="true"></span>
-          </div>
         </div>
 
         <div class="experiences-content-col">
           <div id="experiences-cards-view" class="experiences-view experiences-cards-view">
 
-            <div class="exp-panel is-active" data-category="ds" role="tabpanel">
-              <div class="exp-list" role="list">
-                <a href="#esperienze/elysian19" class="exp-row" data-exp="elysian19" role="listitem">
-                  <span class="exp-row__name">Elysian TierList 1.9+</span>
-                  <span class="exp-row__role">Head SS</span>
+            <div class="exp-section exp-section--active">
+              <h2 class="exp-section__heading exp-section__heading--active mono" data-i18n="expActiveHeading">ATTIVO · 13</h2>
+              <div class="exp-grid exp-grid--active" role="list">
+                <a href="#esperienze/elysian19" class="exp-item" data-exp="elysian19" role="listitem">
+                  <span class="exp-item__name">Elysian TierList 1.9+</span>
+                  <span class="exp-item__roles">Admin · Head SS</span>
                 </a>
-                <a href="#esperienze/syndicate" class="exp-row" data-exp="syndicate" role="listitem">
-                  <span class="exp-row__name">ScreenShare Syndicate</span>
-                  <span class="exp-row__role">Sr. Screensharer</span>
+                <a href="#esperienze/syndicate" class="exp-item" data-exp="syndicate" role="listitem">
+                  <span class="exp-item__name">ScreenShare Syndicate</span>
+                  <span class="exp-item__roles">Sr. Screensharer</span>
                 </a>
-                <a href="#esperienze/meowtools" class="exp-row" data-exp="meowtools" role="listitem">
-                  <span class="exp-row__name">MeowTools</span>
-                  <span class="exp-row__role">Mod</span>
+                <a href="#esperienze/meowtools" class="exp-item" data-exp="meowtools" role="listitem">
+                  <span class="exp-item__name">MeowTools &amp; Community</span>
+                  <span class="exp-item__roles">Mod · Sr. SS Tester · Screensharer · Beta Tester</span>
                 </a>
-                <a href="#esperienze/redflag" class="exp-row" data-exp="redflag" role="listitem">
-                  <span class="exp-row__name">Red Flag Detection</span>
-                  <span class="exp-row__role">Skilled SSer</span>
+                <a href="#esperienze/redflag" class="exp-item" data-exp="redflag" role="listitem">
+                  <span class="exp-item__name">Red Flag Detection</span>
+                  <span class="exp-item__roles">Skilled SSer · Staff</span>
                 </a>
-                <a href="#esperienze/axorarbw" class="exp-row" data-exp="axorarbw" role="listitem">
-                  <span class="exp-row__name">Axora RBW</span>
-                  <span class="exp-row__role">Sr. SS</span>
+                <a href="#esperienze/axorarbw" class="exp-item" data-exp="axorarbw" role="listitem">
+                  <span class="exp-item__name">Axora RBW</span>
+                  <span class="exp-item__roles">Sr. SS</span>
                 </a>
-              </div>
-
-              <div class="exp-more-wrap">
-                <button type="button" id="exp-more-toggle" class="exp-more-toggle cursor-pointer"
-                  aria-expanded="false" aria-controls="exp-more-list" data-i18n="expMoreBtn">+ altri 8</button>
-                <div id="exp-more-list" class="exp-more-list" hidden>
-                  <a href="#esperienze/elysian" class="exp-more-item" data-exp="elysian">TierTests Elysian</a>
-                  <a href="#esperienze/vigil" class="exp-more-item" data-exp="vigil">Vigil</a>
-                  <a href="#esperienze/mineman" class="exp-more-item" data-exp="mineman">Mineman TierTests</a>
-                  <a href="#esperienze/minberry" class="exp-more-item" data-exp="minberry">Minberry RankedBW</a>
-                  <a href="#esperienze/pikabw" class="exp-more-item" data-exp="pikabw">Pika RBW</a>
-                  <a href="#esperienze/tlhubita" class="exp-more-item" data-exp="tlhubita">TL Hub Ita</a>
-                  <a href="#esperienze/balkantiers" class="exp-more-item" data-exp="balkantiers">Balkan Tiers</a>
-                  <a href="#esperienze/bridgefighting" class="exp-more-item" data-exp="bridgefighting">Bridge Fighting</a>
-                </div>
+                <a href="#esperienze/balkantiers" class="exp-item" data-exp="balkantiers" role="listitem">
+                  <span class="exp-item__name">Balkan Tiers</span>
+                  <span class="exp-item__roles">Screensharer · Helper</span>
+                </a>
+                <a href="#esperienze/elysian" class="exp-item" data-exp="elysian" role="listitem">
+                  <span class="exp-item__name">TierTests Elysian</span>
+                  <span class="exp-item__roles">SS Verified</span>
+                </a>
+                <a href="#esperienze/tlhubita" class="exp-item" data-exp="tlhubita" role="listitem">
+                  <span class="exp-item__name">TL Hub Ita</span>
+                  <span class="exp-item__roles">SS Verified</span>
+                </a>
+                <a href="#esperienze/vigil" class="exp-item" data-exp="vigil" role="listitem">
+                  <span class="exp-item__name">Vigil</span>
+                  <span class="exp-item__roles">Jr. Screensharer</span>
+                </a>
+                <a href="#esperienze/mineman" class="exp-item" data-exp="mineman" role="listitem">
+                  <span class="exp-item__name">Mineman TierTests</span>
+                  <span class="exp-item__roles">Screensharer</span>
+                </a>
+                <a href="#esperienze/minberry" class="exp-item" data-exp="minberry" role="listitem">
+                  <span class="exp-item__name">Minberry RankedBW</span>
+                  <span class="exp-item__roles">Screensharer</span>
+                </a>
+                <a href="#esperienze/pikabw" class="exp-item" data-exp="pikabw" role="listitem">
+                  <span class="exp-item__name">Pika RBW</span>
+                  <span class="exp-item__roles">Screensharer</span>
+                </a>
+                <a href="#esperienze/bridgefighting" class="exp-item" data-exp="bridgefighting" role="listitem">
+                  <span class="exp-item__name">Bridge Fighting</span>
+                  <span class="exp-item__roles">Screensharer</span>
+                </a>
               </div>
             </div>
 
-            <div class="exp-panel" data-category="minecraft" role="tabpanel" hidden>
-              <p class="exp-past-label" data-i18n="expPastLabel">Esperienze passate</p>
-              <div class="exp-list" role="list">
-                <a href="#esperienze/pixymc" class="exp-row" data-exp="pixymc" role="listitem">
-                  <span class="exp-row__name">PixyMC</span>
-                  <span class="exp-row__role">Owner</span>
+            <div class="exp-section exp-section--inactive">
+              <h2 class="exp-section__heading exp-section__heading--inactive mono" data-i18n="expInactiveHeading">NON PIÙ ATTIVO · 4</h2>
+              <div class="exp-grid exp-grid--inactive" role="list">
+                <a href="#esperienze/pixymc" class="exp-item" data-exp="pixymc" role="listitem">
+                  <span class="exp-item__name">PixyMC</span>
+                  <span class="exp-item__roles">Owner · SS Manager</span>
                 </a>
-                <a href="#esperienze/redismc" class="exp-row" data-exp="redismc" role="listitem">
-                  <span class="exp-row__name">RedisMC</span>
-                  <span class="exp-row__role">Mod</span>
+                <a href="#esperienze/redismc" class="exp-item" data-exp="redismc" role="listitem">
+                  <span class="exp-item__name">RedisMC</span>
+                  <span class="exp-item__roles">Mod · SS Verified</span>
                 </a>
-                <a href="#esperienze/fruitmc" class="exp-row" data-exp="fruitmc" role="listitem">
-                  <span class="exp-row__name">FruitMC</span>
-                  <span class="exp-row__role">Helper</span>
+                <a href="#esperienze/fruitmc" class="exp-item" data-exp="fruitmc" role="listitem">
+                  <span class="exp-item__name">FruitMC</span>
+                  <span class="exp-item__roles">Helper · SS Verified</span>
                 </a>
-                <a href="#esperienze/metamc" class="exp-row" data-exp="metamc" role="listitem">
-                  <span class="exp-row__name">MetaMC</span>
-                  <span class="exp-row__role">Helper</span>
+                <a href="#esperienze/metamc" class="exp-item" data-exp="metamc" role="listitem">
+                  <span class="exp-item__name">MetaMC</span>
+                  <span class="exp-item__roles">Helper</span>
                 </a>
               </div>
             </div>
