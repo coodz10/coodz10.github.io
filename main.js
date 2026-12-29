@@ -261,6 +261,7 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
       index: '01',
       title: 'RedisMC',
       category: 'minecraft',
+      active: false,
       role: { it: 'Mod · SS Verified', en: 'Mod · SS Verified' },
       stars: '',
       status: { it: 'dimesso', en: 'resigned' },
@@ -277,6 +278,7 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
       index: '02',
       title: 'MetaMc',
       category: 'minecraft',
+      active: false,
       role: { it: 'Helper', en: 'Helper' },
       stars: '',
       status: { it: 'dimesso', en: 'resigned' },
@@ -318,6 +320,7 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
       index: '03',
       title: 'PixyMC',
       category: 'minecraft',
+      active: false,
       role: { it: 'Owner · SS Manager', en: 'Owner · SS Manager' },
       stars: '',
       status: { it: 'dimesso', en: 'resigned' },
@@ -355,6 +358,7 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
       index: '01',
       title: 'TierTests Elysian',
       category: 'ds',
+      active: true,
       role: { it: 'SS Verified', en: 'SS Verified' },
       stars: '',
       status: { it: 'attivo', en: 'active' },
@@ -371,6 +375,7 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
       index: '02',
       title: 'Elysian TierList 1.9+',
       category: 'ds',
+      active: true,
       role: { it: 'Admin · Head SS', en: 'Admin · Head SS' },
       stars: '',
       status: { it: 'attivo', en: 'active' },
@@ -387,6 +392,7 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
       index: '02',
       title: 'ScreenShare Syndicate',
       category: 'ds',
+      active: true,
       role: { it: 'Sr. ScreenSharer', en: 'Sr. ScreenSharer' },
       stars: '',
       status: { it: 'attivo', en: 'active' },
@@ -403,6 +409,7 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
       index: '03',
       title: 'MeowTools & Community',
       category: 'ds',
+      active: true,
       role: { it: 'Mod · Sr SS Tester · ScreenSharer · Beta Tester', en: 'Mod · Sr SS Tester · ScreenSharer · Beta Tester' },
       stars: '',
       status: { it: 'attivo', en: 'active' },
@@ -419,6 +426,7 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
       index: '04',
       title: 'Vigil',
       category: 'ds',
+      active: true,
       role: { it: 'Jr ScreenSharer', en: 'Jr ScreenSharer' },
       stars: '',
       status: { it: 'attivo', en: 'active' },
@@ -435,6 +443,7 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
       index: '05',
       title: 'Mineman TierTests',
       category: 'ds',
+      active: true,
       role: { it: 'ScreenSharer', en: 'ScreenSharer' },
       stars: '',
       status: { it: 'attivo', en: 'active' },
@@ -451,6 +460,7 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
       index: '06',
       title: 'Minberry RankedBW',
       category: 'ds',
+      active: true,
       role: { it: 'ScreenSharer', en: 'ScreenSharer' },
       stars: '',
       status: { it: 'attivo', en: 'active' },
@@ -467,6 +477,7 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
       index: '07',
       title: 'Red Flag Detection',
       category: 'ds',
+      active: true,
       role: { it: 'Skilled SSer · Staff', en: 'Skilled SSer · Staff' },
       stars: '',
       status: { it: 'attivo', en: 'active' },
@@ -483,6 +494,7 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
       index: '08',
       title: 'Pika RBW',
       category: 'ds',
+      active: true,
       role: { it: 'ScreenSharer', en: 'ScreenSharer' },
       stars: '',
       status: { it: 'attivo', en: 'active' },
@@ -499,6 +511,7 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
       index: '09',
       title: 'TL Hub Ita',
       category: 'ds',
+      active: true,
       role: { it: 'SS Verified', en: 'SS Verified' },
       stars: '',
       status: { it: 'attivo', en: 'active' },
@@ -515,6 +528,7 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
       index: '10',
       title: 'Axora RBW',
       category: 'ds',
+      active: true,
       role: { it: 'Sr SS', en: 'Sr SS' },
       stars: '',
       status: { it: 'attivo', en: 'active' },
@@ -531,6 +545,7 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
       index: '11',
       title: 'Balkan Tiers',
       category: 'ds',
+      active: true,
       role: { it: 'ScreenSharer · Helper', en: 'ScreenSharer · Helper' },
       stars: '',
       status: { it: 'attivo', en: 'active' },
@@ -547,6 +562,7 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
       index: '12',
       title: 'Bridge Fighting',
       category: 'ds',
+      active: true,
       role: { it: 'ScreenSharer', en: 'ScreenSharer' },
       stars: '',
       status: { it: 'attivo', en: 'active' },
@@ -563,9 +579,10 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
       index: '05',
       title: 'Meowic | Gen PvP',
       category: 'minecraft',
+      active: false,
       role: { it: 'SS Mentor · Screenshare Team', en: 'SS Mentor · Screenshare Team' },
       stars: '',
-      status: { it: 'attivo', en: 'active' },
+      status: { it: 'dimesso', en: 'resigned' },
       period: { it: 'da dicembre 2026', en: 'since december 2026' },
       inProgress: true,
       noticeTag: { it: 'in lavorazione', en: 'in progress' },
@@ -579,6 +596,7 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
       index: '14',
       title: 'Whisper Academy',
       category: 'ds',
+      active: true,
       role: { it: 'Normal Screensharer · Basic Screensharer', en: 'Normal Screensharer · Basic Screensharer' },
       stars: '',
       status: { it: 'attivo', en: 'active' },
@@ -595,6 +613,7 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
       index: '15',
       title: 'Trace Forensics',
       category: 'ds',
+      active: true,
       role: { it: 'Jr. Screensharer · Ap Screensharer', en: 'Jr. Screensharer · Ap Screensharer' },
       stars: '',
       status: { it: 'attivo', en: 'active' },
@@ -611,6 +630,7 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
       index: '16',
       title: 'Turkish PvP Community',
       category: 'ds',
+      active: true,
       role: { it: 'Screensharer', en: 'Screensharer' },
       stars: '',
       status: { it: 'attivo', en: 'active' },
@@ -627,6 +647,7 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
       index: '17',
       title: 'BedwarsShithards',
       category: 'ds',
+      active: true,
       role: { it: 'Screensharer', en: 'Screensharer' },
       stars: '',
       status: { it: 'attivo', en: 'active' },
@@ -643,6 +664,7 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
       index: '04',
       title: 'FruitMC',
       category: 'minecraft',
+      active: false,
       role: { it: 'Helper · SS Verified', en: 'Helper · SS Verified' },
       stars: '',
       status: { it: 'dimesso', en: 'resigned' },
@@ -4826,6 +4848,51 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
   }
 
   function initExperienceCards() {
+    function syncExperienceStates() {
+      document.querySelectorAll('#experiences-cards-view .exp-grid').forEach((grid) => {
+        const items = Array.from(grid.querySelectorAll('.exp-item[data-exp]'));
+        const activeItems = [];
+        const inactiveItems = [];
+
+        items.forEach((item) => {
+          const key = item.getAttribute('data-exp');
+          const detail = key ? EXPERIENCE_DETAILS[key] : null;
+          const isActive = detail ? detail.active !== false : true;
+
+          item.classList.toggle('exp-item--active', isActive);
+          item.classList.toggle('exp-item--inactive', !isActive);
+
+          const rolesEl = item.querySelector('.exp-item__roles');
+          if (rolesEl) {
+            const existingEx = rolesEl.querySelector('.exp-role-part--ex');
+            if (!isActive && !existingEx) {
+              const exWrap = document.createElement('span');
+              exWrap.className = 'exp-role-part exp-role-part--ex';
+              exWrap.innerHTML = '<span class="exp-item__ex">EX</span>&nbsp;·';
+              rolesEl.insertBefore(document.createTextNode(' '), rolesEl.firstChild);
+              rolesEl.insertBefore(exWrap, rolesEl.firstChild);
+            } else if (isActive && existingEx) {
+              if (existingEx.nextSibling && existingEx.nextSibling.nodeType === 3) {
+                existingEx.nextSibling.remove();
+              }
+              existingEx.remove();
+            }
+          }
+
+          if (isActive) {
+            activeItems.push(item);
+          } else {
+            inactiveItems.push(item);
+          }
+        });
+
+        [...activeItems, ...inactiveItems].forEach((item) => grid.appendChild(item));
+      });
+    }
+
+    syncExperienceStates();
+    window.__coSyncExperienceStates = syncExperienceStates;
+
     // Intercept clicks & hover on experience items
     document.querySelectorAll('#experiences-cards-view .exp-item[data-exp]').forEach((item) => {
       const parentGrid = item.closest('.exp-grid');
