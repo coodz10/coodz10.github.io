@@ -560,9 +560,9 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
       proofCount: 1
     },
     meowic: {
-      index: '13',
+      index: '05',
       title: 'Meowic | Gen PvP',
-      category: 'ds',
+      category: 'minecraft',
       role: { it: 'SS Mentor · Screenshare Team', en: 'SS Mentor · Screenshare Team' },
       stars: '',
       status: { it: 'attivo', en: 'active' },

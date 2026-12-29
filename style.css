@@ -1392,6 +1392,10 @@ body {
   align-items: start;
 }
 
+.exp-grid--minecraft {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
 .exp-item {
   display: flex;
   flex-direction: column;
@@ -1434,6 +1438,14 @@ body {
 
 .exp-block--minecraft .exp-item__roles {
   color: rgba(155, 163, 199, 0.68);
+}
+
+.exp-block--minecraft .exp-item--active .exp-item__name {
+  color: var(--text);
+}
+
+.exp-block--minecraft .exp-item--active .exp-item__roles {
+  color: var(--muted);
 }
 
 .exp-grid:has(.exp-item:hover) .exp-item:not(:hover),
@@ -2428,13 +2440,15 @@ body {
 }
 
 @media (max-width: 1300px) {
-  .exp-grid {
+  .exp-grid,
+  .exp-grid--minecraft {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 900px) {
-  .exp-grid {
+  .exp-grid,
+  .exp-grid--minecraft {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -2467,7 +2481,8 @@ body {
 }
 
 @media (max-width: 560px) {
-  .exp-grid {
+  .exp-grid,
+  .exp-grid--minecraft {
     grid-template-columns: 1fr;
   }
 }
