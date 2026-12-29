@@ -238,289 +238,92 @@
     </section>
 
     <section id="esperienze" class="snap-section section-experiences">
+      <div class="avatar-slot exp-avatar-slot" aria-hidden="true"></div>
+
       <div class="section-block experiences-block">
 
         <div class="experiences-top">
           <header class="section-head section-head--center exp-head">
             <h1 class="section-head__title" data-i18n="expTitle">Esperienze</h1>
           </header>
-          <div id="exp-category-tabs" class="exp-category-tabs mono">
-            <button type="button" class="filter-tab active cursor-pointer" data-filter="all" data-i18n="expTabAll">[
-              TUTTO ]</button>
-            <button type="button" class="filter-tab cursor-pointer" data-filter="minecraft"
-              data-i18n="expCatMinecraft">[ MINECRAFT ]</button>
-            <button type="button" class="filter-tab cursor-pointer" data-filter="ds" data-i18n="expCatDiscord">[
-              DISCORD ]</button>
+          <div id="exp-category-tabs" class="exp-category-tabs" role="tablist" aria-label="Categorie esperienze">
+            <button type="button" class="filter-tab active cursor-pointer" role="tab" aria-selected="true"
+              data-filter="ds" data-i18n="expTabDiscord">Discord</button>
+            <button type="button" class="filter-tab cursor-pointer" role="tab" aria-selected="false"
+              data-filter="minecraft" data-i18n="expTabMinecraft">Minecraft</button>
+            <span id="exp-tab-indicator" class="exp-tab-indicator" aria-hidden="true"></span>
           </div>
         </div>
 
-        <div class="experiences-body">
-          <div class="experiences-avatar-col">
-            <div class="avatar-slot exp-avatar-slot" aria-hidden="true"></div>
-          </div>
+        <div class="experiences-content-col">
+          <div id="experiences-cards-view" class="experiences-view experiences-cards-view">
 
-          <div class="experiences-content-col">
-            <div id="experiences-cards-view" class="experiences-view experiences-cards-view">
-
-            <div class="exp-group" data-category="minecraft">
-              <div class="exp-group-header mono">
-                <span class="exp-group-tag" data-i18n="expGroupMinecraft">MINECRAFT</span>
-                <span class="exp-group-count" data-exp-count="minecraft"></span>
+            <div class="exp-panel is-active" data-category="ds" role="tabpanel">
+              <div class="exp-list" role="list">
+                <a href="#esperienze/elysian19" class="exp-row" data-exp="elysian19" role="listitem">
+                  <span class="exp-row__name">Elysian TierList 1.9+</span>
+                  <span class="exp-row__role">Head SS</span>
+                </a>
+                <a href="#esperienze/syndicate" class="exp-row" data-exp="syndicate" role="listitem">
+                  <span class="exp-row__name">ScreenShare Syndicate</span>
+                  <span class="exp-row__role">Sr. Screensharer</span>
+                </a>
+                <a href="#esperienze/meowtools" class="exp-row" data-exp="meowtools" role="listitem">
+                  <span class="exp-row__name">MeowTools</span>
+                  <span class="exp-row__role">Mod</span>
+                </a>
+                <a href="#esperienze/redflag" class="exp-row" data-exp="redflag" role="listitem">
+                  <span class="exp-row__name">Red Flag Detection</span>
+                  <span class="exp-row__role">Skilled SSer</span>
+                </a>
+                <a href="#esperienze/axorarbw" class="exp-row" data-exp="axorarbw" role="listitem">
+                  <span class="exp-row__name">Axora RBW</span>
+                  <span class="exp-row__role">Sr. SS</span>
+                </a>
               </div>
-              <div class="cards-list">
-                <a href="#esperienze/redismc" class="row-link card-minimal" data-exp="redismc">
-                  <div class="row-link__left">
-                    <div class="row-link__meta">
-                      <h2 class="row-link__title">RedisMC</h2>
-                      <p class="row-link__sub mono" data-i18n="expRedisRole">Mod · SS Verified</p>
-                    </div>
-                  </div>
-                  <div class="row-link__right mono">
-                    <span class="status-indicator-tag status--dimesso"><span class="status-dot-muted"
-                        aria-hidden="true">○</span> <span data-i18n="expRedisStatus">dimesso</span></span>
-                    <span class="row-link__arrow" aria-hidden="true">&rarr;</span>
-                  </div>
-                </a>
 
-                <a href="#esperienze/fruitmc" class="row-link card-minimal" data-exp="fruitmc">
-                  <div class="row-link__left">
-                    <div class="row-link__meta">
-                      <h2 class="row-link__title">FruitMC</h2>
-                      <p class="row-link__sub mono" data-i18n="expFruitRole">Helper · SS Verified</p>
-                    </div>
-                  </div>
-                  <div class="row-link__right mono">
-                    <span class="status-indicator-tag status--dimesso"><span class="status-dot-muted"
-                        aria-hidden="true">○</span> <span data-i18n="expFruitStatus">dimesso</span></span>
-                    <span class="row-link__arrow" aria-hidden="true">&rarr;</span>
-                  </div>
-                </a>
+              <div class="exp-more-wrap">
+                <button type="button" id="exp-more-toggle" class="exp-more-toggle cursor-pointer"
+                  aria-expanded="false" aria-controls="exp-more-list" data-i18n="expMoreBtn">+ altri 8</button>
+                <div id="exp-more-list" class="exp-more-list" hidden>
+                  <a href="#esperienze/elysian" class="exp-more-item" data-exp="elysian">TierTests Elysian</a>
+                  <a href="#esperienze/vigil" class="exp-more-item" data-exp="vigil">Vigil</a>
+                  <a href="#esperienze/mineman" class="exp-more-item" data-exp="mineman">Mineman TierTests</a>
+                  <a href="#esperienze/minberry" class="exp-more-item" data-exp="minberry">Minberry RankedBW</a>
+                  <a href="#esperienze/pikabw" class="exp-more-item" data-exp="pikabw">Pika RBW</a>
+                  <a href="#esperienze/tlhubita" class="exp-more-item" data-exp="tlhubita">TL Hub Ita</a>
+                  <a href="#esperienze/balkantiers" class="exp-more-item" data-exp="balkantiers">Balkan Tiers</a>
+                  <a href="#esperienze/bridgefighting" class="exp-more-item" data-exp="bridgefighting">Bridge Fighting</a>
+                </div>
+              </div>
+            </div>
 
-                <a href="#esperienze/metamc" class="row-link card-minimal" data-exp="metamc">
-                  <div class="row-link__left">
-                    <div class="row-link__meta">
-                      <h2 class="row-link__title">MetaMc</h2>
-                      <p class="row-link__sub mono" data-i18n="expMetaRole">Helper</p>
-                    </div>
-                  </div>
-                  <div class="row-link__right mono">
-                    <span class="status-indicator-tag status--dimesso"><span class="status-dot-muted"
-                        aria-hidden="true">○</span> <span data-i18n="expMetaStatus">dimesso</span></span>
-                    <span class="row-link__arrow" aria-hidden="true">&rarr;</span>
-                  </div>
+            <div class="exp-panel" data-category="minecraft" role="tabpanel" hidden>
+              <p class="exp-past-label" data-i18n="expPastLabel">Esperienze passate</p>
+              <div class="exp-list" role="list">
+                <a href="#esperienze/pixymc" class="exp-row" data-exp="pixymc" role="listitem">
+                  <span class="exp-row__name">PixyMC</span>
+                  <span class="exp-row__role">Owner</span>
                 </a>
-
-                <a href="#esperienze/pixymc" class="row-link card-minimal" data-exp="pixymc">
-                  <div class="row-link__left">
-                    <div class="row-link__meta">
-                      <h2 class="row-link__title">PixyMC</h2>
-                      <p class="row-link__sub mono" data-i18n="expPixyRole">Owner · SS Manager</p>
-                    </div>
-                  </div>
-                  <div class="row-link__right mono">
-                    <span class="status-indicator-tag status--dimesso"><span class="status-dot-muted"
-                        aria-hidden="true">○</span> <span data-i18n="expPixyStatus">dimesso</span></span>
-                    <span class="row-link__arrow" aria-hidden="true">&rarr;</span>
-                  </div>
+                <a href="#esperienze/redismc" class="exp-row" data-exp="redismc" role="listitem">
+                  <span class="exp-row__name">RedisMC</span>
+                  <span class="exp-row__role">Mod</span>
+                </a>
+                <a href="#esperienze/fruitmc" class="exp-row" data-exp="fruitmc" role="listitem">
+                  <span class="exp-row__name">FruitMC</span>
+                  <span class="exp-row__role">Helper</span>
+                </a>
+                <a href="#esperienze/metamc" class="exp-row" data-exp="metamc" role="listitem">
+                  <span class="exp-row__name">MetaMC</span>
+                  <span class="exp-row__role">Helper</span>
                 </a>
               </div>
             </div>
 
-            <div class="exp-group" data-category="ds">
-              <div class="exp-group-header mono">
-                <span class="exp-group-tag" data-i18n="expGroupDiscord">DISCORD</span>
-                <span class="exp-group-count" data-exp-count="ds"></span>
-              </div>
-              <div class="cards-list">
-                <a href="#esperienze/elysian" class="row-link card-minimal" data-exp="elysian">
-                  <div class="row-link__left">
-                    <div class="row-link__meta">
-                      <h2 class="row-link__title">TierTests Elysian</h2>
-                      <p class="row-link__sub mono" data-i18n="expElysianRole">SS Verified</p>
-                    </div>
-                  </div>
-                  <div class="row-link__right mono">
-                    <span class="status-indicator-tag status--active"><span class="status-dot-accent"
-                        aria-hidden="true">●</span> <span data-i18n="expElysianStatus">attivo</span></span>
-                    <span class="row-link__arrow" aria-hidden="true">&rarr;</span>
-                  </div>
-                </a>
-
-                <a href="#esperienze/elysian19" class="row-link card-minimal" data-exp="elysian19">
-                  <div class="row-link__left">
-                    <div class="row-link__meta">
-                      <h2 class="row-link__title">Elysian TierList 1.9+</h2>
-                      <p class="row-link__sub mono" data-i18n="expElysian19Role">Admin · Head SS</p>
-                    </div>
-                  </div>
-                  <div class="row-link__right mono">
-                    <span class="status-indicator-tag status--active"><span class="status-dot-accent"
-                        aria-hidden="true">●</span> <span data-i18n="expElysian19Status">attivo</span></span>
-                    <span class="row-link__arrow" aria-hidden="true">&rarr;</span>
-                  </div>
-                </a>
-
-                <a href="#esperienze/syndicate" class="row-link card-minimal" data-exp="syndicate">
-                  <div class="row-link__left">
-                    <div class="row-link__meta">
-                      <h2 class="row-link__title">ScreenShare Syndicate</h2>
-                      <p class="row-link__sub mono" data-i18n="expSyndicateRole">Sr. ScreenSharer</p>
-                    </div>
-                  </div>
-                  <div class="row-link__right mono">
-                    <span class="status-indicator-tag status--active"><span class="status-dot-accent"
-                        aria-hidden="true">●</span> <span data-i18n="expSyndicateStatus">attivo</span></span>
-                    <span class="row-link__arrow" aria-hidden="true">&rarr;</span>
-                  </div>
-                </a>
-
-                <a href="#esperienze/meowtools" class="row-link card-minimal" data-exp="meowtools">
-                  <div class="row-link__left">
-                    <div class="row-link__meta">
-                      <h2 class="row-link__title">MeowTools &amp; Community</h2>
-                      <p class="row-link__sub mono" data-i18n="expMeowtoolsRole">Mod · Sr SS Tester · ScreenSharer ·
-                        Beta Tester</p>
-                    </div>
-                  </div>
-                  <div class="row-link__right mono">
-                    <span class="status-indicator-tag status--active"><span class="status-dot-accent"
-                        aria-hidden="true">●</span> <span data-i18n="expMeowtoolsStatus">attivo</span></span>
-                    <span class="row-link__arrow" aria-hidden="true">&rarr;</span>
-                  </div>
-                </a>
-
-                <a href="#esperienze/vigil" class="row-link card-minimal" data-exp="vigil">
-                  <div class="row-link__left">
-                    <div class="row-link__meta">
-                      <h2 class="row-link__title">Vigil</h2>
-                      <p class="row-link__sub mono" data-i18n="expVigilRole">Jr ScreenSharer</p>
-                    </div>
-                  </div>
-                  <div class="row-link__right mono">
-                    <span class="status-indicator-tag status--active"><span class="status-dot-accent"
-                        aria-hidden="true">●</span> <span data-i18n="expVigilStatus">attivo</span></span>
-                    <span class="row-link__arrow" aria-hidden="true">&rarr;</span>
-                  </div>
-                </a>
-
-                <a href="#esperienze/mineman" class="row-link card-minimal" data-exp="mineman">
-                  <div class="row-link__left">
-                    <div class="row-link__meta">
-                      <h2 class="row-link__title">Mineman TierTests</h2>
-                      <p class="row-link__sub mono" data-i18n="expMinemanRole">ScreenSharer</p>
-                    </div>
-                  </div>
-                  <div class="row-link__right mono">
-                    <span class="status-indicator-tag status--active"><span class="status-dot-accent"
-                        aria-hidden="true">●</span> <span data-i18n="expMinemanStatus">attivo</span></span>
-                    <span class="row-link__arrow" aria-hidden="true">&rarr;</span>
-                  </div>
-                </a>
-
-                <a href="#esperienze/minberry" class="row-link card-minimal" data-exp="minberry">
-                  <div class="row-link__left">
-                    <div class="row-link__meta">
-                      <h2 class="row-link__title">Minberry RankedBW</h2>
-                      <p class="row-link__sub mono" data-i18n="expMinberryRole">ScreenSharer</p>
-                    </div>
-                  </div>
-                  <div class="row-link__right mono">
-                    <span class="status-indicator-tag status--active"><span class="status-dot-accent"
-                        aria-hidden="true">●</span> <span data-i18n="expMinberryStatus">attivo</span></span>
-                    <span class="row-link__arrow" aria-hidden="true">&rarr;</span>
-                  </div>
-                </a>
-
-                <a href="#esperienze/redflag" class="row-link card-minimal" data-exp="redflag">
-                  <div class="row-link__left">
-                    <div class="row-link__meta">
-                      <h2 class="row-link__title">Red Flag Detection</h2>
-                      <p class="row-link__sub mono" data-i18n="expRedflagRole">Skilled SSer · Staff</p>
-                    </div>
-                  </div>
-                  <div class="row-link__right mono">
-                    <span class="status-indicator-tag status--active"><span class="status-dot-accent"
-                        aria-hidden="true">●</span> <span data-i18n="expRedflagStatus">attivo</span></span>
-                    <span class="row-link__arrow" aria-hidden="true">&rarr;</span>
-                  </div>
-                </a>
-
-                <a href="#esperienze/pikabw" class="row-link card-minimal" data-exp="pikabw">
-                  <div class="row-link__left">
-                    <div class="row-link__meta">
-                      <h2 class="row-link__title">Pika RBW</h2>
-                      <p class="row-link__sub mono" data-i18n="expPikabwRole">ScreenSharer</p>
-                    </div>
-                  </div>
-                  <div class="row-link__right mono">
-                    <span class="status-indicator-tag status--active"><span class="status-dot-accent"
-                        aria-hidden="true">●</span> <span data-i18n="expPikabwStatus">attivo</span></span>
-                    <span class="row-link__arrow" aria-hidden="true">&rarr;</span>
-                  </div>
-                </a>
-
-                <a href="#esperienze/tlhubita" class="row-link card-minimal" data-exp="tlhubita">
-                  <div class="row-link__left">
-                    <div class="row-link__meta">
-                      <h2 class="row-link__title">TL Hub Ita</h2>
-                      <p class="row-link__sub mono" data-i18n="expTlhubitaRole">SS Verified</p>
-                    </div>
-                  </div>
-                  <div class="row-link__right mono">
-                    <span class="status-indicator-tag status--active"><span class="status-dot-accent"
-                        aria-hidden="true">●</span> <span data-i18n="expTlhubitaStatus">attivo</span></span>
-                    <span class="row-link__arrow" aria-hidden="true">&rarr;</span>
-                  </div>
-                </a>
-
-                <a href="#esperienze/axorarbw" class="row-link card-minimal" data-exp="axorarbw">
-                  <div class="row-link__left">
-                    <div class="row-link__meta">
-                      <h2 class="row-link__title">Axora RBW</h2>
-                      <p class="row-link__sub mono" data-i18n="expAxorarbwRole">Sr SS</p>
-                    </div>
-                  </div>
-                  <div class="row-link__right mono">
-                    <span class="status-indicator-tag status--active"><span class="status-dot-accent"
-                        aria-hidden="true">●</span> <span data-i18n="expAxorarbwStatus">attivo</span></span>
-                    <span class="row-link__arrow" aria-hidden="true">&rarr;</span>
-                  </div>
-                </a>
-
-                <a href="#esperienze/balkantiers" class="row-link card-minimal" data-exp="balkantiers">
-                  <div class="row-link__left">
-                    <div class="row-link__meta">
-                      <h2 class="row-link__title">Balkan Tiers</h2>
-                      <p class="row-link__sub mono" data-i18n="expBalkantiersRole">ScreenSharer · Helper</p>
-                    </div>
-                  </div>
-                  <div class="row-link__right mono">
-                    <span class="status-indicator-tag status--active"><span class="status-dot-accent"
-                        aria-hidden="true">●</span> <span data-i18n="expBalkantiersStatus">attivo</span></span>
-                    <span class="row-link__arrow" aria-hidden="true">&rarr;</span>
-                  </div>
-                </a>
-
-                <a href="#esperienze/bridgefighting" class="row-link card-minimal" data-exp="bridgefighting">
-                  <div class="row-link__left">
-                    <div class="row-link__meta">
-                      <h2 class="row-link__title">Bridge Fighting</h2>
-                      <p class="row-link__sub mono" data-i18n="expBridgefightingRole">ScreenSharer</p>
-                    </div>
-                  </div>
-                  <div class="row-link__right mono">
-                    <span class="status-indicator-tag status--active"><span class="status-dot-accent"
-                        aria-hidden="true">●</span> <span data-i18n="expBridgefightingStatus">attivo</span></span>
-                    <span class="row-link__arrow" aria-hidden="true">&rarr;</span>
-                  </div>
-                </a>
-              </div>
-            </div>
           </div>
 
           <div id="experience-detail-view" class="experiences-view experience-detail-view view-hidden"
             style="display: none;" aria-hidden="true"></div>
-          </div>
         </div>
 
       </div>

@@ -114,11 +114,11 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
       aboutPillarTitle3: 'Hardware e custom PC',
       aboutPillarDesc3: "Sul lato hardware, mi occupo di assemblaggio e configurazione di PC personalizzati, seguendo l'intero processo: dalla scelta dei componenti in base alle esigenze e al budget, fino all'assemblaggio, all'ottimizzazione e alla risoluzione di eventuali problemi. Offro inoltre supporto a chi necessita di una configurazione o di una build su misura.",
       expTitle: 'Esperienze',
-      expTabAll: '[ TUTTO ]',
-      expCatMinecraft: '[ MINECRAFT ]',
-      expCatDiscord: '[ DISCORD ]',
-      expGroupMinecraft: 'MINECRAFT',
-      expGroupDiscord: 'DISCORD',
+      expTabDiscord: 'Discord',
+      expTabMinecraft: 'Minecraft',
+      expPastLabel: 'Esperienze passate',
+      expMoreBtn: '+ altri 8',
+      expLessBtn: '− mostra meno',
       expRedisRole: 'Mod · SS Verified',
       expRedisStatus: 'dimesso',
       expElysianRole: 'SS Verified',
@@ -198,11 +198,11 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
       aboutPillarTitle3: 'Hardware and custom PCs',
       aboutPillarDesc3: "On the hardware side, I build and configure custom PCs, overseeing the entire process: from component selection based on needs and budget, to assembly, optimization, and troubleshooting. I also provide guidance and support to anyone in need of a tailored configuration or build.",
       expTitle: 'Experience',
-      expTabAll: '[ ALL ]',
-      expCatMinecraft: '[ MINECRAFT ]',
-      expCatDiscord: '[ DISCORD ]',
-      expGroupMinecraft: 'MINECRAFT',
-      expGroupDiscord: 'DISCORD',
+      expTabDiscord: 'Discord',
+      expTabMinecraft: 'Minecraft',
+      expPastLabel: 'Past experiences',
+      expMoreBtn: '+ 8 more',
+      expLessBtn: '− show less',
       expRedisRole: 'Mod · SS Verified',
       expRedisStatus: 'resigned',
       expElysianRole: 'SS Verified',
@@ -3944,6 +3944,9 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
     cardsView.setAttribute('aria-hidden', 'false');
     const expTabs = document.getElementById('exp-category-tabs');
     if (expTabs) expTabs.classList.remove('is-hidden');
+    if (window.__coUpdateExpTabIndicator) {
+      window.__coUpdateExpTabIndicator(true);
+    }
     void cardsView.offsetWidth;
 
     requestAnimationFrame(() => {
@@ -4748,75 +4751,191 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
   }
 
   function initExperienceCards() {
-    function sortExperienceRows() {
-      document.querySelectorAll('.exp-group .cards-list').forEach((list) => {
-        const rows = Array.from(list.querySelectorAll('.row-link'));
-        const isActiveRow = (row) => {
-          const key = row.getAttribute('data-exp');
-          const detail = key ? EXPERIENCE_DETAILS[key] : null;
-          if (detail && detail.status && detail.status.en) {
-            return detail.status.en === 'active';
-          }
-          return !!row.querySelector('.status--active');
-        };
-        const activeRows = rows.filter(isActiveRow);
-        const inactiveRows = rows.filter((r) => !isActiveRow(r));
-        [...activeRows, ...inactiveRows].forEach((row) => list.appendChild(row));
-      });
-    }
-    sortExperienceRows();
+    const tabsWrap = document.getElementById('exp-category-tabs');
+    const tabBtns = Array.from(document.querySelectorAll('#exp-category-tabs .filter-tab'));
+    const tabIndicator = document.getElementById('exp-tab-indicator');
+    const expPanels = Array.from(document.querySelectorAll('#experiences-cards-view .exp-panel'));
+    const moreToggle = document.getElementById('exp-more-toggle');
+    const moreList = document.getElementById('exp-more-list');
 
-    // Experience Category Filter Tabs (Tutto / Minecraft / Discord)
-    const tabBtns = document.querySelectorAll('.filter-tab, .exp-tab-btn, [data-filter]');
-    const expGroups = document.querySelectorAll('.exp-group');
+    let activeFilter = 'ds';
+    let filterAnimToken = 0;
+
+    function updateExpTabIndicator(instant = false) {
+      if (!tabsWrap || !tabIndicator) return;
+      const activeBtn = tabBtns.find((b) => b.classList.contains('active')) || tabBtns[0];
+      if (!activeBtn) return;
+      const left = activeBtn.offsetLeft;
+      const width = activeBtn.offsetWidth;
+      if (instant || prefersReducedMotion) {
+        tabIndicator.style.transition = 'none';
+        tabIndicator.style.transform = `translate3d(${left}px, 0, 0)`;
+        tabIndicator.style.width = `${width}px`;
+        void tabIndicator.offsetWidth;
+        tabIndicator.style.transition = '';
+      } else {
+        tabIndicator.style.transform = `translate3d(${left}px, 0, 0)`;
+        tabIndicator.style.width = `${width}px`;
+      }
+    }
+
+    window.__coUpdateExpTabIndicator = updateExpTabIndicator;
+    requestAnimationFrame(() => updateExpTabIndicator(true));
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => updateExpTabIndicator(true));
+    }
+    window.addEventListener('resize', () => updateExpTabIndicator(true), { passive: true });
+
+    function getPanelAnimItems(panel) {
+      if (!panel) return [];
+      const items = [];
+      const pastLabel = panel.querySelector('.exp-past-label');
+      if (pastLabel) items.push(pastLabel);
+      panel.querySelectorAll('.exp-row').forEach((r) => items.push(r));
+      const moreWrap = panel.querySelector('.exp-more-wrap');
+      if (moreWrap) items.push(moreWrap);
+      return items;
+    }
+
+    function switchExperienceFilter(nextFilter) {
+      if (!nextFilter || nextFilter === activeFilter) return;
+      const prevPanel = expPanels.find((p) => p.getAttribute('data-category') === activeFilter);
+      const nextPanel = expPanels.find((p) => p.getAttribute('data-category') === nextFilter);
+      if (!nextPanel) return;
+
+      activeFilter = nextFilter;
+      const token = ++filterAnimToken;
+
+      tabBtns.forEach((b) => {
+        const isAct = b.getAttribute('data-filter') === nextFilter;
+        b.classList.toggle('active', isAct);
+        b.setAttribute('aria-selected', isAct ? 'true' : 'false');
+      });
+      updateExpTabIndicator(false);
+
+      // Clear hover state during transition
+      hoveredCard = null;
+      document.querySelectorAll('#experiences-cards-view .exp-list.is-hovering').forEach((l) => {
+        l.classList.remove('is-hovering');
+      });
+
+      if (prefersReducedMotion || !prevPanel) {
+        expPanels.forEach((p) => {
+          const isMatch = p === nextPanel;
+          p.hidden = !isMatch;
+          p.classList.toggle('is-active', isMatch);
+        });
+        updateScrollFadeStates();
+        return;
+      }
+
+      const prevItems = getPanelAnimItems(prevPanel);
+      prevItems.forEach((item, idx) => {
+        item.classList.remove('is-entering');
+        item.style.transitionDelay = `${idx * 14}ms`;
+        item.classList.add('is-exiting');
+      });
+
+      setTimeout(() => {
+        if (token !== filterAnimToken) return;
+
+        prevItems.forEach((item) => {
+          item.classList.remove('is-exiting');
+          item.style.transitionDelay = '';
+        });
+        prevPanel.hidden = true;
+        prevPanel.classList.remove('is-active');
+
+        const nextItems = getPanelAnimItems(nextPanel);
+        nextItems.forEach((item) => {
+          item.classList.remove('is-exiting');
+          item.style.transitionDelay = '';
+          item.classList.add('is-entering');
+        });
+
+        nextPanel.hidden = false;
+        nextPanel.classList.add('is-active');
+        void nextPanel.offsetWidth;
+
+        requestAnimationFrame(() => {
+          if (token !== filterAnimToken) return;
+          nextItems.forEach((item, idx) => {
+            item.style.transitionDelay = `${idx * 22}ms`;
+            item.classList.remove('is-entering');
+          });
+          setTimeout(() => {
+            if (token !== filterAnimToken) return;
+            nextItems.forEach((item) => {
+              item.style.transitionDelay = '';
+            });
+            updateScrollFadeStates();
+          }, 190 + nextItems.length * 22);
+        });
+      }, 115);
+    }
 
     tabBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
         const filter = btn.getAttribute('data-filter');
-        tabBtns.forEach((b) => b.classList.toggle('active', b === btn));
-
-        expGroups.forEach((group) => {
-          const cat = group.getAttribute('data-category');
-          if (filter === 'all' || cat === filter) {
-            group.classList.remove('group-hidden');
-          } else {
-            group.classList.add('group-hidden');
-          }
-        });
+        switchExperienceFilter(filter);
       });
     });
 
-    // Intercept clicks on experience cards to keep visitor inside the single-page layout
-    document.querySelectorAll('.card-minimal[data-exp]').forEach((card) => {
-      card.addEventListener('click', (e) => {
+    if (moreToggle && moreList) {
+      moreToggle.addEventListener('click', () => {
+        const willOpen = moreList.hidden;
+        moreList.hidden = !willOpen;
+        moreToggle.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+        const i18nKey = willOpen ? 'expLessBtn' : 'expMoreBtn';
+        moreToggle.setAttribute('data-i18n', i18nKey);
+        const dict = TRANSLATIONS[currentLang] || TRANSLATIONS.it;
+        if (dict[i18nKey]) {
+          moreToggle.textContent = dict[i18nKey];
+        }
+        requestAnimationFrame(updateScrollFadeStates);
+      });
+    }
+
+    // Intercept clicks & hover on experience rows and compact items
+    document.querySelectorAll('#experiences-cards-view [data-exp]').forEach((item) => {
+      const parentList = item.closest('.exp-list');
+
+      item.addEventListener('click', (e) => {
         e.preventDefault();
-        const key = card.getAttribute('data-exp');
+        const key = item.getAttribute('data-exp');
         if (key && EXPERIENCE_DETAILS[key]) {
           openExperienceDetail(key, true);
         }
       });
 
-      card.addEventListener('mouseenter', () => {
-        hoveredCard = card;
-        const r = card.getBoundingClientRect();
-        setDesiredLookTarget(r.left + r.width * 0.5, r.top + r.height * 0.5, 0.8);
+      const onEnter = () => {
+        hoveredCard = item;
+        if (parentList) parentList.classList.add('is-hovering');
+        const r = item.getBoundingClientRect();
+        setDesiredLookTarget(r.left + r.width * 0.5, r.top + r.height * 0.5, 0.5);
         if (window.AvatarDirector) {
-          window.AvatarDirector.onHover(card, 'experience-row');
+          window.AvatarDirector.onHover(item, 'experience-row');
         }
         if (floatAnimation) {
           floatAnimation.onCardHover(true);
         }
-      });
+      };
 
-      card.addEventListener('mouseleave', () => {
-        hoveredCard = null;
+      const onLeave = () => {
+        if (hoveredCard === item) hoveredCard = null;
+        if (parentList) parentList.classList.remove('is-hovering');
         if (window.AvatarDirector) {
-          window.AvatarDirector.onLeave(card);
+          window.AvatarDirector.onLeave(item);
         }
         if (floatAnimation) {
           floatAnimation.onCardHover(false);
         }
-      });
+      };
+
+      item.addEventListener('mouseenter', onEnter);
+      item.addEventListener('mouseleave', onLeave);
+      item.addEventListener('focus', onEnter);
+      item.addEventListener('blur', onLeave);
     });
 
     // Contact rows hover targeting
@@ -5001,6 +5120,9 @@ console.log('ehi, stai guardando il codice. se ti serve qualcosa scrivimi su dis
 
     setTimeout(() => {
       updateNavIndicator(activeSectionId);
+      if (window.__coUpdateExpTabIndicator) {
+        window.__coUpdateExpTabIndicator(true);
+      }
       computeSlotKeyframes();
     }, 50);
   }
